@@ -20,6 +20,14 @@ src/logs/test.log
 src/logs/fail_script.log
 .env
 docker/.env
+# Hand-rolled env backups carry live credentials -- never stageable.
+# (.env.example is deliberately NOT matched; it stays tracked.)
+.env.bak*
+.env.*.bak*
+.env.old
+.env.save
+docker/.env.bak*
+docker/.env.*.bak*
 src/logs/*.log
 src/logs/*.log.[0-9]*
 src/logs/*.html
