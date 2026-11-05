@@ -83,10 +83,10 @@ BlueHorseshoe is a quantitative swing trading system that:
 
 ## Technology Stack
 
-- **Language:** Python 3.12
+- **Language:** Python 3.14 (host venv; the research container is still python:3.12-slim)
 - **Database:** DuckDB (OHLCV time-series storage), MongoDB 7 (scores, journal, overviews, symbols, news)
 - **API:** FastAPI + Uvicorn (systemd service on port 8001)
-- **Analysis:** TA-Lib, pandas_ta, NumPy, Pandas, Scikit-learn
+- **Analysis:** TA-Lib, ta, NumPy, Pandas, Scikit-learn
 - **Infrastructure:** MongoDB and IBKR Gateway run in Docker containers; Python runs natively on the host via venv
 
 ## Architecture Overview

@@ -15,7 +15,9 @@ uvicorn[standard]
 yfinance
 ib_async
 ta-lib
-pandas_ta
+# pandas_ta removed 2026-11-05: it pins numba==0.61.2 -> numpy<2.3, which
+# blocks pandas 3.x. Its only consumer was the orphaned
+# src/bluehorseshoe/analysis/legacy_strategy.py. Use `ta` or TA-Lib instead.
 pylint
 pydantic-settings
 duckdb>=1.2.0
