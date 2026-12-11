@@ -28,10 +28,11 @@ Gates included in Phase 1:
 """
 from __future__ import annotations
 
-import os
 from typing import Iterable
 
-from bluehorseshoe.core.config import REPO_ROOT
+# The kill switch is shared with the equities engine, so it lives in bh_common;
+# re-exported here so this module stays the one place the manager composes gates from.
+from bh_common.kill_switch import KILL_SWITCH_PATH, kill_switch_inactive  # noqa: F401  pylint: disable=unused-import
 
 # Defaults — overridable from monitor via env vars or config later.
 # Rate limit bumped from 3 to 15 on 2026-05-20: with 9 T1 fires observed in a
@@ -42,7 +43,6 @@ from bluehorseshoe.core.config import REPO_ROOT
 # need an advancement in one tick, with room to spare).
 DEFAULT_ACTION_RATE_LIMIT = 15
 DEFAULT_POSITION_COUNT_CAP = 10
-KILL_SWITCH_PATH = os.path.join(REPO_ROOT, ".bh_swing_pause_management")
 
 
 def stop_move_is_tightening(
@@ -102,14 +102,3 @@ def position_count_under_cap(
         # management orchestrator). See docstring above for the contract.
         return False, f"{count} open positions exceeds cap {cap}"
     return True, f"{count}/{cap} open positions"
-
-
-def kill_switch_inactive(path: str = KILL_SWITCH_PATH) -> tuple[bool, str]:
-    """Pause all mutations if the sentinel file exists.
-
-    Touch ``/root/BlueHorseshoe/.bh_swing_pause_management`` from any SSH
-    session to halt management within one tick. ``rm`` resumes.
-    """
-    if os.path.exists(path):
-        return False, f"kill switch active: {path} exists"
-    return True, "kill switch clear"
