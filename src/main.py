@@ -896,8 +896,9 @@ if __name__ == "__main__":
         # RETIRED 2026-06-11: the weight optimizer tunes a scorer with no validated
         # selection edge (additive indicator weights anti-select; see
         # project_entry_signal_alpha_absent / project_signal_independence), and its
-        # output feeds straight back into production scoring. Module kept at
-        # bluehorseshoe/analysis/optimizer.py for research archaeology.
+        # output feeds straight back into production scoring. The module
+        # (bluehorseshoe/analysis/optimizer.py) was removed in the 2026-12 cleanup;
+        # recover it from git tag pre-cleanup-2026-12-11 for research archaeology.
         print("-o (weight optimizer) is retired: the baseline/MR scorer has no "
               "validated selection edge, so optimizing its weights polishes noise "
               "and risks shipping harmful weights. See memory notes "

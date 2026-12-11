@@ -107,7 +107,6 @@ BlueHorseshoe is a quantitative swing trading system that:
 - `strategy.py`: `SwingTrader` class orchestrates prediction pipeline
 - `technical_analyzer.py`: `TechnicalAnalyzer` calculates scores for both strategies
 - `backtest.py`: `Backtester` simulates trades with configurable params (target profit, stop loss, hold days, trailing stops)
-- `optimizer.py`: `WeightOptimizer` tunes indicator weights via grid search
 - `market_regime.py`: `MarketRegime` analyzes SPY/QQQ health (EMAs, breadth) - now advisory only
 - `ml_overlay.py`: `MLInference` predicts win probability using XGBoost
 - `ml_stop_loss.py`: `StopLossInference` recommends dynamic stop-loss levels
