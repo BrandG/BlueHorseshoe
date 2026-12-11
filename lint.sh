@@ -4,15 +4,15 @@
 # Usage:
 #   ./lint.sh                      full tree (writes linting.txt) — CI / full sweep [slow]
 #   ./lint.sh --changed [BASE]     only .py files changed vs BASE (default: master) [fast, local]
-#   ./lint.sh bud                  one section: src/bud                              [fast]
-#   ./lint.sh bud bh_ftmo          several sections
-#   ./lint.sh src/bud/briefing.py  explicit file(s) / path(s)
+#   ./lint.sh bh_ftmo              one section: src/bh_ftmo                          [fast]
+#   ./lint.sh bh_ftmo bh_common    several sections
+#   ./lint.sh src/main.py          explicit file(s) / path(s)
 #   ./lint.sh --list               show the available sections
 #   ./lint.sh --imports            only the import-boundary contract (.importlinter) [fast]
 #
 # The full and --changed runs also check the import-boundary contract.
 #
-# Sections are just the top-level dirs under src/ (bud, bh_ftmo, bluehorseshoe, bh_swing, ...).
+# Sections are just the top-level dirs under src/ (bh_ftmo, bluehorseshoe, bh_common, ...).
 set -uo pipefail
 cd "$(dirname "$0")"
 

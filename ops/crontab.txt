@@ -22,8 +22,8 @@
 # 2026-08-07 — AUTOMATED TRADING STAND-DOWN.
 # All trading, signal-generation, briefing, and report-email jobs are disabled
 # (commented with STOOD DOWN below). What remains running, by design:
-#   * Gordon OHLCV downloads + indicator/score calculation (no orders, no email)
-#   * Bud/FTMO OHLCV downloads only (no predict, no trader, no briefings)
+#   * Equities OHLCV downloads + indicator/score calculation (no orders, no email)
+#   * FTMO/FX OHLCV downloads only (no predict, no trader, no briefings)
 #   * Backups, log rotation, crontab drift check, mongo-MCP reaper
 #   * dailyLitBits (separate project, untouched)
 # Rationale: FTMO paper test ran ~-10% over several months; accounts stay open
@@ -38,10 +38,10 @@
 # Java listener inside the container; force-recreates on confirmed wedge.
 1-59/5 * * * *  /root/BlueHorseshoe/run_ibgw_watchdog.sh
 
-# STOOD DOWN 2026-08-07 — BH Swing monitor (--manage). Resting broker-side
-# TRAIL stops on open equity positions remain live at IBKR and keep working;
-# what stops is BREAKEVEN stop advancement and fill reconciliation.
-# */5 13-21 * * 1-5  /root/BlueHorseshoe/run_bh_swing_monitor.sh --manage
+# REMOVED 2026-12-11 — BH Swing monitor (stood down 2026-08-07). The bh_swing
+# and gordon packages and run_bh_swing_monitor.sh were deleted; recover from
+# git tag pre-cleanup-2026-12-11. Resting broker-side stops on any open equity
+# positions remain live at IBKR and are no longer managed from this host.
 
 
 # STOOD DOWN 2026-08-07 — IBGW live-account keepalive. No live trading.
@@ -53,20 +53,13 @@
 # Sessions: 01,05,09,13,17,21 UTC. Each session runs in order
 # 05→10→16→20→25 minutes past the hour. All 7-day patterns clean.
 #
-# KEPT: data download only. This is the Bud OHLCV incremental update.
+# KEPT: data download only. This is the FX OHLCV incremental update.
 5  1,5,9,13,17,21 * * *  cd /root/BlueHorseshoe && ./run.sh python -m bh_ftmo.data.incremental_update >> /root/BlueHorseshoe/var/logs/bh_ftmo_incremental.log 2>&1
 # STOOD DOWN 2026-08-07 — signal generation, trading, and both briefings.
 # 10 1,5,9,13,17,21 * * *  cd /root/BlueHorseshoe && ./run.sh python -m bh_ftmo.predict --equity 10000 >> /root/BlueHorseshoe/var/logs/bh_ftmo_signals.log 2>&1
-# 16 1,5,9,13,17,21 * * *  /root/BlueHorseshoe/run_bh_ftmo_trader.sh
-# 20 1,5,9,13,17,21 * * *  /root/BlueHorseshoe/run_bh_briefing.sh
-# GONE 2026-08-17 — run_bh_briefing_ftmo.sh and bud/briefing_ftmo.py were
-# deleted (retired, unused since the stand-down). Do NOT uncomment: the script
-# no longer exists. Recover from git history if the channel is ever revived.
-# 25 1,5,9,13,17,21 * * *  /root/BlueHorseshoe/run_bh_briefing_ftmo.sh
-
-# STOOD DOWN 2026-08-07 — extra weekday FTMO briefing at 22:30.
-# GONE 2026-08-17 — same as above; script deleted, do NOT uncomment.
-# 30 22 * * 1-5  /root/BlueHorseshoe/run_bh_briefing_ftmo.sh
+# REMOVED 2026-12-11 — the FTMO auto trader and both briefings (the bud
+# package with run_bh_ftmo_trader.sh, run_bh_briefing.sh and the earlier
+# run_bh_briefing_ftmo.sh). Recover from git tag pre-cleanup-2026-12-11.
 
 # ====================
 # Daily / weekly maintenance
@@ -151,9 +144,6 @@
 # KEPT — warn when live crontab drifts from version-controlled ops/crontab.txt.
 0 4 * * *  /root/BlueHorseshoe/run_crontab_drift_check.sh
 
-# STOOD DOWN 2026-08-07 — HALT mailbox. This is the out-of-band kill switch for
-# the BH Swing trader (IMAP poller; HALT/RESUME/FLATTEN/STATUS by email). With
-# the trader itself off there is nothing for it to halt. MUST be re-enabled at
-# the same time as run_bh_swing_monitor.sh --manage.
-# * * * * *  /root/BlueHorseshoe/run_bh_swing_halt_mailbox.sh
+# REMOVED 2026-12-11 — HALT mailbox (the BH Swing trader's email kill switch),
+# deleted together with bh_swing.
 0 4 * * *  docker exec dailylitbits python acquire.py >> /var/log/dailylitbits_acquire.log 2>&1

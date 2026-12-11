@@ -42,6 +42,3 @@ ERROR_SYMBOLS_FILE = STATE_DIR / "error_symbols.txt"
 # Operator kill switch (see bh_common.kill_switch). Kept at the repo root, where
 # operators have always touched it.
 KILL_SWITCH_FILE = REPO_ROOT / ".bh_swing_pause_management"
-
-# The FTMO book: positions.json, positions_closed.json, orders.json.
-BUD_STATE_DIR = STATE_DIR / "bud"

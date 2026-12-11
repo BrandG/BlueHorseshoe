@@ -8,26 +8,20 @@ root_packages =
     bh_common
     bh_brokers
     bh_ftmo
-    bud
     bluehorseshoe
-    bh_swing
-    gordon
 
 [importlinter:contract:equities-stack]
-name = Equities side: gordon > bh_swing > bluehorseshoe > bh_brokers > bh_common
+name = Equities side: bluehorseshoe > bh_brokers > bh_common
 type = layers
 layers =
-    gordon
-    bh_swing
     bluehorseshoe
     bh_brokers
     bh_common
 
 [importlinter:contract:fx-stack]
-name = FX side: bud > bh_ftmo > bh_common
+name = FX side: bh_ftmo > bh_common
 type = layers
 layers =
-    bud
     bh_ftmo
     bh_common
 
@@ -35,24 +29,19 @@ layers =
 name = FX side does not import the equities side
 type = forbidden
 source_modules =
-    bud
     bh_ftmo
 forbidden_modules =
     bluehorseshoe
-    bh_swing
-    gordon
+    bh_brokers
 
 [importlinter:contract:equities-not-fx]
 name = Equities side does not import the FX side
 type = forbidden
 source_modules =
     bluehorseshoe
-    bh_swing
-    gordon
     bh_brokers
     bh_common
 forbidden_modules =
-    bud
     bh_ftmo
 
 [importlinter:contract:engine-layers]

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # IB Gateway watchdog: detect a wedged API listener and force-recreate the
-# container. Designed for cron at */5 (1-min offset from bh_swing_monitor so
+# container. Designed for cron at */5 (1-min offset from the former swing monitor so
 # the monitor doesn't fire while we're mid-bounce).
 #
 # Failure mode this catches: Java process inside the container dies after a

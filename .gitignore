@@ -30,7 +30,6 @@ data/*.duckdb
 data/*.duckdb.wal
 .venv/*
 data/trade_history.csv
-src/bh_briefing_ftmo_orders.json
 data/fx_backfill_checkpoint.json
 data/fundamentals_pull_checkpoint.json
 data/swap_rates_*.json
@@ -40,6 +39,5 @@ docs/IBKR_journal.csv
 .gstack/
 # Generated knowledge graph (rebuild with `graphify update .`)
 graphify-out/
-.halt_mailbox.lock
 # Runtime state: logs, reports, journals, models, positions. See src/bh_common/paths.py.
 /var/

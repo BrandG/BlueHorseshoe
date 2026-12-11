@@ -25,7 +25,6 @@ GRAPH_DIR="$BH_GRAPH_DIR"
 
 MAX_LINES="${ROTATE_MAX_LINES:-20000}"   # tail kept per *.log
 KEEP_DAYS="${ROTATE_KEEP_DAYS:-21}"      # age cutoff for reports/experiment dumps
-BRIEFING_KEEP_DAYS="${ROTATE_BRIEFING_KEEP_DAYS:-90}"  # archived briefing HTML
 
 ts() { date '+%Y-%m-%d %H:%M:%S'; }
 echo "[$(ts)] rotate_logs start (max_lines=$MAX_LINES keep_days=$KEEP_DAYS)"
@@ -56,17 +55,6 @@ for f in "$REPORT_DIR"/*report_*.html; do
   fi
 done
 [ "$pruned" -gt 0 ] && echo "[$(ts)] pruned $pruned old report HTML files (report date < $cutoff)"
-
-# 2b. Prune archived briefing HTML older than BRIEFING_KEEP_DAYS. These are
-# write-once (mtime == creation), so an mtime cutoff is correct here.
-bpruned=0
-for dir in "$REPORT_DIR/briefings" "$REPORT_DIR/briefings_ftmo"; do
-  [ -d "$dir" ] || continue
-  while IFS= read -r f; do
-    rm -f "$f"; bpruned=$((bpruned+1))
-  done < <(find "$dir" -name '*.html' -type f -mtime +"$BRIEFING_KEEP_DAYS" -print)
-done
-[ "$bpruned" -gt 0 ] && echo "[$(ts)] pruned $bpruned archived briefing HTML files (>${BRIEFING_KEEP_DAYS}d)"
 
 # 3. Prune one-off experiment dumps in var/graphs older than KEEP_DAYS.
 gpruned=0
