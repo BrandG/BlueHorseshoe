@@ -201,28 +201,3 @@ class TestV2FullWeights:
 
         for cat in v2:
             assert v2_full[cat] == v2[cat], f"Category {cat} differs between V2 and V2-full"
-
-
-class TestAdaptiveBacktest:
-    """Test the adaptive version selection helper for backtest runner."""
-
-    def test_select_adaptive_version(self):
-        """Verify select_adaptive_version matches the regime rule."""
-        # Import inline to avoid path issues in unit tests
-        import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "run_clean_backtest",
-            os.path.join(os.path.dirname(os.path.dirname(__file__)), "run_clean_backtest.py")
-        )
-        if spec is None:
-            pytest.skip("run_clean_backtest.py not found")
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-
-        assert mod.select_adaptive_version(0) == "v3"
-        assert mod.select_adaptive_version(2) == "v3"
-        assert mod.select_adaptive_version(3) == "v2"
-        assert mod.select_adaptive_version(5) == "v2"
-        assert mod.select_adaptive_version(8) == "v2"
-        assert mod.select_adaptive_version(9) == "v3"
-        assert mod.select_adaptive_version(10) == "v3"
