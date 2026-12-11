@@ -11,10 +11,10 @@ from typing import Any, Optional
 
 from bh_ftmo.trading.oanda_trader import OandaTrader, OandaTraderConfig, OandaTraderError
 from bud.auto_v2 import _ENTRY_MODE_BY_STRATEGY
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
-JOURNAL_PATH = LOG_DIR / "bh_ftmo_trader_journal.csv"
-OUTCOMES_PATH = LOG_DIR / "bh_ftmo_outcomes.csv"
+JOURNAL_PATH = JOURNAL_DIR / "bh_ftmo_trader_journal.csv"
+OUTCOMES_PATH = JOURNAL_DIR / "bh_ftmo_outcomes.csv"
 
 OUTCOME_FIELDS = [
     "reconciled_ts_utc", "trade_id", "tag", "source", "strategy", "pair",

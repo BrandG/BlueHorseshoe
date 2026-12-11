@@ -20,6 +20,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$REPO_ROOT/paths.sh"
 LOG_DIR="$BH_LOG_DIR"
+REPORT_DIR="$BH_REPORT_DIR"
 GRAPH_DIR="$BH_GRAPH_DIR"
 
 MAX_LINES="${ROTATE_MAX_LINES:-20000}"   # tail kept per *.log
@@ -48,7 +49,7 @@ done
 # fresh and an -mtime prune never catches them.
 cutoff=$(date -d "-$KEEP_DAYS days" '+%Y-%m-%d')
 pruned=0
-for f in "$LOG_DIR"/*report_*.html; do
+for f in "$REPORT_DIR"/*report_*.html; do
   d=$(basename "$f" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
   if [ -n "$d" ] && [[ "$d" < "$cutoff" ]]; then
     rm -f "$f"; pruned=$((pruned+1))
@@ -59,7 +60,7 @@ done
 # 2b. Prune archived briefing HTML older than BRIEFING_KEEP_DAYS. These are
 # write-once (mtime == creation), so an mtime cutoff is correct here.
 bpruned=0
-for dir in "$LOG_DIR/briefings" "$LOG_DIR/briefings_ftmo"; do
+for dir in "$REPORT_DIR/briefings" "$REPORT_DIR/briefings_ftmo"; do
   [ -d "$dir" ] || continue
   while IFS= read -r f; do
     rm -f "$f"; bpruned=$((bpruned+1))

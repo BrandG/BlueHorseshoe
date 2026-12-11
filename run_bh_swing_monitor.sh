@@ -2,7 +2,7 @@
 # BH Swing intraday monitor (Phase 0: read-only) — cron wrapper.
 # Cron suggestion (US market hours, weekdays):
 #   */5 13-21 * * 1-5 /root/BlueHorseshoe/run_bh_swing_monitor.sh
-# Reconciles IBKR truth into var/logs/bh_swing_journal.csv and regenerates
+# Reconciles IBKR truth into var/journals/bh_swing_journal.csv and regenerates
 # var/graphs/swing_tracker.html. Does not place, modify, or cancel orders.
 
 REPO="/root/BlueHorseshoe"

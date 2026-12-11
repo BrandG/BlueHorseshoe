@@ -25,7 +25,7 @@ REPO="/root/BlueHorseshoe"
 source "$REPO/paths.sh"
 SNAPSHOT="$REPO/ops/crontab.txt"
 LOG="$BH_LOG_DIR/crontab_drift.log"
-ALERT_STATE="$BH_LOG_DIR/.crontab_drift.last_alert"
+ALERT_STATE="$BH_STATE_DIR/.crontab_drift.last_alert"
 
 ts() { date -u '+%Y-%m-%dT%H:%M:%SZ'; }
 

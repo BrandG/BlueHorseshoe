@@ -27,9 +27,9 @@ from pathlib import Path
 from typing import Optional
 
 import pandas as pd
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
-FIRE_HISTORY_PATH = LOG_DIR / "bud_fire_history.csv"
+FIRE_HISTORY_PATH = JOURNAL_DIR / "bud_fire_history.csv"
 FIRE_HISTORY_FIELDS = ("bar_ts", "run_utc", "cells_evaluated", "cells_fired", "accepted")
 
 

@@ -15,7 +15,7 @@ This file tracks all predictions made by the BlueHorseshoe system and their outc
 
 ```
 ### Prediction Date: YYYY-MM-DD
-**Report:** var/logs/report_YYYY-MM-DD.html
+**Report:** var/reports/report_YYYY-MM-DD.html
 **Market Date:** YYYY-MM-DD (trading day)
 
 #### Top Candidates Predicted:
@@ -46,7 +46,7 @@ This file tracks all predictions made by the BlueHorseshoe system and their outc
 ## 2026 Predictions
 
 ### Prediction Date: 2026-02-08 (Saturday)
-**Report:** var/logs/report_2026-02-09.html
+**Report:** var/reports/report_2026-02-09.html
 **Market Date:** 2026-02-09 (Monday)
 
 #### Top Candidates Predicted:
@@ -101,7 +101,7 @@ This file tracks all predictions made by the BlueHorseshoe system and their outc
 
 ## Prediction Archive
 
-All HTML reports are stored in `var/logs/` with naming convention:
+All HTML reports are stored in `var/reports/` with naming convention:
 - `report_YYYY-MM-DD.html` (where date = market/trading day)
 
 **IMPORTANT:** Never delete prediction reports! They are our audit trail and proof of system performance.

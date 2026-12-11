@@ -231,7 +231,7 @@ def run(
     if not Path(db_path).exists():
         raise FileNotFoundError(f"DuckDB store not found at {db_path}")
 
-    out_path = Path(out) if out else Path(settings.logs_path) / "split_gap_candidates.csv"
+    out_path = Path(out) if out else Path(settings.reports_path) / "split_gap_candidates.csv"
 
     con = duckdb.connect(db_path, read_only=True)
     try:
@@ -271,7 +271,7 @@ def main() -> None:
                         help=f"Skip steps where prior close < this (penny noise; default {DEFAULT_MIN_PREV_CLOSE}).")
     parser.add_argument("--since", type=str, default=None, help="Only scan bars on/after this date (YYYY-MM-DD).")
     parser.add_argument("--symbols", type=str, default=None, help="Comma-separated symbol allow-list (default: whole universe).")
-    parser.add_argument("--out", type=str, default=None, help="Output CSV path (default var/logs/split_gap_candidates.csv).")
+    parser.add_argument("--out", type=str, default=None, help="Output CSV path (default var/reports/split_gap_candidates.csv).")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")

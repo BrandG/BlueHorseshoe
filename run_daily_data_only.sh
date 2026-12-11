@@ -15,7 +15,7 @@
 #   * journal import/reconcile/review  (IBKR fills — nothing is trading)
 #   * hypothesis evaluation  (--evaluate)
 #
-# NOTE: `main.py -p` still WRITES the HTML report files into var/logs/ — report
+# NOTE: `main.py -p` still WRITES the HTML report files into var/reports/ — report
 # generation is not separable from scoring without a code change. The report is
 # now emailed via `src/send_report_email.py` (restored 2026-09-08), and
 # scripts/rotate_logs.sh still prunes the HTML files after 21 days.
@@ -126,7 +126,7 @@ if [ "$DOW" -eq 6 ]; then
 else
     REPORT_DATE=$(date -d "yesterday" +%Y-%m-%d 2>/dev/null || date -v-1d +%Y-%m-%d)
 fi
-if [ -f "$BH_LOG_DIR/arcade_report_${REPORT_DATE}.html" ]; then
+if [ -f "$BH_REPORT_DIR/arcade_report_${REPORT_DATE}.html" ]; then
     $STATUS complete report
 else
     echo "WARNING: Report file not found for ${REPORT_DATE}" >> "$LOG"

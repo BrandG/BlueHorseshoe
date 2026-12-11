@@ -22,9 +22,9 @@ from pathlib import Path
 import requests
 
 from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig, QuoteData
-from bh_common.paths import LOG_DIR
+from bh_common.paths import STATE_DIR
 
-EXECUTIONS_CACHE_PATH = LOG_DIR / "ibkr_executions_cache.json"
+EXECUTIONS_CACHE_PATH = STATE_DIR / "ibkr_executions_cache.json"
 
 logger = logging.getLogger("bh_live.status")
 
@@ -296,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
                              "reqExecutions only returns the current "
                              "session's fills regardless of this value — "
                              "older fills come from the local cache at "
-                             "var/logs/ibkr_executions_cache.json.")
+                             "var/state/ibkr_executions_cache.json.")
     parser.add_argument("--verbose", "-v", action="store_true")
     args = parser.parse_args(argv)
 

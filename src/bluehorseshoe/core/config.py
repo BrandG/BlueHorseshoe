@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from bh_common.paths import GRAPH_DIR, LOG_DIR, STATE_DIR
+from bh_common.paths import GRAPH_DIR, JOURNAL_DIR, LOG_DIR, REPORT_DIR, STATE_DIR
 
 # Derive repo root from this file's location:
 #   config.py is at src/bluehorseshoe/core/config.py → parents[3] = repo root
@@ -134,6 +134,8 @@ class Settings(BaseSettings):
     # File Paths
     base_path: str = str(STATE_DIR)
     logs_path: str = str(LOG_DIR)
+    reports_path: str = str(REPORT_DIR)
+    journals_path: str = str(JOURNAL_DIR)
     graphs_path: str = str(GRAPH_DIR)
     weights_path: str = f"{REPO_ROOT}/src/weights.json"
 

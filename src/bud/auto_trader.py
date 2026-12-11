@@ -58,11 +58,11 @@ from bh_ftmo.trading.safety import (
     estimate_order_margin,
     margin_headroom,
 )
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
 CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
-JOURNAL_PATH = LOG_DIR / "bh_ftmo_trader_journal.csv"
+JOURNAL_PATH = JOURNAL_DIR / "bh_ftmo_trader_journal.csv"
 
 R3B_SOURCE = "rising_3bar"
 V2_SOURCE = "v2"

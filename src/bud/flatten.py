@@ -33,9 +33,9 @@ from bh_ftmo.trading.oanda_trader import (
     OandaTraderError,
 )
 from bh_ftmo.trading.safety import margin_utilization
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
-JOURNAL_PATH = LOG_DIR / "bh_ftmo_flatten_journal.csv"
+JOURNAL_PATH = JOURNAL_DIR / "bh_ftmo_flatten_journal.csv"
 
 DEFAULT_TARGET_UTIL = 0.25
 DEFAULT_MAX_CLOSES = 30

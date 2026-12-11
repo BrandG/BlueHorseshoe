@@ -94,7 +94,7 @@ def create_cli_context(read_only_store: bool = True) -> Generator[CLIContext, No
     container = create_app_container()
 
     # Create report writer for CLI output
-    report_path = f"{container.settings.logs_path}/report.txt"
+    report_path = f"{container.settings.reports_path}/report.txt"
     report_writer = ReportWriter(log_path=report_path)
 
     # Create context object

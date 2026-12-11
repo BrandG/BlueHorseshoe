@@ -13,9 +13,9 @@ from dataclasses import dataclass, fields
 from datetime import datetime, timezone
 from typing import Iterable
 
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
-JOURNAL_PATH = os.path.join(LOG_DIR, "bh_swing_journal.csv")
+JOURNAL_PATH = os.path.join(JOURNAL_DIR, "bh_swing_journal.csv")
 
 # Event vocabulary.
 #
@@ -60,7 +60,7 @@ EVENT_SKIP_POSITION_CAP = "skip_position_cap"
 
 @dataclass
 class JournalRow:
-    """One line in var/logs/bh_swing_journal.csv."""
+    """One line in var/journals/bh_swing_journal.csv."""
     ts_utc: str = ""
     run_mode: str = ""           # "live" | "dry-run"
     event: str = ""

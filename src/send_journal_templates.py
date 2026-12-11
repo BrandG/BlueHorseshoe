@@ -2,12 +2,12 @@
 """Send journal CSV templates via email."""
 import os
 import logging
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-LOGS_DIR = str(LOG_DIR)
+JOURNALS_DIR = str(JOURNAL_DIR)
 
 TEMPLATES = [
     "journal_executed_trades.csv",
@@ -21,7 +21,7 @@ def main():
 
     attachments = []
     for filename in TEMPLATES:
-        path = os.path.join(LOGS_DIR, filename)
+        path = os.path.join(JOURNALS_DIR, filename)
         if not os.path.exists(path):
             logger.error("Template not found: %s", path)
             return

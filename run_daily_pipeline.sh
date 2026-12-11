@@ -125,7 +125,7 @@ if [ "$DOW" -eq 6 ]; then
 else
     REPORT_DATE=$(date -d "yesterday" +%Y-%m-%d 2>/dev/null || date -v-1d +%Y-%m-%d)
 fi
-if [ -f "$BH_LOG_DIR/arcade_report_${REPORT_DATE}.html" ]; then
+if [ -f "$BH_REPORT_DIR/arcade_report_${REPORT_DATE}.html" ]; then
     $STATUS complete report
 else
     echo "WARNING: Report file not found for ${REPORT_DATE}" >> "$LOG"

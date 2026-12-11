@@ -19,7 +19,7 @@ from pymongo import MongoClient
 
 from bluehorseshoe.core.config import get_settings
 from bluehorseshoe.data.duckdb_store import DuckDBStore
-from bh_common.paths import LOG_DIR
+from bh_common.paths import STATE_DIR
 
 DEFAULT_FLOOR = "2015-01-01"
 TRADING_DAY_SOURCE_SYMBOL = "SPY"
@@ -41,7 +41,7 @@ def main() -> int:
     floor = os.environ.get("BACKFILL_FLOOR_DATE", DEFAULT_FLOOR)
     skip_path = Path(os.environ.get(
         "BACKFILL_SKIP_FILE",
-        LOG_DIR / "score_backfill_skip.txt",
+        STATE_DIR / "score_backfill_skip.txt",
     ))
 
     settings = get_settings()

@@ -92,7 +92,7 @@ def main() -> int:
             config=PaperTradeConfig(
                 total_investment=s.paper_total_investment,
                 max_positions=s.paper_max_positions,
-                logs_path=s.logs_path,
+                logs_path=s.journals_path,
                 fill_anchored_execution=True,
                 fractional_shares=False,
             ),

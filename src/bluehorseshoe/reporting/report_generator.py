@@ -14,7 +14,7 @@ from typing import Optional, Union
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator
 import mplfinance as mpf #pylint: disable=import-error
-from bh_common.paths import GRAPH_DIR, LOG_DIR
+from bh_common.paths import GRAPH_DIR, REPORT_DIR
 
 @dataclass
 class GraphData:
@@ -216,7 +216,7 @@ class ReportSingleton(ReportWriter):
         with self._lock:
             if not getattr(self, '_initialized', False):
                 # Call parent __init__ with default path
-                super().__init__(log_path=LOG_DIR / "report.txt")
+                super().__init__(log_path=REPORT_DIR / "report.txt")
                 self._initialized = True
 
     def __enter__(self) -> 'ReportSingleton':

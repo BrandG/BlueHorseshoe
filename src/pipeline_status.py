@@ -18,9 +18,9 @@ import json
 import os
 import sys
 from datetime import datetime
-from bh_common.paths import LOG_DIR
+from bh_common.paths import STATE_DIR
 
-STATUS_FILE = os.path.join(LOG_DIR, "pipeline_status.json")
+STATUS_FILE = os.path.join(STATE_DIR, "pipeline_status.json")
 STEPS = ["update", "predict", "report", "email", "evaluate"]
 
 

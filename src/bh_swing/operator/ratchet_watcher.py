@@ -16,11 +16,11 @@ import sys
 
 from bh_swing import journal
 from bluehorseshoe.core.email_service import EmailService
+from bh_common.paths import LOG_DIR, STATE_DIR
 
 JOURNAL_PATH = journal.JOURNAL_PATH
-_LOGDIR = os.path.dirname(JOURNAL_PATH)
-STATE_PATH = os.path.join(_LOGDIR, "ratchet_watcher_state.json")
-LOG_PATH = os.path.join(_LOGDIR, "ratchet_watcher.log")
+STATE_PATH = os.path.join(STATE_DIR, "ratchet_watcher_state.json")
+LOG_PATH = os.path.join(LOG_DIR, "ratchet_watcher.log")
 WATCH_EVENT = "stop_ratcheted"
 
 # Explicit logger config — basicConfig() no-ops once an imported module configures root.

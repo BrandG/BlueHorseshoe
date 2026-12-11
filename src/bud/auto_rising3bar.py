@@ -47,11 +47,11 @@ from bh_ftmo.trading.safety import (
     direction_gate_allows,
     margin_gate_allows,
 )
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
 CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
-JOURNAL_PATH = LOG_DIR / "bh_ftmo_paper_journal.csv"
+JOURNAL_PATH = JOURNAL_DIR / "bh_ftmo_paper_journal.csv"
 
 # Strategy parameters — match the validated research configuration
 STOP_PCT = 0.015

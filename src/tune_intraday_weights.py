@@ -37,7 +37,7 @@ from bluehorseshoe.analysis.intraday_context import (
     range_expansion,
     LOOKBACK_DAYS,
 )
-from bh_common.paths import LOG_DIR
+from bh_common.paths import REPORT_DIR
 
 load_dotenv()
 
@@ -455,7 +455,7 @@ def run_tuning(args):
 
     # Write results
     out_path = os.path.join(
-        LOG_DIR, "intraday_weight_tuning.csv"
+        REPORT_DIR, "intraday_weight_tuning.csv"
     )
     if results:
         with open(out_path, "w", newline="") as f:

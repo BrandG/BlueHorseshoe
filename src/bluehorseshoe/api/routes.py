@@ -14,7 +14,7 @@ from bluehorseshoe.core.config import Settings
 from bluehorseshoe.core.service import get_latest_market_date
 from bluehorseshoe.data.ibkr_client import IBKRClient
 import logging
-from bh_common.paths import LOG_DIR
+from bh_common.paths import STATE_DIR
 
 router = APIRouter()
 logger = logging.getLogger("bluehorseshoe.api")
@@ -471,7 +471,7 @@ async def list_reports(config: Settings = Depends(get_config)):
 
     # Scan logs_path for each report variant ("<type>_report_<date>.html").
     for variant in ("full", "email", "arcade"):
-        for f in glob.glob(os.path.join(config.logs_path, f"{variant}_report_*.html")):
+        for f in glob.glob(os.path.join(config.reports_path, f"{variant}_report_*.html")):
             date = os.path.basename(f).replace(f"{variant}_report_", "").replace(".html", "")
             dates_info.setdefault(date, {})[variant] = f
 
@@ -493,7 +493,7 @@ async def get_email_report(date: str, config: Settings = Depends(get_config)):
     """
     Retrieve the email variant of an HTML report by date (YYYY-MM-DD).
     """
-    file_path = os.path.join(config.logs_path, f"email_report_{date}.html")
+    file_path = os.path.join(config.reports_path, f"email_report_{date}.html")
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail=f"Email report for {date} not found")
     return FileResponse(file_path, media_type="text/html")
@@ -504,7 +504,7 @@ async def get_report(date: str, config: Settings = Depends(get_config)):
     """
     Retrieve a specific HTML report by date (YYYY-MM-DD).
     """
-    file_path = os.path.join(config.logs_path, f"full_report_{date}.html")
+    file_path = os.path.join(config.reports_path, f"full_report_{date}.html")
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail=f"Report for {date} not found")
     return FileResponse(file_path, media_type="text/html")
@@ -515,7 +515,7 @@ async def get_arcade_report(date: str, config: Settings = Depends(get_config)):
     """
     Retrieve the arcade-themed HTML report by date (YYYY-MM-DD).
     """
-    file_path = os.path.join(config.logs_path, f"arcade_report_{date}.html")
+    file_path = os.path.join(config.reports_path, f"arcade_report_{date}.html")
     if not os.path.exists(file_path):
         raise HTTPException(status_code=404, detail=f"Arcade report for {date} not found")
     return FileResponse(file_path, media_type="text/html")
@@ -529,7 +529,7 @@ async def health_check():
     return {"status": "ok", "service": "bluehorseshoe-api"}
 
 
-_PIPELINE_STATUS_FILE = os.path.join(LOG_DIR, "pipeline_status.json")
+_PIPELINE_STATUS_FILE = os.path.join(STATE_DIR, "pipeline_status.json")
 
 
 @router.get("/pipeline/status")

@@ -89,7 +89,7 @@ docker exec bluehorseshoe python src/main.py -r 2026-02-10
 
 ### Verify Files
 ```bash
-ls -lh var/logs/report_*_email.html
+ls -lh var/reports/report_*_email.html
 ```
 
 ### Test Email Logic
@@ -97,7 +97,7 @@ ls -lh var/logs/report_*_email.html
 from bluehorseshoe.core.email_service import EmailService
 service = EmailService()
 # Will automatically use email-friendly version if it exists
-service.send_report('var/logs/report_2026-02-10.html')
+service.send_report('var/reports/report_2026-02-10.html')
 ```
 
 ## Daily Pipeline Behavior
@@ -106,8 +106,8 @@ service.send_report('var/logs/report_2026-02-10.html')
 1. Update market data
 2. Generate predictions
 3. Create both report versions:
-   - Full: `var/logs/report_YYYY-MM-DD.html`
-   - Email: `var/logs/report_YYYY-MM-DD_email.html`
+   - Full: `var/reports/report_YYYY-MM-DD.html`
+   - Email: `var/reports/report_YYYY-MM-DD_email.html`
 4. Send email:
    - Body: Email-friendly version (simplified, no JS)
    - Attachment: Full interactive version (for offline viewing)

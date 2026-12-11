@@ -132,7 +132,7 @@ existing crontab-drift check). **Est. ~1 day total.**
 ./run.sh python src/bluehorseshoe/maintenance/delisting_sweep.py --min-untraded 10 --confirm-av
 ```
 
-Read-only. Writes `var/logs/delisting_sweep_candidates.csv` and prints a summary
+Read-only. Writes `var/reports/delisting_sweep_candidates.csv` and prints a summary
 (threshold census, active-candidate count, how many carry a zombie market-cap
 that currently passes the mcap filter, protected-symbol exclusions, sample rows).
 

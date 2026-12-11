@@ -111,7 +111,7 @@ db.close()
 - `var/logs/phase3e_q1_analysis.csv` - Q1 results
 - `var/logs/phase3e_q2_analysis.csv` - Q2 results
 - `var/logs/phase3a_backtest_log.csv` - All backtest data
-- `var/logs/report_2026-02-09.html` - Monday prediction
+- `var/reports/report_2026-02-09.html` - Monday prediction
 
 ### Analysis Scripts
 - `src/analyze_phase3e_q1.py` - Q1 analyzer (with validity filter)

@@ -115,7 +115,7 @@ if __name__ == "__main__":
                             message="Maximum Likelihood optimization failed to ")
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
 
-    # Arcade reports in var/logs/ are date-stamped and preserved across runs
+    # Arcade reports in var/reports/ are date-stamped and preserved across runs
 
     if "-u" in sys.argv:
         logging.info("Performing bellwether check...")
@@ -221,7 +221,7 @@ if __name__ == "__main__":
                 pt_config = PaperTradeConfig(
                     total_investment=ctx.config.paper_total_investment,
                     max_positions=ctx.config.paper_max_positions,
-                    logs_path=ctx.config.logs_path,
+                    logs_path=ctx.config.journals_path,
                     slots_deep_oversold=ctx.config.paper_slots_deep_oversold,
                     conviction_sizing=ctx.config.paper_conviction_sizing,
                     max_position_mult=ctx.config.paper_max_position_mult,
@@ -345,7 +345,7 @@ if __name__ == "__main__":
                         pt_config = PaperTradeConfig(
                             total_investment=ctx.config.paper_total_investment,
                             max_positions=ctx.config.paper_max_positions,
-                            logs_path=ctx.config.logs_path,
+                            logs_path=ctx.config.journals_path,
                             slots_deep_oversold=ctx.config.paper_slots_deep_oversold,
                             conviction_sizing=ctx.config.paper_conviction_sizing,
                             max_position_mult=ctx.config.paper_max_position_mult,
@@ -965,7 +965,7 @@ if __name__ == "__main__":
                 print("No symbols to monitor. Provide --symbols or create src/watchlist.txt")
                 sys.exit(1)
 
-            csv_path = f"{ctx.config.logs_path}/watchlist_{time.strftime('%Y-%m-%d')}.csv"
+            csv_path = f"{ctx.config.reports_path}/watchlist_{time.strftime('%Y-%m-%d')}.csv"
             monitor = WatchlistMonitor(
                 client=ctx.ibkr,
                 symbols=symbols,

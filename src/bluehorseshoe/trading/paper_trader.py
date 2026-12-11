@@ -15,7 +15,7 @@ from pymongo.database import Database
 from bluehorseshoe.analysis.constants import RANGE_SUPPORT_RATCHET_ATR, RANGE_SUPPORT_STOP_MULT
 from bluehorseshoe.data.ibkr_client import IBKRClient
 from bluehorseshoe.trading.trade_models import make_idea_id, make_order_ref, normalize_strategy
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
 # range_support exit is a native, broker-managed trailing stop: initial trigger at the 1xATR entry
 # stop, trailing distance at RANGE_SUPPORT_RATCHET_ATR (2xATR). The trail distance is this ratio
@@ -30,7 +30,9 @@ class PaperTradeConfig:
     """Configuration for paper trading."""
     total_investment: float = 10000.0
     max_positions: int = 10
-    logs_path: str = str(LOG_DIR)
+    # Folder for the per-day paper_trades_<date>.csv journal. The field keeps its
+    # old name because callers and tests pass it by keyword.
+    logs_path: str = str(JOURNAL_DIR)
     # Slots reserved for the deep_oversold sleeve (of max_positions); remainder
     # shared by legacy strategies. Spillover allowed (idle reserved slots on one
     # side fill from the other). 0 disables reservation (pure global top-N).

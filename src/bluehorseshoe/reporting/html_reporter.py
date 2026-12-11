@@ -14,7 +14,7 @@ from bluehorseshoe.analysis.strategy_registry import get_all_strategies
 from bluehorseshoe.core.market_calendar import get_holiday_warning
 from bluehorseshoe.data.historical_data import load_historical_data
 from bluehorseshoe.reporting.track_record import compute_track_record
-from bh_common.paths import GRAPH_DIR, LOG_DIR
+from bh_common.paths import GRAPH_DIR, REPORT_DIR
 
 class HTMLReporter:
     """
@@ -28,7 +28,7 @@ class HTMLReporter:
     TRACK_RECORD_LOOKBACK_DAYS = 60
     TRACK_RECORD_TIERS = (10, 50)
 
-    def __init__(self, output_dir: str = str(LOG_DIR), graphs_dir: str = str(GRAPH_DIR), database=None):
+    def __init__(self, output_dir: str = str(REPORT_DIR), graphs_dir: str = str(GRAPH_DIR), database=None):
         """
         Initialize HTMLReporter with optional dependency injection.
 

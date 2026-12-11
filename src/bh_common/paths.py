@@ -15,9 +15,16 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 # Everything the system writes while it runs lives under var/, outside src/.
 VAR_DIR = REPO_ROOT / "var"
 
-# Process logs, plus (for now) the daily HTML reports, trade journals and
-# small status files that have always been written alongside them.
+# Process logs only: what a run printed, safe to rotate and delete.
 LOG_DIR = VAR_DIR / "logs"
+
+# Output made for a person to read: the daily HTML reports, briefings,
+# analysis and sweep CSVs. Regenerable.
+REPORT_DIR = VAR_DIR / "reports"
+
+# Append-only records of what was traded, filled or simulated. Not
+# regenerable -- back these up.
+JOURNAL_DIR = VAR_DIR / "journals"
 
 # Generated HTML and chart images.
 GRAPH_DIR = VAR_DIR / "graphs"
@@ -25,7 +32,8 @@ GRAPH_DIR = VAR_DIR / "graphs"
 # Trained model files (*.joblib).
 MODEL_DIR = VAR_DIR / "models"
 
-# Equities loader state: invalid_symbols.txt and per-symbol fallback files.
+# Small files a process reads back on its next run: pipeline status, caches,
+# skip lists, invalid_symbols.txt and the per-symbol fallback files.
 STATE_DIR = VAR_DIR / "state"
 
 # Symbols that raised during scoring; appended to by the prediction run.

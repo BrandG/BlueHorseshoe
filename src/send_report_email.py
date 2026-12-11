@@ -10,22 +10,22 @@ import sys
 import os
 import glob
 import logging
-from bh_common.paths import LOG_DIR
+from bh_common.paths import REPORT_DIR
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-LOGS_DIR = str(LOG_DIR)
+REPORTS_DIR = str(REPORT_DIR)
 
 
 def find_report(date: str = None) -> str | None:
     """Find report path by date, or the most recent report if no date given."""
     if date:
-        path = os.path.join(LOGS_DIR, f"full_report_{date}.html")
+        path = os.path.join(REPORTS_DIR, f"full_report_{date}.html")
         return path if os.path.exists(path) else None
 
     # Find most recent full report (email/arcade variants have their own prefixes)
-    pattern = os.path.join(LOGS_DIR, "full_report_*.html")
+    pattern = os.path.join(REPORTS_DIR, "full_report_*.html")
     files = glob.glob(pattern)
     if not files:
         return None
@@ -38,7 +38,7 @@ def main():
 
     if not report_path:
         label = date or "latest"
-        logger.error(f"No report found for '{label}' in {LOGS_DIR}")
+        logger.error(f"No report found for '{label}' in {REPORTS_DIR}")
         sys.exit(1)
 
     logger.info(f"Sending report: {report_path}")

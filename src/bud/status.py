@@ -29,15 +29,14 @@ from bh_ftmo.trading.safety import (
     count_open_directions,
     margin_utilization,
 )
-from bh_common.paths import LOG_DIR
+from bh_common.paths import JOURNAL_DIR
 
-LOGS_DIR = LOG_DIR
 
 JOURNALS = {
-    "bh_ftmo_trader": LOGS_DIR / "bh_ftmo_trader_journal.csv",
-    "rising_3bar": LOGS_DIR / "bh_ftmo_paper_journal.csv",
-    "v2_paper":    LOGS_DIR / "bh_ftmo_v2_paper_journal.csv",
-    "flatten":     LOGS_DIR / "bh_ftmo_flatten_journal.csv",
+    "bh_ftmo_trader": JOURNAL_DIR / "bh_ftmo_trader_journal.csv",
+    "rising_3bar": JOURNAL_DIR / "bh_ftmo_paper_journal.csv",
+    "v2_paper":    JOURNAL_DIR / "bh_ftmo_v2_paper_journal.csv",
+    "flatten":     JOURNAL_DIR / "bh_ftmo_flatten_journal.csv",
 }
 
 

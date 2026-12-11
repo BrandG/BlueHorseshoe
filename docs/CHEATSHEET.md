@@ -157,8 +157,8 @@ These gates reject ~75% of fires; rejections are journaled (`skip_margin_budget`
 | :20 | `run_bh_briefing.sh` | v2-cell report (no email) |
 | :25 | _(removed 2026-08-17)_ | was `run_bh_briefing_ftmo.sh` |
 
-Plus a weekday 22:30 UTC summary email. Logs: `var/logs/bh_ftmo_trader{.log,_journal.csv}`,
-`bh_ftmo_outcomes.csv`, `bh_briefing*.log`; HTML archives under `var/logs/briefings/`.
+Plus a weekday 22:30 UTC summary email. Logs: `var/logs/bh_ftmo_trader.log`, `var/journals/bh_ftmo_trader_journal.csv`,
+`bh_ftmo_outcomes.csv`, `bh_briefing*.log`; HTML archives under `var/reports/briefings/`.
 
 ### Quick reference
 
