@@ -77,19 +77,8 @@ Both droplets share the same DigitalOcean VPC (private 10.x.x.x network). Resear
 docker exec bh-research python src/main.py -t 2025-01-15
 docker exec bh-research python src/main.py -t 2025-01-15 --end 2025-02-15 --interval 7
 
-# Weight optimization
-docker exec bh-research python src/main.py -o
-
-# Versioned backtests
-docker exec bh-research python src/run_clean_backtest.py --version v2
-docker exec bh-research python src/run_clean_backtest.py --version v3
-
-# Comparison scripts
-docker exec bh-research python src/compare_clean_backtests.py
-docker exec bh-research python src/compare_v2_v3.py
-
-# Indicator analysis
-docker exec bh-research python src/analyze_indicator_impact.py
+# Restrict a backtest to one strategy
+docker exec bh-research python src/main.py -t 2025-01-15 --strategy mean_reversion
 ```
 
 ## Teardown
