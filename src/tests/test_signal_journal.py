@@ -3,7 +3,7 @@ import pytest
 from unittest.mock import MagicMock, patch
 from pymongo.errors import DuplicateKeyError
 
-from bluehorseshoe.core.journal import SignalJournal, ALGORITHM_VERSION
+from bluehorseshoe.analysis.signal_journal import SignalJournal, ALGORITHM_VERSION
 
 
 @pytest.fixture
@@ -336,19 +336,19 @@ class TestConfigSnapshot:
 class TestGitCommit:
     """Test git commit capture."""
 
-    @patch("bluehorseshoe.core.journal.subprocess.run")
+    @patch("bluehorseshoe.analysis.signal_journal.subprocess.run")
     def test_git_commit_success(self, mock_run):
         """Successful git rev-parse returns trimmed hash."""
         mock_run.return_value = MagicMock(returncode=0, stdout="abc1234\n")
         assert SignalJournal._get_git_commit() == "abc1234"
 
-    @patch("bluehorseshoe.core.journal.subprocess.run")
+    @patch("bluehorseshoe.analysis.signal_journal.subprocess.run")
     def test_git_commit_failure(self, mock_run):
         """Git failure returns empty string."""
         mock_run.side_effect = FileNotFoundError("git not found")
         assert SignalJournal._get_git_commit() == ""
 
-    @patch("bluehorseshoe.core.journal.subprocess.run")
+    @patch("bluehorseshoe.analysis.signal_journal.subprocess.run")
     def test_git_commit_nonzero_exit(self, mock_run):
         """Non-zero exit code returns empty string."""
         mock_run.return_value = MagicMock(returncode=128, stdout="")

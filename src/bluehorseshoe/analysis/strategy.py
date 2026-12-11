@@ -130,7 +130,7 @@ class SwingTrader:
         # Create SignalJournal (non-fatal if unavailable)
         if database is not None:
             try:
-                from bluehorseshoe.core.journal import SignalJournal  # pylint: disable=import-outside-toplevel
+                from bluehorseshoe.analysis.signal_journal import SignalJournal  # pylint: disable=import-outside-toplevel
                 self.signal_journal = SignalJournal(database=database)
             except Exception:  # pylint: disable=broad-exception-caught
                 self.signal_journal = None

@@ -9,9 +9,9 @@ from pymongo.errors import PyMongoError
 
 # Import our internal modules
 from bluehorseshoe.analysis.ml_overlay import MLOverlayTrainer
-from .symbol_repository import get_symbols, upsert_overview
-from . import symbols
-from .container import create_app_container
+from bluehorseshoe.core.symbol_repository import get_symbols, upsert_overview
+from bluehorseshoe.core import symbols
+from bluehorseshoe.core.container import create_app_container
 
 # Configure logging
 logging.basicConfig(

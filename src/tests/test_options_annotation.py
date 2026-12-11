@@ -179,7 +179,7 @@ def test_non_live_target_date_skips_options_annotation():
 
 
 def test_journal_docs_carry_options_annotation():
-    from bluehorseshoe.core.journal import SignalJournal
+    from bluehorseshoe.analysis.signal_journal import SignalJournal
 
     rows = [{
         "symbol": "AAPL",

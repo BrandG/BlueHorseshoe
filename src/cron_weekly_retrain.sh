@@ -26,7 +26,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-EXEC="$PYTHON -m bluehorseshoe.core.maintenance"
+EXEC="$PYTHON -m bluehorseshoe.maintenance.weekly"
 
 echo "--- Weekly Maintenance Started: $(date) ---"
 
