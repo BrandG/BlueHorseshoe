@@ -8,6 +8,9 @@
 #   ./lint.sh bud bh_ftmo          several sections
 #   ./lint.sh src/bud/briefing.py  explicit file(s) / path(s)
 #   ./lint.sh --list               show the available sections
+#   ./lint.sh --imports            only the import-boundary contract (.importlinter) [fast]
+#
+# The full and --changed runs also check the import-boundary contract.
 #
 # Sections are just the top-level dirs under src/ (bud, bh_ftmo, bluehorseshoe, bh_swing, ...).
 set -uo pipefail
@@ -23,6 +26,21 @@ if [ "${1:-}" = "--list" ]; then
   exit 0
 fi
 
+# Import boundaries: which package may import which. Rules live in .importlinter.
+check_imports() {
+  echo "import boundaries (.importlinter):"
+  local out rc
+  out=$(lint-imports --no-cache 2>&1); rc=$?
+  # Skip the banner when the run got as far as analysing; otherwise show everything.
+  if echo "$out" | grep -q '^Analyzed'; then echo "$out" | sed -n '/^Analyzed/,$p'; else echo "$out"; fi
+  return $rc
+}
+
+if [ "${1:-}" = "--imports" ]; then
+  check_imports
+  exit $?
+fi
+
 # --changed: lint only Python files touched vs BASE (committed-on-branch + staged + unstaged +
 # untracked), restricted to src/. This is the local-change fast path.
 if [ "${1:-}" = "--changed" ]; then
@@ -34,8 +52,9 @@ if [ "${1:-}" = "--changed" ]; then
   if [ -z "$files" ]; then echo "no changed Python files under src/ (vs $base)"; exit 0; fi
   echo "linting changed files (vs $base):"; echo "$files" | sed 's/^/  /'
   # shellcheck disable=SC2086
-  pylint $files
-  exit $?
+  pylint $files; rc=$?
+  check_imports || rc=1
+  exit $rc
 fi
 
 # No args: full tree (preserves the original behavior + linting.txt report).
@@ -44,7 +63,8 @@ if [ "$#" -eq 0 ]; then
   pylint $(find src -name "*.py") > linting.txt
   date
   echo "full report -> linting.txt"
-  exit 0
+  check_imports
+  exit $?
 fi
 
 # Section names and/or explicit paths -> expand to a file list and lint to stdout.

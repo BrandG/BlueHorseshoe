@@ -20,6 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./run.sh ./lint.sh --changed
 # Lint a section or file (fast):  ./run.sh ./lint.sh bud   |   ./run.sh ./lint.sh src/bud/briefing.py
 # Full tree -> linting.txt (slow, for full sweeps):  ./run.sh ./lint.sh   (./lint.sh --list shows sections)
+# Import boundaries only (fast; rules in .importlinter, also run by --changed and the full sweep):  ./run.sh ./lint.sh --imports
 
 # Or activate the venv manually:
 source .venv/bin/activate && PYTHONPATH=src python src/main.py [args]
