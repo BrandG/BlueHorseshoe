@@ -119,6 +119,7 @@ BlueHorseshoe is a quantitative swing trading system that:
 - `symbols.py`: Symbol list management (NASDAQ stocks)
 - `container.py`: Dependency injection container for API/CLI contexts
 - `service.py`: Shared utilities (market date calculations, data loading)
+- `report_writer.py`: `ReportWriter` handles console/file logging
 
 **`src/bluehorseshoe/data/`** - Data ingestion:
 - `historical_data.py`: Fetches OHLCV data from Alpha Vantage with rate limiting (respects `ALPHAVANTAGE_CPS`)
@@ -131,7 +132,6 @@ BlueHorseshoe is a quantitative swing trading system that:
 
 **`src/bluehorseshoe/reporting/`** - Report generation:
 - `html_reporter.py`: `HTMLReporter` generates interactive HTML reports with charts
-- `report_generator.py`: `ReportWriter` handles console/file logging
 
 **`src/bluehorseshoe/trading/`** - Order execution:
 - `paper_trader.py`: `PaperTrader` submits bracket orders (entry + take-profit + stop-loss) to IBKR paper account after prediction. `max_positions` is "have at most N on the book," not "submit N per run" — pre-flight broker occupancy check before sizing, fails closed on unreachable gateway.

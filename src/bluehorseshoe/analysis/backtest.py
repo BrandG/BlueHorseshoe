@@ -20,7 +20,7 @@ from bluehorseshoe.analysis.strategy_registry import get_strategy_keys
 from bluehorseshoe.core.scores import ScoreManager
 from bluehorseshoe.core.symbols import get_symbol_name_list
 from bluehorseshoe.data.historical_data import load_historical_data
-from bluehorseshoe.reporting.report_generator import ReportSingleton
+from bluehorseshoe.core.report_writer import ReportSingleton
 from bh_common.paths import JOURNAL_DIR
 
 

@@ -63,7 +63,7 @@ from bluehorseshoe.core.symbols import (
 from bluehorseshoe.analysis.ml_utils import build_ml_features
 from bluehorseshoe.analysis.strategy_registry import get_all_strategies
 from bluehorseshoe.data.historical_data import load_historical_data
-from bluehorseshoe.reporting.report_generator import ReportWriter, ReportSingleton
+from bluehorseshoe.core.report_writer import ReportWriter, ReportSingleton
 from bh_common.paths import ERROR_SYMBOLS_FILE, MODEL_DIR
 
 @dataclass

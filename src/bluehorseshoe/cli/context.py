@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from typing import Generator, TYPE_CHECKING
 from bluehorseshoe.core.container import create_app_container, AppContainer
 from bluehorseshoe.core.config import Settings
-from bluehorseshoe.reporting.report_generator import ReportWriter
+from bluehorseshoe.core.report_writer import ReportWriter
 from pymongo.database import Database
 
 if TYPE_CHECKING:
