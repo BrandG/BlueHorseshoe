@@ -4,8 +4,8 @@
 #
 # Stand-down variant of run_daily_pipeline.sh, installed 2026-08-07 when
 # automated trading was shut down. Keeps the data flowing so the OHLCV store
-# and the daily scores stay current for research, but does NOT trade, does NOT
-# email, and does NOT touch the broker.
+# and the daily scores stay current for research, but does NOT trade and does
+# NOT touch the broker.
 #
 #   Mon-Fri: active-only OHLCV update -> score/indicator calculation
 #   Saturday: full symbol OHLCV update -> score/indicator calculation
@@ -13,12 +13,12 @@
 # Dropped vs run_daily_pipeline.sh:
 #   * paper order submission  (--no-paper; belt-and-braces with .env)
 #   * journal import/reconcile/review  (IBKR fills — nothing is trading)
-#   * report email  (src/send_report_email.py)
 #   * hypothesis evaluation  (--evaluate)
 #
 # NOTE: `main.py -p` still WRITES the HTML report files into src/logs/ — report
-# generation is not separable from scoring without a code change. Nothing is
-# emailed, and scripts/rotate_logs.sh prunes those files after 21 days.
+# generation is not separable from scoring without a code change. The report is
+# now emailed via `src/send_report_email.py` (restored 2026-09-08), and
+# scripts/rotate_logs.sh still prunes the HTML files after 21 days.
 #
 # To restore full trading, reinstall the original line from ops/crontab.txt:
 #   0 1 * * 2-6  /root/BlueHorseshoe/run_daily_pipeline.sh
@@ -117,7 +117,36 @@ if [ $? -ne 0 ]; then
 fi
 $STATUS complete predict
 
-# Mark pipeline as done. No journal, no email, no evaluate — by design.
+# 4. Verify report was generated (created by predict step)
+$STATUS start report
+# On Saturday, the report is for Friday (2 days ago), not yesterday
+if [ "$DOW" -eq 6 ]; then
+    REPORT_DATE=$(date -d "2 days ago" +%Y-%m-%d 2>/dev/null || date -v-2d +%Y-%m-%d)
+else
+    REPORT_DATE=$(date -d "yesterday" +%Y-%m-%d 2>/dev/null || date -v-1d +%Y-%m-%d)
+fi
+if [ -f "$REPO/src/logs/arcade_report_${REPORT_DATE}.html" ]; then
+    $STATUS complete report
+else
+    echo "WARNING: Report file not found for ${REPORT_DATE}" >> "$LOG"
+    $STATUS fail report "Report file not found for ${REPORT_DATE}"
+fi
+
+# 5. Send report email -- STOOD DOWN 2026-11-24.
+# The report shared the pages@dailylitbits.com sender/DKIM with the dailyLitBits
+# book emails; Gmail spam-filed the reports and then the book emails "because
+# similar messages were spam". Do not re-enable from this address. To restore,
+# uncomment AND send from a separate sender/subdomain.
+# $STATUS start email
+# $PYTHON src/send_report_email.py >> "$LOG" 2>&1
+# if [ $? -ne 0 ]; then
+#     echo "WARNING: Email send failed at $(date)" >> "$LOG"
+#     $STATUS fail email "Email send failed"
+# else
+#     $STATUS complete email
+# fi
+
+# Mark pipeline as done. No journal, no evaluate — by design.
 $STATUS finish
 
 echo "--- Daily DATA-ONLY Pipeline Finished: $(date) ---" >> "$LOG"

@@ -98,6 +98,8 @@
 # ====================
 # Hourly content dispatch.
 0 * * * *  docker exec dailylitbits python dispatch.py >> /var/log/dailylitbits.log 2>&1
+# Brevo blocklist -> app suppression list, ten minutes before each dispatch run.
+50 * * * *  docker exec dailylitbits python suppression.py >> /var/log/dailylitbits_suppression.log 2>&1
 # AI summarizer once daily at 20:00.
 0 20 * * *  docker exec dailylitbits python summarize.py >> /var/log/dailylitbits_ai.log 2>&1
 # Backup at 02:00 daily.
