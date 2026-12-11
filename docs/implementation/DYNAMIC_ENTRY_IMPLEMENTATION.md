@@ -10,7 +10,7 @@ February 3, 2026
 
 ## Changes Made
 
-### 1. Configuration Constants (`src/bluehorseshoe/analysis/constants.py`)
+### 1. Configuration Constants (`src/bluehorseshoe/core/constants.py`)
 
 Added three new configuration blocks:
 
@@ -159,7 +159,7 @@ If validation shows negative results:
 
 ## Files Modified
 
-1. `src/bluehorseshoe/analysis/constants.py` - Configuration
+1. `src/bluehorseshoe/core/constants.py` - Configuration
 2. `src/bluehorseshoe/analysis/strategy.py` - Core logic
 3. `src/tests/test_dynamic_entry.py` - New test file
 4. `src/analyze_entry_discounts.py` - New analysis tool
@@ -169,7 +169,7 @@ If validation shows negative results:
 
 ### Adjusting Thresholds
 
-Edit `src/bluehorseshoe/analysis/constants.py`:
+Edit `src/bluehorseshoe/core/constants.py`:
 
 ```python
 # Make EXTREME tier easier to reach (more aggressive entries)

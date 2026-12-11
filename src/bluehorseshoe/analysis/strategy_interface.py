@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional
 
 import pandas as pd
 
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     MIN_STOCK_PRICE,
     MAX_STOCK_PRICE,
     MIN_RR_RATIO_BASELINE,
@@ -354,7 +354,7 @@ class BaselineStrategy(TradingStrategy):
 
         # Intraday Context bonus (daily-bar proxy)
         from bluehorseshoe.analysis.intraday_context import compute_daily_context
-        from bluehorseshoe.analysis.constants import INTRADAY_CONTEXT_WEIGHT
+        from bluehorseshoe.core.constants import INTRADAY_CONTEXT_WEIGHT
         ctx_result = compute_daily_context(df)
         ctx_bonus = ctx_result["context_score"] * INTRADAY_CONTEXT_WEIGHT
         score_components["intraday_context"] = ctx_bonus
@@ -451,7 +451,7 @@ class BaselineStrategy(TradingStrategy):
 
         # Intraday Context bonus (daily-bar proxy)
         from bluehorseshoe.analysis.intraday_context import compute_daily_context
-        from bluehorseshoe.analysis.constants import INTRADAY_CONTEXT_WEIGHT
+        from bluehorseshoe.core.constants import INTRADAY_CONTEXT_WEIGHT
         ctx_result = compute_daily_context(df)
         ctx_bonus = ctx_result["context_score"] * INTRADAY_CONTEXT_WEIGHT
         score_components["intraday_context"] = ctx_bonus
@@ -545,7 +545,7 @@ class MeanReversionStrategy(TradingStrategy):
 
         # Intraday Context bonus (daily-bar proxy)
         from bluehorseshoe.analysis.intraday_context import compute_daily_context
-        from bluehorseshoe.analysis.constants import INTRADAY_CONTEXT_WEIGHT_MR
+        from bluehorseshoe.core.constants import INTRADAY_CONTEXT_WEIGHT_MR
         ctx_result = compute_daily_context(df)
         ctx_bonus = ctx_result["context_score"] * INTRADAY_CONTEXT_WEIGHT_MR
         score_components["intraday_context"] = ctx_bonus
@@ -610,7 +610,7 @@ class MeanReversionStrategy(TradingStrategy):
 
         # Intraday Context bonus (daily-bar proxy)
         from bluehorseshoe.analysis.intraday_context import compute_daily_context
-        from bluehorseshoe.analysis.constants import INTRADAY_CONTEXT_WEIGHT_MR
+        from bluehorseshoe.core.constants import INTRADAY_CONTEXT_WEIGHT_MR
         ctx_result = compute_daily_context(df)
         ctx_bonus = ctx_result["context_score"] * INTRADAY_CONTEXT_WEIGHT_MR
         score_components["intraday_context"] = ctx_bonus
@@ -713,26 +713,26 @@ class DeepOversoldStrategy(TradingStrategy):
 
     @property
     def edge_weight(self) -> float:
-        from bluehorseshoe.analysis.constants import DEEP_OVERSOLD_EDGE_R
+        from bluehorseshoe.core.constants import DEEP_OVERSOLD_EDGE_R
         return DEEP_OVERSOLD_EDGE_R
 
     @property
     def default_stop_multiplier(self) -> float:
-        from bluehorseshoe.analysis.constants import DEEP_OVERSOLD_STOP_MULT
+        from bluehorseshoe.core.constants import DEEP_OVERSOLD_STOP_MULT
         return DEEP_OVERSOLD_STOP_MULT
 
     @property
     def default_target_multiplier(self) -> float:
-        from bluehorseshoe.analysis.constants import DEEP_OVERSOLD_TARGET_MULT
+        from bluehorseshoe.core.constants import DEEP_OVERSOLD_TARGET_MULT
         return DEEP_OVERSOLD_TARGET_MULT
 
     @property
     def min_rr_ratio(self) -> float:
-        from bluehorseshoe.analysis.constants import DEEP_OVERSOLD_MIN_RR
+        from bluehorseshoe.core.constants import DEEP_OVERSOLD_MIN_RR
         return DEEP_OVERSOLD_MIN_RR
 
     def get_hold_days(self, regime_status=None) -> int:
-        from bluehorseshoe.analysis.constants import DEEP_OVERSOLD_HOLD_DAYS
+        from bluehorseshoe.core.constants import DEEP_OVERSOLD_HOLD_DAYS
         return DEEP_OVERSOLD_HOLD_DAYS
 
     @property
@@ -764,7 +764,7 @@ class DeepOversoldStrategy(TradingStrategy):
         """
         import numpy as np
         import talib
-        from bluehorseshoe.analysis.constants import (
+        from bluehorseshoe.core.constants import (
             DEEP_OVERSOLD_MIN_DOLLAR_VOLUME, DEEP_OVERSOLD_STOP_MULT,
             DEEP_OVERSOLD_TARGET_MULT, DEEP_OVERSOLD_PRIOR_WINRATE,
             DEEP_OVERSOLD_ENTRY_PREMIUM, MAX_RISK_PERCENT,
@@ -821,7 +821,7 @@ class DeepOversoldStrategy(TradingStrategy):
 
     def _evaluate(self, trader, df, regime_status):
         import talib
-        from bluehorseshoe.analysis.constants import (
+        from bluehorseshoe.core.constants import (
             DEEP_OVERSOLD_RSI_THRESHOLD, DEEP_OVERSOLD_MIN_AGE,
             DEEP_OVERSOLD_BASE_SCORE, DEEP_OVERSOLD_AGE_STEP,
         )
@@ -929,7 +929,7 @@ class DeepOversoldHAStrategy(DeepOversoldStrategy):
     def edge_weight(self) -> float:
         # The high-conviction tier (~2.8x bare DeepOS); MUST override or it would
         # inherit DeepOversold's weight and tie with it under cross-sleeve ranking.
-        from bluehorseshoe.analysis.constants import DEEP_OVERSOLD_HA_EDGE_R
+        from bluehorseshoe.core.constants import DEEP_OVERSOLD_HA_EDGE_R
         return DEEP_OVERSOLD_HA_EDGE_R
 
     # -- Gates ---------------------------------------------------------------
@@ -1041,7 +1041,7 @@ class DeepDownAdxStrategy(DeepOversoldStrategy):
     def edge_weight(self) -> float:
         # Unused while tracking-only (filtered before allocation); kept accurate
         # so promotion to live ranks it correctly without a code change.
-        from bluehorseshoe.analysis.constants import ADX_DOWN_EDGE_R
+        from bluehorseshoe.core.constants import ADX_DOWN_EDGE_R
         return ADX_DOWN_EDGE_R
 
     @staticmethod
@@ -1059,7 +1059,7 @@ class DeepDownAdxStrategy(DeepOversoldStrategy):
 
     def _evaluate(self, trader, df, regime_status):
         import talib
-        from bluehorseshoe.analysis.constants import (
+        from bluehorseshoe.core.constants import (
             ADX_DOWN_ADX_THRESHOLD, ADX_DOWN_MIN_RUN,
             ADX_DOWN_BASE_SCORE, ADX_DOWN_AGE_STEP,
         )
@@ -1149,7 +1149,7 @@ class RangeSupportStrategy(TradingStrategy):
 
     @property
     def default_stop_multiplier(self) -> float:
-        from bluehorseshoe.analysis.constants import RANGE_SUPPORT_STOP_MULT
+        from bluehorseshoe.core.constants import RANGE_SUPPORT_STOP_MULT
         return RANGE_SUPPORT_STOP_MULT
 
     @property
@@ -1162,11 +1162,11 @@ class RangeSupportStrategy(TradingStrategy):
 
     @property
     def edge_weight(self) -> float:
-        from bluehorseshoe.analysis.constants import RANGE_SUPPORT_EDGE_R
+        from bluehorseshoe.core.constants import RANGE_SUPPORT_EDGE_R
         return RANGE_SUPPORT_EDGE_R
 
     def get_hold_days(self, regime_status=None) -> int:
-        from bluehorseshoe.analysis.constants import RANGE_SUPPORT_HOLD_DAYS
+        from bluehorseshoe.core.constants import RANGE_SUPPORT_HOLD_DAYS
         return RANGE_SUPPORT_HOLD_DAYS
 
     @property
@@ -1179,7 +1179,7 @@ class RangeSupportStrategy(TradingStrategy):
 
     def _evaluate(self, df, regime_status):
         import numpy as np
-        from bluehorseshoe.analysis.constants import (
+        from bluehorseshoe.core.constants import (
             RANGE_SUPPORT_ER_MAX, RANGE_SUPPORT_MIN_DOLLAR_VOLUME, RANGE_SUPPORT_STOP_MULT,
             RANGE_SUPPORT_BASE_SCORE, RANGE_SUPPORT_PRIOR_WINRATE, MAX_RISK_PERCENT,
         )

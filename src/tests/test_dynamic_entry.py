@@ -2,7 +2,7 @@
 import pytest
 import pandas as pd
 from bluehorseshoe.analysis.strategy import SwingTrader
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     SIGNAL_STRENGTH_THRESHOLDS,
     ENTRY_DISCOUNT_BY_SIGNAL
 )

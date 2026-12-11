@@ -8,7 +8,7 @@ import pandas as pd
 from pymongo.database import Database
 from pymongo.errors import BulkWriteError
 
-from bluehorseshoe.analysis.constants import REGIME_PROFILES
+from bluehorseshoe.core.constants import REGIME_PROFILES
 from bluehorseshoe.analysis.strategy_registry import get_all_strategies, get_strategy
 from bluehorseshoe.analysis.trade_evaluator import TradeEvalConfig, evaluate_bars
 from bluehorseshoe.core.market_calendar import trading_days_after

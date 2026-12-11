@@ -13,7 +13,7 @@ from bluehorseshoe.core.symbols import get_symbol_list
 from bluehorseshoe.core.scores import ScoreManager
 from bluehorseshoe.core.market_calendar import nyse_holidays_for_year
 from bluehorseshoe.analysis.technical_analyzer import TechnicalAnalyzer
-from bluehorseshoe.analysis.constants import MIN_STOCK_PRICE, MAX_STOCK_PRICE, MIN_VOLUME_THRESHOLD, MIN_MARKET_CAP
+from bluehorseshoe.core.constants import MIN_STOCK_PRICE, MAX_STOCK_PRICE, MIN_VOLUME_THRESHOLD, MIN_MARKET_CAP
 from bluehorseshoe.data.provider_pool import create_provider_pool_from_env
 
 

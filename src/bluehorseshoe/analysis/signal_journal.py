@@ -19,7 +19,7 @@ from pymongo.errors import DuplicateKeyError
 
 from bluehorseshoe.analysis.strategy_registry import get_all_strategies
 from bluehorseshoe.core.config import REPO_ROOT, weights_config
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     MIN_RR_RATIO_BASELINE,
     MIN_RR_RATIO_MEAN_REVERSION,
     MAX_RISK_PERCENT,

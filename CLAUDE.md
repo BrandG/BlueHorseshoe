@@ -198,7 +198,7 @@ Weights are stored in `src/weights.json` and loaded via `config.py`. Categories:
 
 ## Important Constants
 
-**From `src/bluehorseshoe/analysis/constants.py`:**
+**From `src/bluehorseshoe/core/constants.py`:**
 - `MIN_STOCK_PRICE = 5.0`, `MAX_STOCK_PRICE = 500.0`: Price filters
 - `MIN_RR_RATIO_BASELINE = 1.0`, `MIN_RR_RATIO_MEAN_REVERSION = 1.0`: Minimum risk/reward ratio
 - `MAX_RISK_PERCENT = 0.05`: Maximum risk per trade (5% from entry to stop)

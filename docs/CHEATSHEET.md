@@ -55,7 +55,7 @@ Everything runs through the venv wrapper: `./run.sh python src/main.py <flag>`.
 ### Tuning files (edit with research backing only)
 
 - `src/weights.json` — indicator multipliers; `0.0` disables an indicator.
-- `src/bluehorseshoe/analysis/constants.py` — price filters (`MIN/MAX_STOCK_PRICE` $5–$500),
+- `src/bluehorseshoe/core/constants.py` — price filters (`MIN/MAX_STOCK_PRICE` $5–$500),
   liquidity floor (`MIN_DOLLAR_VOLUME` $5M), the validated `DEEP_OVERSOLD_*` sleeve params,
   `SIGNAL_STRENGTH_THRESHOLDS`, `ENTRY_DISCOUNT_BY_SIGNAL`.
 

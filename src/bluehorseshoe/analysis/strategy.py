@@ -31,7 +31,7 @@ import pandas as pd
 from pymongo.database import Database
 from ta.volatility import AverageTrueRange
 
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     MIN_STOCK_PRICE, MAX_STOCK_PRICE,
     ATR_WINDOW,
     MIN_RR_RATIO_BASELINE,
