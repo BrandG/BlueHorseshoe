@@ -15,7 +15,7 @@ from zoneinfo import ZoneInfo
 
 from bluehorseshoe.core.config import REPO_ROOT
 from bluehorseshoe.core.market_calendar import nyse_holidays_for_year
-from bluehorseshoe.data.ibkr_client import IBKRClient, QuoteData
+from bh_brokers.ibkr_client import IBKRClient, QuoteData
 from bh_common.paths import REPORT_DIR
 
 logger = logging.getLogger(__name__)

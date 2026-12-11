@@ -389,7 +389,7 @@ touch /root/BlueHorseshoe/.bh_swing_pause_management
 | `src/bh_swing/trading/manager.py` | `manage_tick()` orchestrator (propose → gate → mutate) |
 | `src/bh_swing/journal.py` | Append-only CSV audit trail |
 | `src/bluehorseshoe/trading/paper_trader.py` | Upstream bracket submitter (run by `main.py -p`) |
-| `src/bluehorseshoe/data/ibkr_client.py` | IBKR read + mutation methods |
+| `src/bh_brokers/ibkr_client.py` | IBKR read + mutation methods |
 
 ### IBKR connection
 

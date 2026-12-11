@@ -13,7 +13,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from pymongo.database import Database
 
 from bluehorseshoe.analysis.constants import RANGE_SUPPORT_RATCHET_ATR, RANGE_SUPPORT_STOP_MULT
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bh_brokers.ibkr_client import IBKRClient
 from bluehorseshoe.trading.trade_models import make_idea_id, make_order_ref, normalize_strategy
 from bh_common.kill_switch import kill_switch_inactive
 from bh_common.paths import JOURNAL_DIR

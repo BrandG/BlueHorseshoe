@@ -15,7 +15,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Mapping
 
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bh_brokers.ibkr_client import IBKRClient
 
 from bh_swing import journal
 

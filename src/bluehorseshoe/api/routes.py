@@ -12,7 +12,7 @@ from bluehorseshoe.api.tasks import (
 from bluehorseshoe.core.dependencies import get_database, get_config, get_ibkr_client, get_store
 from bluehorseshoe.core.config import Settings
 from bluehorseshoe.core.service import get_latest_market_date
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bh_brokers.ibkr_client import IBKRClient
 import logging
 from bh_common.paths import STATE_DIR
 

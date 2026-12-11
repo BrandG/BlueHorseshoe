@@ -21,7 +21,7 @@ from pathlib import Path
 
 import requests
 
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig, QuoteData
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig, QuoteData
 from bh_common.paths import STATE_DIR
 
 EXECUTIONS_CACHE_PATH = STATE_DIR / "ibkr_executions_cache.json"

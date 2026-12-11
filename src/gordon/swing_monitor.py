@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 
 from bluehorseshoe.core.config import get_settings
 from bluehorseshoe.core.container import create_app_container
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 
 from bh_swing import journal, pnl_history
 from bh_swing.trading import manager, reconciler, tracker_html

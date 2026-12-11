@@ -11,7 +11,7 @@ from .config import Settings, get_settings
 from .invalid_symbols import load_invalid_symbols, resolve_invalid_symbols_path
 
 if TYPE_CHECKING:
-    from bluehorseshoe.data.ibkr_client import IBKRClient
+    from bh_brokers.ibkr_client import IBKRClient
     from bluehorseshoe.data.duckdb_store import DuckDBStore
 
 logger = logging.getLogger(__name__)
@@ -60,7 +60,7 @@ class AppContainer:
         Get or create IBKRClient (lazy initialization).
         """
         if self._ibkr_client is None:
-            from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig  # pylint: disable=import-outside-toplevel
+            from bh_brokers.ibkr_client import IBKRClient, IBKRConfig  # pylint: disable=import-outside-toplevel
             config = IBKRConfig(
                 host=self.settings.ibkr_host,
                 port=self.settings.ibkr_port,

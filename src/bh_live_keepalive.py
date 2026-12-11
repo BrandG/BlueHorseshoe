@@ -22,7 +22,7 @@ import logging
 import os
 import sys
 
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 
 KEEPALIVE_CLIENT_ID = 8
 HOST = os.environ.get("IBKR_HOST_LIVE", "127.0.0.1")

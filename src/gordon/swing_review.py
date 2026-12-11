@@ -21,7 +21,7 @@ from bh_swing import journal
 from bh_swing.analysis import position_state
 from bluehorseshoe.core.config import get_settings
 from bluehorseshoe.core.container import create_app_container
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 
 logger = logging.getLogger("bh_swing.review")
 

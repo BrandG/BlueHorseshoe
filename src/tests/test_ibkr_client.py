@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch, MagicMock
 import pytest
 
-from bluehorseshoe.data.ibkr_client import (
+from bh_brokers.ibkr_client import (
     IBKRClient,
     IBKRConfig,
     QuoteData,
@@ -81,7 +81,7 @@ class TestIBKRClientConnection:
         client.close()
         assert client.is_connected() is False
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_connection_refused_returns_error(self, mock_ib_async):
         """When gateway is down, get_quote returns QuoteData with error."""
         mock_ib = MagicMock()
@@ -107,7 +107,7 @@ class TestIBKRClientConnection:
 # ── IBKRClient with fully mocked IB ─────────────────────────────────
 
 class TestIBKRClientWithMockedIB:
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_get_quote_success(self, mock_ib_async):
         """Full success path with mocked IB connection."""
         mock_ib = MagicMock()
@@ -149,7 +149,7 @@ class TestIBKRClientWithMockedIB:
             assert quote.close == 150.00
             assert quote.timestamp is not None
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_get_quote_nan_values(self, mock_ib_async):
         """NaN values from IB are converted to None."""
         mock_ib = MagicMock()
@@ -183,7 +183,7 @@ class TestIBKRClientWithMockedIB:
             assert quote.last == 150.15
             assert quote.volume is None
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_get_quotes_multiple(self, mock_ib_async):
         """Batch quote fetch for multiple symbols."""
         mock_ib = MagicMock()
@@ -232,7 +232,7 @@ class TestIBKRClientWithMockedIB:
             assert len(quotes) == 2
             assert all(q.error is not None for q in quotes)
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_close_disconnects(self, mock_ib_async):
         """Close disconnects from IB Gateway."""
         mock_ib = MagicMock()
@@ -251,7 +251,7 @@ class TestModifyOrderStop:
     """IBKRClient.modify_order_stop uses placeOrder-with-same-orderId
     semantics. The order is found across clients via reqAllOpenOrders."""
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_modifies_and_resubmits(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -275,7 +275,7 @@ class TestModifyOrderStop:
         assert trade.order.auxPrice == 150.0
         mock_ib.placeOrder.assert_called_once_with(trade.contract, trade.order)
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_refuses_non_stp_order_type(self, mock_ib_async):
         """Defensive: if a wrong order_id ever gets routed here (e.g., a
         bug upstream that swaps STP and LMT), setting auxPrice on a LMT
@@ -300,7 +300,7 @@ class TestModifyOrderStop:
         assert "not STP" in result["error"]
         mock_ib.placeOrder.assert_not_called()
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_order_not_found(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -316,7 +316,7 @@ class TestModifyOrderStop:
         assert "not found" in result["error"]
         mock_ib.placeOrder.assert_not_called()
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_broker_exception_propagates_as_error(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -337,7 +337,7 @@ class TestModifyOrderStop:
 
 
 class TestCancelOrder:
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_cancels(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -356,7 +356,7 @@ class TestCancelOrder:
         assert result["error"] is None
         mock_ib.cancelOrder.assert_called_once_with(trade.order)
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_cancel_order_not_found(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -374,7 +374,7 @@ class TestCancelOrder:
 
 
 class TestPlaceMarketOrder:
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_market_sell(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -402,7 +402,7 @@ class TestGetOpenTrades:
     openTrades() (this-client only) misses the brackets we actually placed.
     get_open_trades must call reqAllOpenOrders() for cross-client visibility."""
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_uses_reqAllOpenOrders_for_cross_client_visibility(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -425,7 +425,7 @@ class TestGetOpenTrades:
             "must not use openTrades() — that's client-scoped"
         assert result == [other_client_trade]
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_returns_empty_on_exception(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -447,7 +447,7 @@ class TestPlaceBracketOrder:
     AttributeError silently inside PaperTrader, which presents as every
     submission returning status='error' with no orders placed."""
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_calls_bracket_helper_on_ib_instance(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -505,7 +505,7 @@ class TestEntryStopBracketTrailing:
     """range_support: place_entry_stop_bracket with trail_amount>0 attaches a native TRAIL
     child (trails at trail_amount, initial trigger pinned to stop via trailStopPrice)."""
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_trail_child_built_when_trail_amount_positive(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -532,7 +532,7 @@ class TestEntryStopBracketTrailing:
         assert result["status"] == "submitted"
         assert result["order_ids"] == [201, 202]
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_fixed_stop_when_no_trail(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -557,7 +557,7 @@ class TestEntryStopBracketTrailing:
 class TestOcaTrailLeg:
     """place_oca_exits builds a native TRAIL leg from order_type='TRAIL' + trail_amount."""
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_trail_leg(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True
@@ -607,7 +607,7 @@ class TestModifyRejection:
         )
         assert _modify_rejection(trade) is None
 
-    @patch("bluehorseshoe.data.ibkr_client.ib_async", create=True)
+    @patch("bh_brokers.ibkr_client.ib_async", create=True)
     def test_modify_order_stop_reports_rejection(self, mock_ib_async):
         mock_ib = MagicMock()
         mock_ib.isConnected.return_value = True

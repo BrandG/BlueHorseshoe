@@ -16,7 +16,7 @@ from datetime import datetime
 from pymongo import MongoClient
 
 from bluehorseshoe.core.config import Settings
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 from bluehorseshoe.trading.paper_trader import PaperTradeConfig, PaperTrader
 
 

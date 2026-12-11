@@ -8,7 +8,7 @@ from typing import Dict, List, Optional
 
 from pymongo.database import Database
 
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bh_brokers.ibkr_client import IBKRClient
 
 logger = logging.getLogger(__name__)
 

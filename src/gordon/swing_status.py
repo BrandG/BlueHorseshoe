@@ -16,7 +16,7 @@ import os
 import sys
 
 from bluehorseshoe.core.config import get_settings
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 
 from bh_swing import journal
 from bh_swing.trading import reconciler

@@ -10,7 +10,7 @@ from bluehorseshoe.reporting.report_generator import ReportWriter
 from pymongo.database import Database
 
 if TYPE_CHECKING:
-    from bluehorseshoe.data.ibkr_client import IBKRClient
+    from bh_brokers.ibkr_client import IBKRClient
 
 
 class CLIContext:

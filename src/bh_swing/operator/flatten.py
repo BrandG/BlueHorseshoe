@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from bluehorseshoe.core.config import get_settings
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 from bh_common.paths import JOURNAL_DIR
 
 logger = logging.getLogger("bh_swing.flatten")

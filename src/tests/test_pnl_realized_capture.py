@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bh_brokers.ibkr_client import IBKRClient
 from bh_swing import journal
 from bh_swing.trading import reconciler
 

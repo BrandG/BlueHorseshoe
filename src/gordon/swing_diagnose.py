@@ -26,7 +26,7 @@ import sys
 from bh_swing.analysis import position_state, stop_rules
 from bluehorseshoe.core.config import get_settings
 from bluehorseshoe.core.container import create_app_container
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 
 
 DIAGNOSE_CLIENT_ID = 42
