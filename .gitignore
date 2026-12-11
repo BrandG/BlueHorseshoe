@@ -43,12 +43,3 @@ graphify-out/
 .halt_mailbox.lock
 # Runtime state: logs, reports, journals, models, positions. See src/bh_common/paths.py.
 /var/
-# Compatibility symlinks left at the pre-2026-12 locations; remove once nothing uses them.
-/src/logs
-/src/graphs
-/src/models
-/src/historical_data
-/src/error_symbols.txt
-/src/bud/positions.json
-/src/bud/orders.json
-/src/bud/positions_closed.json
