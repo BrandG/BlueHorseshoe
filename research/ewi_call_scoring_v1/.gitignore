@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# Regenerable inputs — rebuild with scrape_posts.py (826 posts, ~2 min, no API key).
+data/raw_pages/
+data/ewi_posts.parquet
+
+# Throwaway recon sample from the regex pre-screen, superseded by the full extraction —
+# and the pre-screen was wrong anyway (see STUDY_README "Method notes").
+data/sample.json
+
+# DELIBERATELY TRACKED (~320KB, the evidence behind the verdict):
+#   data/calls.jsonl        full 826-post extraction — basis of the zero-calls finding
+#   data/batch_schema.json  output schema handed to codex
+# No price cache and no scored.parquet: with zero gradeable calls there was nothing to
+# score, so the study terminates at the funnel.

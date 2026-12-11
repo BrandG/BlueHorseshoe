@@ -1,0 +1,41 @@
+[
+    {
+    "ftmo_symbol": "AUDCAD.sim",
+    "name": "AUD/CAD",
+    "side": "sell",
+    "entry": 0.98584,
+    "stop": 0.99372,
+    "target": 0.97646,
+    "lots": 0.09,
+    "risk_usd": 37.92,
+    "entry_score": 0.2439,
+    "entry_strategy": "macd/limit",
+    "opened": "2026-06-19"
+  },
+    {
+    "ftmo_symbol": "EURGBP.sim",
+    "name": "EUR/GBP",
+    "side": "buy",
+    "entry": 0.85305,
+    "stop": 0.8443,
+    "target": 0.86562,
+    "lots": 0.04,
+    "risk_usd": 47.09,
+    "entry_score": 0.2439,
+    "entry_strategy": "macd/limit",
+    "opened": "2026-06-19"
+  },
+    {
+    "ftmo_symbol": "CHFJPY.sim",
+    "name": "CHF/JPY",
+    "side": "buy",
+    "entry": 200.649,
+    "stop": 198.781,
+    "target": 203.8,
+    "lots": 0.03,
+    "risk_usd": 47.09,
+    "entry_score": 0.2439,
+    "entry_strategy": "macd/limit",
+    "opened": "2026-06-19"
+  }
+]

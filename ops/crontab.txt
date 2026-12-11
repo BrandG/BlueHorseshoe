@@ -1,10 +1,19 @@
 # Master copy of root's user crontab on the research droplet.
-# Apply with:  crontab ops/crontab.txt
+# Snapshot:    /root/BlueHorseshoe/ops/crontab.txt   (git-tracked)
+# Apply with:  crontab /root/BlueHorseshoe/ops/crontab.txt
 # View live:   crontab -l
+#
+# SCOPE: this snapshot is BOX-WIDE. It holds EVERY project's entries, the
+# dailyLitBits ones included. /root/dailyLitBits/cron.txt is a
+# non-authoritative copy and editing it changes nothing.
 #
 # IMPORTANT: `crontab <file>` REPLACES the existing crontab entirely (no
 # merge). If you're adding a new entry, edit THIS file, then reinstall —
 # do not use `crontab -e` on its own or the file in repo will drift.
+#
+# Drift is checked at 04:00 daily by run_crontab_drift_check.sh. Since
+# 2026-11-05 it EMAILS on drift; before that it only wrote to a log, and a
+# 9-day drift went unnoticed.
 #
 # History (2026-05-22): reconstructed from journalctl after an accidental
 # clobber. If schedules feel off, cross-check against the live journal.
@@ -89,6 +98,8 @@
 # ====================
 # Hourly content dispatch.
 0 * * * *  docker exec dailylitbits python dispatch.py >> /var/log/dailylitbits.log 2>&1
+# Brevo blocklist -> app suppression list, ten minutes before each dispatch run.
+50 * * * *  docker exec dailylitbits python suppression.py >> /var/log/dailylitbits_suppression.log 2>&1
 # AI summarizer once daily at 20:00.
 0 20 * * *  docker exec dailylitbits python summarize.py >> /var/log/dailylitbits_ai.log 2>&1
 # Backup at 02:00 daily.
@@ -145,3 +156,4 @@
 # the trader itself off there is nothing for it to halt. MUST be re-enabled at
 # the same time as run_bh_swing_monitor.sh --manage.
 # * * * * *  /root/BlueHorseshoe/run_bh_swing_halt_mailbox.sh
+0 4 * * *  docker exec dailylitbits python acquire.py >> /var/log/dailylitbits_acquire.log 2>&1
