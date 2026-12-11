@@ -1,0 +1,85 @@
+AAPL: 332 breakout days with RV
+MSFT: 335 breakout days with RV
+GOOGL: 338 breakout days with RV
+AMZN: 342 breakout days with RV
+META: 338 breakout days with RV
+NVDA: 345 breakout days with RV
+TSLA: 348 breakout days with RV
+AMD: 341 breakout days with RV
+AVGO: 337 breakout days with RV
+NFLX: 335 breakout days with RV
+INTC: 334 breakout days with RV
+QCOM: 334 breakout days with RV
+TXN: 329 breakout days with RV
+MU: 343 breakout days with RV
+MRVL: 342 breakout days with RV
+JPM: 337 breakout days with RV
+BAC: 335 breakout days with RV
+GS: 339 breakout days with RV
+MS: 306 breakout days with RV
+V: 336 breakout days with RV
+MA: 327 breakout days with RV
+JNJ: 332 breakout days with RV
+UNH: 339 breakout days with RV
+PFE: 321 breakout days with RV
+LLY: 328 breakout days with RV
+ABBV: 312 breakout days with RV
+XOM: 336 breakout days with RV
+CVX: 328 breakout days with RV
+BA: 336 breakout days with RV
+CAT: 348 breakout days with RV
+GE: 341 breakout days with RV
+HON: 330 breakout days with RV
+NKE: 338 breakout days with RV
+SBUX: 317 breakout days with RV
+MCD: 329 breakout days with RV
+COST: 340 breakout days with RV
+WMT: 328 breakout days with RV
+HD: 336 breakout days with RV
+IBM: 330 breakout days with RV
+KO: 324 breakout days with RV
+PG: 314 breakout days with RV
+VZ: 331 breakout days with RV
+wrote research/opening_range_breakout_v1/opening_rv_trades.csv
+
+=== FUNNEL: 13991 breakout trades with a causal RV baseline ===
+Spearman(RV, runner) = -0.003   Spearman(RV, netA bps) = -0.059
+
+ALL (2025+2026)  (n=13991)
+  RV bucket      n   %run  avg netA bps  win%
+  0-0.7       5448    20%         -1.9   36%
+  0.7-1       4184    19%         -4.1   37%
+  1-1.5       2614    20%         -6.2   36%
+  1.5-2        745    18%         -2.3   37%
+  2-3          507    20%         -3.1   36%
+  >3           493    19%        -14.9   37%
+
+2025 (train)  (n=9290)
+  RV bucket      n   %run  avg netA bps  win%
+  0-0.7       3739    20%         -1.4   37%
+  0.7-1       2701    19%         -5.3   37%
+  1-1.5       1674    18%         -8.4   35%
+  1.5-2        478    16%         -3.1   36%
+  2-3          371    20%         -5.6   35%
+  >3           327    18%        -16.7   35%
+
+2026 (holdout)  (n=4701)
+  RV bucket      n   %run  avg netA bps  win%
+  0-0.7       1709    19%         -3.0   35%
+  0.7-1       1483    20%         -1.8   38%
+  1-1.5        940    22%         -2.2   37%
+  1.5-2        267    21%         -1.0   39%
+  2-3          136    18%         +3.6   40%
+  >3           166    22%        -11.3   40%
+
+ALL cross-sectional, top-5 RV vs rest (days with >=10 breakouts)
+  top-5 : n=1815  %run= 21%  avg netA=  -6.7 bps
+  rest  : n=12176  %run= 19%  avg netA=  -3.5 bps
+
+2025 cross-sectional, top-5 RV vs rest (days with >=10 breakouts)
+  top-5 : n=1200  %run= 19%  avg netA= -11.1 bps
+  rest  : n=8090  %run= 19%  avg netA=  -3.6 bps
+
+2026 cross-sectional, top-5 RV vs rest (days with >=10 breakouts)
+  top-5 : n= 615  %run= 24%  avg netA=  +1.9 bps
+  rest  : n=4086  %run= 20%  avg netA=  -3.1 bps
