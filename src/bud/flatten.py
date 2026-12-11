@@ -25,7 +25,6 @@ import csv
 import logging
 import sys
 from datetime import UTC, datetime
-from pathlib import Path
 from typing import Optional
 
 from bh_ftmo.trading.oanda_trader import (
@@ -34,9 +33,9 @@ from bh_ftmo.trading.oanda_trader import (
     OandaTraderError,
 )
 from bh_ftmo.trading.safety import margin_utilization
+from bh_common.paths import LOG_DIR
 
-REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
-JOURNAL_PATH = REPO_ROOT / "src" / "logs" / "bh_ftmo_flatten_journal.csv"
+JOURNAL_PATH = LOG_DIR / "bh_ftmo_flatten_journal.csv"
 
 DEFAULT_TARGET_UTIL = 0.25
 DEFAULT_MAX_CLOSES = 30

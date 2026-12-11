@@ -8,9 +8,9 @@ import os
 from pathlib import Path
 from typing import Iterable
 
-from bluehorseshoe.core.config import REPO_ROOT
+from bh_common.paths import STATE_DIR
 
-DEFAULT_INVALID_SYMBOLS_FILE = Path(REPO_ROOT) / "src" / "historical_data" / "invalid_symbols.txt"
+DEFAULT_INVALID_SYMBOLS_FILE = STATE_DIR / "invalid_symbols.txt"
 
 
 def resolve_invalid_symbols_path(base_path: str | None = None) -> Path:

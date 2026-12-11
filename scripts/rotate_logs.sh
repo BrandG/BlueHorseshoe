@@ -18,8 +18,9 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LOG_DIR="$REPO_ROOT/src/logs"
-GRAPH_DIR="$REPO_ROOT/src/graphs"
+source "$REPO_ROOT/paths.sh"
+LOG_DIR="$BH_LOG_DIR"
+GRAPH_DIR="$BH_GRAPH_DIR"
 
 MAX_LINES="${ROTATE_MAX_LINES:-20000}"   # tail kept per *.log
 KEEP_DAYS="${ROTATE_KEEP_DAYS:-21}"      # age cutoff for reports/experiment dumps

@@ -7,6 +7,7 @@
 # briefing); this run no longer emails, to avoid a duplicate.
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO"
@@ -19,7 +20,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/bh_briefing.log"
+LOG="$BH_LOG_DIR/bh_briefing.log"
 
 echo "--- BH Briefing started: $(date -u +'%Y-%m-%d %H:%M:%S UTC') ---" >> "$LOG"
 

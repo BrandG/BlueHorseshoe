@@ -29,9 +29,9 @@ from bh_ftmo.trading.safety import (
     count_open_directions,
     margin_utilization,
 )
+from bh_common.paths import LOG_DIR
 
-REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
-LOGS_DIR = REPO_ROOT / "src" / "logs"
+LOGS_DIR = LOG_DIR
 
 JOURNALS = {
     "bh_ftmo_trader": LOGS_DIR / "bh_ftmo_trader_journal.csv",

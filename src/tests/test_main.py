@@ -23,6 +23,7 @@ import pytest
 _REPO_ROOT = str(Path(__file__).resolve().parent.parent.parent)
 sys.path.append(str(Path(_REPO_ROOT) / 'src')) # pylint: disable=wrong-import-position
 from main import debug_test
+from bh_common.paths import LOG_DIR
 
 @pytest.fixture
 def setup_logging():
@@ -40,7 +41,7 @@ def setup_logging():
 
     Shuts down the logging system after the yield statement.
     """
-    logging.basicConfig(filename=os.path.join(_REPO_ROOT, 'src', 'logs', 'blueHorseshoe_test.log'), filemode='w',
+    logging.basicConfig(filename=os.path.join(LOG_DIR, 'blueHorseshoe_test.log'), filemode='w',
                         level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
     yield
     logging.shutdown()

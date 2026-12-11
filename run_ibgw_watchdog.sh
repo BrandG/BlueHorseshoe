@@ -15,7 +15,8 @@
 # stack force-recreates while the new gateway is still starting up.
 set -euo pipefail
 
-LOG=/root/BlueHorseshoe/src/logs/ibgw_watchdog.log
+source /root/BlueHorseshoe/paths.sh
+LOG="$BH_LOG_DIR/ibgw_watchdog.log"
 COMPOSE_DIR=/root/BlueHorseshoe/docker
 COOLDOWN_FILE=/tmp/ibgw_watchdog.last_bounce
 COOLDOWN_SEC=900   # 15 min

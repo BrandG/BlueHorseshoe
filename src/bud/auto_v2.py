@@ -79,10 +79,11 @@ from bh_ftmo.trading.safety import (
     direction_gate_allows,
     margin_gate_allows,
 )
+from bh_common.paths import LOG_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
 CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
-JOURNAL_PATH = REPO_ROOT / "src" / "logs" / "bh_ftmo_v2_paper_journal.csv"
+JOURNAL_PATH = LOG_DIR / "bh_ftmo_v2_paper_journal.csv"
 
 RISK_PER_TRADE_PCT = 0.005   # 0.5% — chosen 2026-05-06 after the gated-ledger
                               # sizing sweep. With direction + already-open gates

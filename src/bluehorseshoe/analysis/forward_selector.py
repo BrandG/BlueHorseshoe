@@ -30,6 +30,7 @@ from bluehorseshoe.core.symbols import get_symbol_name_list
 from bluehorseshoe.data.historical_data import (
     load_historical_data, get_active_symbol_list, get_technical_indicators,
 )
+from bh_common.paths import LOG_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -405,7 +406,7 @@ class ForwardSelector:
         print()
 
     @staticmethod
-    def _export_csv(results: Dict[str, Any], output_dir: str = "src/logs") -> str:
+    def _export_csv(results: Dict[str, Any], output_dir: str = str(LOG_DIR)) -> str:
         """Export forward selection results to CSV."""
         os.makedirs(output_dir, exist_ok=True)
         timestamp = datetime.now().strftime('%Y-%m-%d')
@@ -422,7 +423,7 @@ class ForwardSelector:
         return csv_path
 
     @staticmethod
-    def _export_weights_suggestion(results: Dict[str, Any], output_dir: str = "src/logs") -> str:
+    def _export_weights_suggestion(results: Dict[str, Any], output_dir: str = str(LOG_DIR)) -> str:
         """Export suggested weights.json snippet."""
         os.makedirs(output_dir, exist_ok=True)
         timestamp = datetime.now().strftime('%Y-%m-%d')

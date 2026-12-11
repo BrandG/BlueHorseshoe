@@ -31,10 +31,11 @@ from pathlib import Path
 from typing import Optional
 
 import requests
+from bh_common.paths import LOG_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
-LOG_DIR = REPO_ROOT / "src" / "logs"
+LOG_DIR = LOG_DIR
 
 # Environment: "practice" uses api-fxpractice.oanda.com (demo accounts),
 # "live" uses api-fxtrade.oanda.com (live CFD accounts). BH FTMO v1 uses the

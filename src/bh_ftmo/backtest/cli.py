@@ -34,10 +34,11 @@ from bh_ftmo.data.fx_store import FxStore
 from bh_ftmo.data.oanda_client import OandaClient, OandaConfig, OandaError
 from bh_ftmo.indicators.volatility import atr
 from bh_ftmo.logging.scrubber import install as install_scrubber
+from bh_common.paths import GRAPH_DIR, LOG_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_OUTPUT_HTML_DIR = REPO_ROOT / "src" / "graphs"
-DEFAULT_OUTPUT_CSV_DIR = REPO_ROOT / "src" / "logs"
+DEFAULT_OUTPUT_HTML_DIR = GRAPH_DIR
+DEFAULT_OUTPUT_CSV_DIR = LOG_DIR
 DEFAULT_CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
 DEFAULT_WEIGHTS_PATH = REPO_ROOT / "src" / "bh_ftmo_weights.json"
 DEFAULT_SANDBOX_MAX_WORKERS = 2

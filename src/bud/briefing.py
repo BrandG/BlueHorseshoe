@@ -44,10 +44,11 @@ from bh_ftmo.indicators import (
 from bh_ftmo.indicators.pivots import daily_ohlc
 from bh_ftmo.indicators.sessions import Session, session_label
 from bud.entry_location import atr_pct_w252, is_high_ny_skip
+from bh_common.paths import LOG_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
 CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
-BRIEFING_DIR = REPO_ROOT / "src" / "logs" / "briefings"
+BRIEFING_DIR = LOG_DIR / "briefings"
 
 # All v2 cells share these RR settings. TP reverted to 1.0% on 2026-06-12:
 # the expectancy gates validated cells at 1%/1%, and the Newey-West re-gate

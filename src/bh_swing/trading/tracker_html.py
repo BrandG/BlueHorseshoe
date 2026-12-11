@@ -12,11 +12,11 @@ import os
 from datetime import datetime, timezone
 from typing import Iterable, Mapping
 
-from bluehorseshoe.core.config import REPO_ROOT
+from bh_common.paths import GRAPH_DIR
 
 logger = logging.getLogger(__name__)
 
-TRACKER_PATH = os.path.join(REPO_ROOT, "src", "graphs", "swing_tracker.html")
+TRACKER_PATH = os.path.join(GRAPH_DIR, "swing_tracker.html")
 
 
 _CSS = """

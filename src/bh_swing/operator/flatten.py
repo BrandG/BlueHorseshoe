@@ -24,12 +24,13 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Optional
 
-from bluehorseshoe.core.config import REPO_ROOT, get_settings
+from bluehorseshoe.core.config import get_settings
 from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_common.paths import LOG_DIR
 
 logger = logging.getLogger("bh_swing.flatten")
 
-JOURNAL_PATH = os.path.join(REPO_ROOT, "src", "logs", "bh_swing_flatten_journal.csv")
+JOURNAL_PATH = os.path.join(LOG_DIR, "bh_swing_flatten_journal.csv")
 JOURNAL_FIELDS = [
     "ts_utc", "run_mode", "event", "symbol", "qty", "avg_cost",
     "unrealized_pnl", "cancelled_order_ids", "market_order_id", "note",

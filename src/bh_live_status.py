@@ -21,10 +21,10 @@ from pathlib import Path
 
 import requests
 
-from bluehorseshoe.core.config import REPO_ROOT
 from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig, QuoteData
+from bh_common.paths import LOG_DIR
 
-EXECUTIONS_CACHE_PATH = Path(REPO_ROOT) / "src" / "logs" / "ibkr_executions_cache.json"
+EXECUTIONS_CACHE_PATH = LOG_DIR / "ibkr_executions_cache.json"
 
 logger = logging.getLogger("bh_live.status")
 

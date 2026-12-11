@@ -5,6 +5,7 @@
 # Submits LIMIT orders to OANDA practice account. 0.5% NAV risk per trade.
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO"
@@ -17,7 +18,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/bh_ftmo_v2_paper.log"
+LOG="$BH_LOG_DIR/bh_ftmo_v2_paper.log"
 
 echo "--- BH FTMO V2 paper started: $(date -u +'%Y-%m-%d %H:%M:%S UTC') ---" >> "$LOG"
 

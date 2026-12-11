@@ -10,7 +10,8 @@ set -euo pipefail
 
 NAME="bh-research"
 FORCE="${1:-}"
-LOGS_DIR="$(cd "$(dirname "$0")/.." && pwd)/src/logs"
+source "$(cd "$(dirname "$0")/.." && pwd)/paths.sh"
+LOGS_DIR="$BH_LOG_DIR"
 
 # Check if it exists
 if ! doctl compute droplet list --format Name --no-header | grep -q "^${NAME}$"; then

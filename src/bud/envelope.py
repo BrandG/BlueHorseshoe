@@ -18,13 +18,14 @@ import json
 import logging
 import os
 from typing import Dict, List, Sequence
+from bh_common.paths import BUD_STATE_DIR
 
 LOG = logging.getLogger("bud.envelope")
 
 # State files live in src/bud/ alongside this module.
 _BUD_DIR = os.path.dirname(__file__)
 DEFAULT_CONFIG_PATH = os.path.join(_BUD_DIR, "config.json")
-DEFAULT_POSITIONS_PATH = os.path.join(_BUD_DIR, "positions.json")
+DEFAULT_POSITIONS_PATH = os.path.join(BUD_STATE_DIR, "positions.json")
 
 
 class PositionsUnreadable(Exception):

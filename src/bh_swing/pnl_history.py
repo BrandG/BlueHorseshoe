@@ -9,11 +9,11 @@ import csv
 import os
 from typing import Any
 
-from bluehorseshoe.core.config import REPO_ROOT
 
 from bh_swing import journal
+from bh_common.paths import LOG_DIR
 
-PNL_HISTORY_PATH = os.path.join(REPO_ROOT, "src", "logs", "pnl_history.csv")
+PNL_HISTORY_PATH = os.path.join(LOG_DIR, "pnl_history.csv")
 
 FIELDNAMES = ["ts_utc", "net_liq", "unrealized", "realized_cum", "n_positions"]
 

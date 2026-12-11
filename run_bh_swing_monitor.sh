@@ -6,6 +6,7 @@
 # src/graphs/swing_tracker.html. Does not place, modify, or cancel orders.
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO"
@@ -18,7 +19,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/bh_swing_monitor.log"
+LOG="$BH_LOG_DIR/bh_swing_monitor.log"
 mkdir -p "$(dirname "$LOG")"
 
 echo "--- bh_swing_monitor started: $(date -u +'%Y-%m-%d %H:%M:%S UTC') ---" >> "$LOG"

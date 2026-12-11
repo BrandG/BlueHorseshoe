@@ -18,7 +18,8 @@
 
 set -uo pipefail
 
-LOG="/root/BlueHorseshoe/src/logs/mcp_reaper.log"
+source /root/BlueHorseshoe/paths.sh
+LOG="$BH_LOG_DIR/mcp_reaper.log"
 MIN_AGE_SECS=600          # don't touch anything younger than 10 min
 PATTERN='node .*mongodb-mcp-server'
 

@@ -45,13 +45,14 @@ import json
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
+from bh_common.paths import BUD_STATE_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[2]  # src/bud/<this> -> repo root
 BUD_DIR = REPO_ROOT / "src" / "bud"
-POSITIONS_PATH = BUD_DIR / "positions.json"
-CLOSED_LOG_PATH = BUD_DIR / "positions_closed.json"
+POSITIONS_PATH = BUD_STATE_DIR / "positions.json"
+CLOSED_LOG_PATH = BUD_STATE_DIR / "positions_closed.json"
 BRIEFING_ORDERS_PATH = REPO_ROOT / "src" / "bh_briefing_ftmo_orders.json"
-BH_LITE_ORDERS_PATH = BUD_DIR / "orders.json"
+BH_LITE_ORDERS_PATH = BUD_STATE_DIR / "orders.json"
 LITE_CONFIG_PATH = BUD_DIR / "config.json"
 
 

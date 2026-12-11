@@ -13,9 +13,9 @@ from dataclasses import dataclass, fields
 from datetime import datetime, timezone
 from typing import Iterable
 
-from bluehorseshoe.core.config import REPO_ROOT
+from bh_common.paths import LOG_DIR
 
-JOURNAL_PATH = os.path.join(REPO_ROOT, "src", "logs", "bh_swing_journal.csv")
+JOURNAL_PATH = os.path.join(LOG_DIR, "bh_swing_journal.csv")
 
 # Event vocabulary.
 #

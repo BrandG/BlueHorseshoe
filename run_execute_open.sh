@@ -9,6 +9,7 @@
 # IB gateway up at the open.
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO"
@@ -22,7 +23,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/execute_open.log"
+LOG="$BH_LOG_DIR/execute_open.log"
 mkdir -p "$(dirname "$LOG")"
 
 echo "--- execute_open started: $(date -u +'%Y-%m-%d %H:%M:%S UTC') ---" >> "$LOG"

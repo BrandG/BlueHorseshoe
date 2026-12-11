@@ -7,6 +7,7 @@ import logging
 from pathlib import Path
 from typing import Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from bh_common.paths import GRAPH_DIR, LOG_DIR, STATE_DIR
 
 # Derive repo root from this file's location:
 #   config.py is at src/bluehorseshoe/core/config.py → parents[3] = repo root
@@ -131,9 +132,9 @@ class Settings(BaseSettings):
     mongo_db: str = "bluehorseshoe"
 
     # File Paths
-    base_path: str = f"{REPO_ROOT}/src/historical_data"
-    logs_path: str = f"{REPO_ROOT}/src/logs"
-    graphs_path: str = f"{REPO_ROOT}/src/graphs"
+    base_path: str = str(STATE_DIR)
+    logs_path: str = str(LOG_DIR)
+    graphs_path: str = str(GRAPH_DIR)
     weights_path: str = f"{REPO_ROOT}/src/weights.json"
 
     # Alpha Vantage API

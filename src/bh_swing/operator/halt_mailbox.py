@@ -42,9 +42,10 @@ from email.header import decode_header
 from email.utils import parseaddr
 
 from bh_swing.trading.safety import KILL_SWITCH_PATH
+from bh_common.paths import LOG_DIR
 
 REPO_ROOT = os.path.dirname(KILL_SWITCH_PATH)
-LOG_PATH = os.path.join(REPO_ROOT, "src", "logs", "halt_mailbox.log")
+LOG_PATH = os.path.join(LOG_DIR, "halt_mailbox.log")
 LOCK_PATH = os.path.join(REPO_ROOT, ".halt_mailbox.lock")
 FLATTEN_SCRIPT = os.path.join(REPO_ROOT, "src", "gordon", "swing_flatten.py")
 

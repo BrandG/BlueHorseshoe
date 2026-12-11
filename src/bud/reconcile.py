@@ -7,15 +7,14 @@ import logging
 import sys
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
-from pathlib import Path
 from typing import Any, Optional
 
 from bh_ftmo.trading.oanda_trader import OandaTrader, OandaTraderConfig, OandaTraderError
 from bud.auto_v2 import _ENTRY_MODE_BY_STRATEGY
+from bh_common.paths import LOG_DIR
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-JOURNAL_PATH = REPO_ROOT / "src" / "logs" / "bh_ftmo_trader_journal.csv"
-OUTCOMES_PATH = REPO_ROOT / "src" / "logs" / "bh_ftmo_outcomes.csv"
+JOURNAL_PATH = LOG_DIR / "bh_ftmo_trader_journal.csv"
+OUTCOMES_PATH = LOG_DIR / "bh_ftmo_outcomes.csv"
 
 OUTCOME_FIELDS = [
     "reconciled_ts_utc", "trade_id", "tag", "source", "strategy", "pair",

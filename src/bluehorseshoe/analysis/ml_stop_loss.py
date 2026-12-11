@@ -14,13 +14,14 @@ import joblib
 
 from bluehorseshoe.analysis.grading_engine import GradingEngine
 from bluehorseshoe.analysis.ml_utils import extract_features
+from bh_common.paths import MODEL_DIR
 
 class StopLossTrainer:
     """
     Trains a regression model to predict the optimal ATR-based stop loss distance.
     """
 
-    def __init__(self, model_path: str = "src/models/ml_stop_loss_v1.joblib", database=None):
+    def __init__(self, model_path: str = str(MODEL_DIR / "ml_stop_loss_v1.joblib"), database=None):
         """
         Initialize stop loss trainer.
 
@@ -138,7 +139,7 @@ class StopLossInference:
     Predicts optimal ATR multiplier for a stop loss.
     """
     # pylint: disable=too-few-public-methods
-    def __init__(self, model_path: str = "src/models/ml_stop_loss_v1.joblib", database=None):
+    def __init__(self, model_path: str = str(MODEL_DIR / "ml_stop_loss_v1.joblib"), database=None):
         """
         Initialize stop loss inference.
 

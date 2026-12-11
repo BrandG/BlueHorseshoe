@@ -14,7 +14,8 @@
 #
 set -uo pipefail
 cd /root/BlueHorseshoe || exit 1
-LOG=src/logs/forward_mnq.log
+source ./paths.sh
+LOG="$BH_LOG_DIR/forward_mnq.log"
 exec >> "$LOG" 2>&1
 echo "=== $(date -u +'%F %T') UTC forward_mnq ==="
 flock -n /tmp/forward_mnq.lock \

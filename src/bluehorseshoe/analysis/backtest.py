@@ -9,7 +9,6 @@ past data and verifying results against subsequent price action.
 import logging
 import os
 import csv
-from pathlib import Path
 import concurrent.futures
 from functools import partial
 from dataclasses import dataclass
@@ -22,6 +21,7 @@ from bluehorseshoe.core.scores import ScoreManager
 from bluehorseshoe.core.symbols import get_symbol_name_list
 from bluehorseshoe.data.historical_data import load_historical_data
 from bluehorseshoe.reporting.report_generator import ReportSingleton
+from bh_common.paths import LOG_DIR
 
 
 @dataclass
@@ -1321,7 +1321,7 @@ class Backtester:
 
     def _log_results_to_csv(self, results: List[Dict], target_date: str, options: BacktestOptions) -> None:
         """Log backtest results to CSV file for analysis."""
-        log_path = Path('src/logs/backtest_log.csv')
+        log_path = LOG_DIR / 'backtest_log.csv'
         file_exists = log_path.exists()
 
         # Ensure logs directory exists

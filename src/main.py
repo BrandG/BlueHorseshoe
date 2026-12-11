@@ -25,11 +25,9 @@ import sys
 import time
 import warnings
 import os
-from pathlib import Path
 
 from sklearn.exceptions import ConvergenceWarning
 
-_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
 
 from bluehorseshoe.application.services import generate_reports, run_prediction, update_market_data
 from bluehorseshoe.cli.context import create_cli_context
@@ -37,6 +35,7 @@ from bluehorseshoe.core.service import get_latest_market_date
 from bluehorseshoe.core.symbol_repository import backfill_missing_overviews, get_symbols
 from bluehorseshoe.data.historical_data import check_market_status
 from bluehorseshoe.reporting.html_reporter import HTMLReporter
+from bh_common.paths import LOG_DIR
 
 DEBUG_SYMBOL = 'ABVC'
 DEBUG = False
@@ -72,7 +71,7 @@ if __name__ == "__main__":
         level=logging.DEBUG,
         format='%(asctime)s - %(levelname)s - %(message)s',
         handlers=[
-            logging.FileHandler(os.path.join(_REPO_ROOT, 'src', 'logs', 'blueHorseshoe.log'), mode='w'),
+            logging.FileHandler(os.path.join(LOG_DIR, 'blueHorseshoe.log'), mode='w'),
             logging.StreamHandler(sys.stdout)
         ],
         force=True

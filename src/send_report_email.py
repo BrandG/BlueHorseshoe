@@ -10,11 +10,12 @@ import sys
 import os
 import glob
 import logging
+from bh_common.paths import LOG_DIR
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-LOGS_DIR = os.path.join(os.path.dirname(__file__), "logs")
+LOGS_DIR = str(LOG_DIR)
 
 
 def find_report(date: str = None) -> str | None:

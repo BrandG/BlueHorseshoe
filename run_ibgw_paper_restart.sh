@@ -22,7 +22,8 @@
 # well clear of all bh_* crons.
 
 REPO="/root/BlueHorseshoe"
-LOG="$REPO/src/logs/ibgw_paper_restart.log"
+source "$REPO/paths.sh"
+LOG="$BH_LOG_DIR/ibgw_paper_restart.log"
 mkdir -p "$(dirname "$LOG")"
 
 echo "--- ibgw_paper_restart started: $(date -u +'%Y-%m-%d %H:%M:%S UTC') ---" >> "$LOG"
