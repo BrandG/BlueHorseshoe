@@ -22,7 +22,7 @@ from bh_common.paths import BUD_STATE_DIR
 
 LOG = logging.getLogger("bud.envelope")
 
-# State files live in src/bud/ alongside this module.
+# config.json lives beside this module; positions.json is runtime state under var/state/bud.
 _BUD_DIR = os.path.dirname(__file__)
 DEFAULT_CONFIG_PATH = os.path.join(_BUD_DIR, "config.json")
 DEFAULT_POSITIONS_PATH = os.path.join(BUD_STATE_DIR, "positions.json")

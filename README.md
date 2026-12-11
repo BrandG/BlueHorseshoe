@@ -85,4 +85,4 @@ docker exec bluehorseshoe python src/main.py [flags]
 
 *   **Testing:** Run tests using `docker exec bluehorseshoe pytest`.
 *   **Linting:** Run `docker exec bluehorseshoe ./lint.sh` to enforce code quality.
-*   **Logs:** Logs are written to `src/logs/`.
+*   **Logs:** Logs are written to `var/logs/`.

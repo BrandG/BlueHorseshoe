@@ -15,7 +15,7 @@
 #   * journal import/reconcile/review  (IBKR fills — nothing is trading)
 #   * hypothesis evaluation  (--evaluate)
 #
-# NOTE: `main.py -p` still WRITES the HTML report files into src/logs/ — report
+# NOTE: `main.py -p` still WRITES the HTML report files into var/logs/ — report
 # generation is not separable from scoring without a code change. The report is
 # now emailed via `src/send_report_email.py` (restored 2026-09-08), and
 # scripts/rotate_logs.sh still prunes the HTML files after 21 days.

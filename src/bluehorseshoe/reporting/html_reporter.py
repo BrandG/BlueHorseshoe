@@ -773,7 +773,7 @@ class HTMLReporter:
             html.append("<h2>Charts</h2>")
             html.append("<div class='chart-container'>")
             for chart_path in charts:
-                # We assume charts are in src/graphs and report is viewed relative to that or served via static server
+                # We assume charts are in var/graphs and report is viewed relative to that or served via static server
                 # For local file viewing, we use the absolute path or relative if in same folder
                 filename = os.path.basename(chart_path)
                 # In a real webserver, this would be /graphs/filename. For CLI file:// usage, relative path is safer if moved.

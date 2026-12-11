@@ -1,4 +1,4 @@
-"""Render src/graphs/swing_tracker.html — the human-readable position view.
+"""Render var/graphs/swing_tracker.html — the human-readable position view.
 
 Single static page, regenerated every monitor tick. No JS framework, no live
 poll: the page is a snapshot of the moment the monitor last ran. The file

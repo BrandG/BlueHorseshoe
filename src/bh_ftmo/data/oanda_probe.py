@@ -17,7 +17,7 @@ Requires in .env:
   OANDA_API_TOKEN=<personal access token from OANDA demo account>
   OANDA_ACCOUNT_ID=101-001-39154243-001
 
-Writes report to src/logs/oanda_probe_<date>.md. Exit criterion: ≥38 of 40 FTMO
+Writes report to var/logs/oanda_probe_<date>.md. Exit criterion: ≥38 of 40 FTMO
 instruments report ≥10y history with bid+ask. <38 → pivot to HistData.com per plan.
 """
 from __future__ import annotations

@@ -1,11 +1,11 @@
 """Manage open-position state for the FTMO trading envelope.
 
-``src/bud/positions.json`` is the hand-maintained book for the FTMO challenge
+``var/state/bud/positions.json`` is the hand-maintained book for the FTMO challenge
 account (no API). This helper keeps that file honest. Four commands:
 
   list                   — print current open positions
   add FTMO_SYMBOL        — read src/bh_briefing_ftmo_orders.json (or
-                           src/bud/orders.json), find the order for
+                           var/state/bud/orders.json), find the order for
                            FTMO_SYMBOL, append it to positions with
                            today's date. Manual override via --entry
                            --stop --target --lots --side flags.
@@ -18,7 +18,7 @@ account (no API). This helper keeps that file honest. Four commands:
                            Archived: /root/archives/
                            briefing_ftmo_artifacts_2026-08-17.tar.gz
   close FTMO_SYMBOL      — remove from positions, append a record
-                           to src/bud/positions_closed.json with close
+                           to var/state/bud/positions_closed.json with close
                            timestamp + optional --close-price / --pnl
   sync                   — overwrite positions.json from the LIVE OANDA
                            account (get_open_trades). The file is
@@ -258,7 +258,7 @@ def cmd_list(_args: argparse.Namespace) -> int:
 
 
 def _find_in_orders(ftmo_symbol: str) -> dict | None:
-    """Search bh_briefing_ftmo_orders.json first, then src/bud/orders.json."""
+    """Search bh_briefing_ftmo_orders.json first, then var/state/bud/orders.json."""
     for path in (BRIEFING_ORDERS_PATH, BH_LITE_ORDERS_PATH):
         if not path.exists():
             continue
@@ -534,7 +534,7 @@ def cmd_validate(_args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Manage src/bud/positions.json (shared FTMO trading envelope)")
+        description="Manage var/state/bud/positions.json (shared FTMO trading envelope)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("list", help="show open positions")

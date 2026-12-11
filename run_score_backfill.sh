@@ -9,7 +9,7 @@
 #
 # Tunables (env vars):
 #   BACKFILL_FLOOR_DATE   earliest date to backfill (default 2015-01-01)
-#   BACKFILL_SKIP_FILE    path to skip-list (default src/logs/score_backfill_skip.txt)
+#   BACKFILL_SKIP_FILE    path to skip-list (default var/logs/score_backfill_skip.txt)
 #   BACKFILL_PAUSE_FILE   if this file exists, skip every tick (default .score_backfill_pause)
 
 set -u

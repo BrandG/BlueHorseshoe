@@ -91,7 +91,7 @@ Bud = OANDA forex / FTMO. **Auto** (`src/bud/auto_trader.py`) is the autonomous 
 cells; **Briefing** (`src/bud/briefing.py`) is the human-in-loop path (`briefing_ftmo.py`
 deleted 2026-08-17); the
 **Envelope** is `src/bud/config.json` + the `CELLS` table. The FTMO challenge book is **hand-maintained**
-in `src/bud/positions.json` (not auto-synced from the OANDA demo).
+in `var/state/bud/positions.json` (not auto-synced from the OANDA demo).
 
 ### Daily driver — `./run.sh python src/bud/<tool>.py <flag>`
 
@@ -143,7 +143,7 @@ These gates reject ~75% of fires; rejections are journaled (`skip_margin_budget`
   (opener skips an occupied cluster), and envelope risk defaults.
 - `src/bud/briefing.py::CELLS` — the deployed v2 cell table (~33 cells across
   `{macd,atr,ichimoku,stoch,bb,cci,ema,sma,rsi}`); `CELL_QUALITY_RANK` prioritizes under the cap.
-- `src/bud/positions.json` — source-of-truth open positions (FTMO challenge, hand-maintained);
+- `var/state/bud/positions.json` — source-of-truth open positions (FTMO challenge, hand-maintained);
   `positions_closed.json` is the append-only close log.
 - `src/bh_ftmo_config.json` — full FTMO ruleset + aging caps + 40-pair universe (reference).
 
@@ -157,8 +157,8 @@ These gates reject ~75% of fires; rejections are journaled (`skip_margin_budget`
 | :20 | `run_bh_briefing.sh` | v2-cell report (no email) |
 | :25 | _(removed 2026-08-17)_ | was `run_bh_briefing_ftmo.sh` |
 
-Plus a weekday 22:30 UTC summary email. Logs: `src/logs/bh_ftmo_trader{.log,_journal.csv}`,
-`bh_ftmo_outcomes.csv`, `bh_briefing*.log`; HTML archives under `src/logs/briefings/`.
+Plus a weekday 22:30 UTC summary email. Logs: `var/logs/bh_ftmo_trader{.log,_journal.csv}`,
+`bh_ftmo_outcomes.csv`, `bh_briefing*.log`; HTML archives under `var/logs/briefings/`.
 
 ### Quick reference
 

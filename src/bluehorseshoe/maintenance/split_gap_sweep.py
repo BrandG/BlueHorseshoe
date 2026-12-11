@@ -271,7 +271,7 @@ def main() -> None:
                         help=f"Skip steps where prior close < this (penny noise; default {DEFAULT_MIN_PREV_CLOSE}).")
     parser.add_argument("--since", type=str, default=None, help="Only scan bars on/after this date (YYYY-MM-DD).")
     parser.add_argument("--symbols", type=str, default=None, help="Comma-separated symbol allow-list (default: whole universe).")
-    parser.add_argument("--out", type=str, default=None, help="Output CSV path (default src/logs/split_gap_candidates.csv).")
+    parser.add_argument("--out", type=str, default=None, help="Output CSV path (default var/logs/split_gap_candidates.csv).")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")

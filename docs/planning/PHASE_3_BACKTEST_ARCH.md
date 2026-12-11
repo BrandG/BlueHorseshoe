@@ -460,8 +460,8 @@ If any criterion fails, gate fails. Reporter surfaces verdict prominently with p
 ### 5.17 `reporter.py`
 
 Writes:
-- `src/logs/bh_ftmo_backtest_<run_id>.csv` — per-trade ledger
-- `src/graphs/bh_ftmo_backtest_<run_id>.html` — equity curve, per-cluster/per-session/per-strategy breakdowns, baselines side-by-side, gate verdict, worst-DD chain visualization, pass-rate bootstrap-CI histogram
+- `var/logs/bh_ftmo_backtest_<run_id>.csv` — per-trade ledger
+- `var/graphs/bh_ftmo_backtest_<run_id>.html` — equity curve, per-cluster/per-session/per-strategy breakdowns, baselines side-by-side, gate verdict, worst-DD chain visualization, pass-rate bootstrap-CI histogram
 
 Modeled on `src/bluehorseshoe/reporting/html_reporter.py` but standalone (decision 15D).
 

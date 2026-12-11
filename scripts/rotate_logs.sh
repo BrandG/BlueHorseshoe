@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #
-# rotate_logs.sh — keep src/logs from ballooning again.
+# rotate_logs.sh — keep var/logs from ballooning again.
 #
 # The big offenders are append-only cron logs (daily_pipeline.log,
 # cron_retrain.log, cron_pipeline.log, score_backfill.log, etc.) that no
-# scheduler was rotating. This script caps every *.log in src/logs at a
+# scheduler was rotating. This script caps every *.log in var/logs at a
 # tail of MAX_LINES, keeping one .1 backup, and prunes dated report HTML
 # and one-off experiment dumps older than KEEP_DAYS.
 #
@@ -13,7 +13,7 @@
 #
 # Cron suggestion (host crontab, runs 03:30 daily — after the nightly
 # pipeline at ~04:00 finishes the *previous* day, adjust if it overlaps):
-#   30 3 * * * /root/BlueHorseshoe/scripts/rotate_logs.sh >> /root/BlueHorseshoe/src/logs/rotate_logs.log 2>&1
+#   30 3 * * * /root/BlueHorseshoe/scripts/rotate_logs.sh >> /root/BlueHorseshoe/var/logs/rotate_logs.log 2>&1
 #
 set -euo pipefail
 
@@ -67,7 +67,7 @@ for dir in "$LOG_DIR/briefings" "$LOG_DIR/briefings_ftmo"; do
 done
 [ "$bpruned" -gt 0 ] && echo "[$(ts)] pruned $bpruned archived briefing HTML files (>${BRIEFING_KEEP_DAYS}d)"
 
-# 3. Prune one-off experiment dumps in src/graphs older than KEEP_DAYS.
+# 3. Prune one-off experiment dumps in var/graphs older than KEEP_DAYS.
 gpruned=0
 for f in "$GRAPH_DIR"/bh_ftmo_gate_*.html "$GRAPH_DIR"/sandbox_*.html; do
   if [ "$(find "$f" -mtime +"$KEEP_DAYS" -print 2>/dev/null)" ]; then
@@ -76,4 +76,4 @@ for f in "$GRAPH_DIR"/bh_ftmo_gate_*.html "$GRAPH_DIR"/sandbox_*.html; do
 done
 [ "$gpruned" -gt 0 ] && echo "[$(ts)] pruned $gpruned old graph dumps"
 
-echo "[$(ts)] rotate_logs done (src/logs now $(du -sh "$LOG_DIR" | cut -f1))"
+echo "[$(ts)] rotate_logs done (var/logs now $(du -sh "$LOG_DIR" | cut -f1))"

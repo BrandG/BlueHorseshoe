@@ -5,7 +5,7 @@ This directory contains logs, reports, and prediction archives for the BlueHorse
 ## Directory Structure
 
 ```
-src/logs/
+var/logs/
 ├── README.md                      # This file
 ├── PREDICTIONS_TRACKING.md        # Trade log and outcomes tracking
 ├── report_YYYY-MM-DD.html         # Daily prediction reports (HTML)

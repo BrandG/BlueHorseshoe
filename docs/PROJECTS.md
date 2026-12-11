@@ -28,8 +28,8 @@ BlueHorseshoe (umbrella repo)
     ├── Sizing     FTMO lot calculator        src/bud/size.py
     ├── Operator   dashboards + flatten        src/bud/status.py, src/bud/flatten.py
     ├── Envelope   shared config + loaders     src/bud/envelope.py
-    │              live state                  src/bud/config.json, src/bud/positions.json,
-    │                                          src/bud/orders.json, src/bud/positions_closed.json
+    │              live state                  src/bud/config.json, var/state/bud/positions.json,
+    │                                          var/state/bud/orders.json, var/state/bud/positions_closed.json
     └── Position-CLI                            src/bud/positions.py (list/add/close commands)
 ```
 

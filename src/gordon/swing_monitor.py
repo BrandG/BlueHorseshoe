@@ -2,7 +2,7 @@
 
 One-shot script meant to be invoked by cron every ~5 min during US market
 hours. Reconciles broker truth into the append-only journal and regenerates
-src/graphs/swing_tracker.html.
+var/graphs/swing_tracker.html.
 
 Two modes, gated by flags:
   default                — Phase 0 behavior: read-only reconcile + render

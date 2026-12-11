@@ -8,7 +8,7 @@
 # maintenance command still exists for manual/research use.
 #
 # Filename kept (crontab points here). Crontab entry (every Sunday at 2 AM UTC):
-# 0 2 * * 0 /root/BlueHorseshoe/src/cron_weekly_retrain.sh >> /root/BlueHorseshoe/src/logs/cron_retrain.log 2>&1
+# 0 2 * * 0 /root/BlueHorseshoe/src/cron_weekly_retrain.sh >> /root/BlueHorseshoe/var/logs/cron_retrain.log 2>&1
 
 REPO="/root/BlueHorseshoe"
 PYTHON="$REPO/.venv/bin/python"

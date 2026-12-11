@@ -54,9 +54,9 @@
 # 05→10→16→20→25 minutes past the hour. All 7-day patterns clean.
 #
 # KEPT: data download only. This is the Bud OHLCV incremental update.
-5  1,5,9,13,17,21 * * *  cd /root/BlueHorseshoe && ./run.sh python -m bh_ftmo.data.incremental_update >> /root/BlueHorseshoe/src/logs/bh_ftmo_incremental.log 2>&1
+5  1,5,9,13,17,21 * * *  cd /root/BlueHorseshoe && ./run.sh python -m bh_ftmo.data.incremental_update >> /root/BlueHorseshoe/var/logs/bh_ftmo_incremental.log 2>&1
 # STOOD DOWN 2026-08-07 — signal generation, trading, and both briefings.
-# 10 1,5,9,13,17,21 * * *  cd /root/BlueHorseshoe && ./run.sh python -m bh_ftmo.predict --equity 10000 >> /root/BlueHorseshoe/src/logs/bh_ftmo_signals.log 2>&1
+# 10 1,5,9,13,17,21 * * *  cd /root/BlueHorseshoe && ./run.sh python -m bh_ftmo.predict --equity 10000 >> /root/BlueHorseshoe/var/logs/bh_ftmo_signals.log 2>&1
 # 16 1,5,9,13,17,21 * * *  /root/BlueHorseshoe/run_bh_ftmo_trader.sh
 # 20 1,5,9,13,17,21 * * *  /root/BlueHorseshoe/run_bh_briefing.sh
 # GONE 2026-08-17 — run_bh_briefing_ftmo.sh and bud/briefing_ftmo.py were
@@ -82,16 +82,16 @@
 0 8 * * *  /root/BlueHorseshoe/run_ibgw_paper_restart.sh
 
 # KEPT — BlueHorseshoe daily backup, 05:00 UTC.
-0 5 * * *  /root/BlueHorseshoe/backup.sh >> /root/BlueHorseshoe/src/logs/backup.log 2>&1
+0 5 * * *  /root/BlueHorseshoe/backup.sh >> /root/BlueHorseshoe/var/logs/backup.log 2>&1
 
 # STOOD DOWN 2026-08-07 — weekly model retrain. Nothing consumes new models
 # while trading is off; re-enable alongside the trading pipeline.
-# 0 2 * * 0  /root/BlueHorseshoe/src/cron_weekly_retrain.sh >> /root/BlueHorseshoe/src/logs/cron_retrain.log 2>&1
+# 0 2 * * 0  /root/BlueHorseshoe/src/cron_weekly_retrain.sh >> /root/BlueHorseshoe/var/logs/cron_retrain.log 2>&1
 
 # KEPT — weekly fundamentals refresh, Sunday 23:00 UTC. This is a data pull
 # (PIT solvency / Altman-Z'' feed); keeping it means the feed has no gap when
 # strategy work resumes. Script flocks + skips if main.py is active (OOM guard).
-0 23 * * 0  /root/BlueHorseshoe/src/cron_quarterly_fundamentals.sh >> /root/BlueHorseshoe/src/logs/cron_quarterly_fundamentals.log 2>&1
+0 23 * * 0  /root/BlueHorseshoe/src/cron_quarterly_fundamentals.sh >> /root/BlueHorseshoe/var/logs/cron_quarterly_fundamentals.log 2>&1
 
 # ====================
 # dailyLitBits (separate project, parallel to BH) — UNTOUCHED
@@ -118,13 +118,13 @@
 # 0 4-22/2 * * *  /root/BlueHorseshoe/run_score_backfill.sh
 
 # ====================
-# Log rotation — caps src/logs/*.log at 20k-line tails (one .1 backup),
-# prunes report HTML + graph dumps >21d. Added 2026-05-30 after src/logs
+# Log rotation — caps var/logs/*.log at 20k-line tails (one .1 backup),
+# prunes report HTML + graph dumps >21d. Added 2026-05-30 after var/logs
 # hit 558M (daily_pipeline.log alone was 236M, nothing was rotating it).
 # Runs 03:30 UTC. Script: scripts/rotate_logs.sh
 # ====================
 # KEPT.
-30 3 * * *  /root/BlueHorseshoe/scripts/rotate_logs.sh >> /root/BlueHorseshoe/src/logs/rotate_logs.log 2>&1
+30 3 * * *  /root/BlueHorseshoe/scripts/rotate_logs.sh >> /root/BlueHorseshoe/var/logs/rotate_logs.log 2>&1
 
 # KEPT — index ETF (SPY/QQQ) refresh. These are NOT in the daily `-u` universe,
 # so this is the only thing keeping them fresh in the OHLCV store.

@@ -296,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
                              "reqExecutions only returns the current "
                              "session's fills regardless of this value — "
                              "older fills come from the local cache at "
-                             "src/logs/ibkr_executions_cache.json.")
+                             "var/logs/ibkr_executions_cache.json.")
     parser.add_argument("--verbose", "-v", action="store_true")
     args = parser.parse_args(argv)
 

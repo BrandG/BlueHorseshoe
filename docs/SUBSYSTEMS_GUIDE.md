@@ -43,7 +43,7 @@ The original CLI in `src/main.py` is the research and signal-generation backbone
 
 1. **Data ingestion** (`-u`, `-b`) — fetches OHLCV from Alpha Vantage, rate-limited by `ALPHAVANTAGE_CPS`, stored in DuckDB.
 2. **Prediction** (`-p`) — for each symbol: filters by price ($5–$500) and volume (>100k avg), scores against both strategies, applies ML models, filters by risk/reward, saves scores to MongoDB.
-3. **Reporting** — generates `src/logs/full_report_YYYY-MM-DD.html` with top 50 candidates.
+3. **Reporting** — generates `var/logs/full_report_YYYY-MM-DD.html` with top 50 candidates.
 4. **Optional paper trading** — if `PAPER_TRADING_ENABLED=true`, submits bracket orders to IBKR for the top N candidates (this hook is what BH Swing automation extends).
 
 ### How to use it
@@ -136,10 +136,10 @@ All commands go through the venv wrapper:
 
 ### Outputs
 
-- `src/logs/full_report_YYYY-MM-DD.html` — top candidates report (also `email_report_`, `arcade_report_`)
-- `src/logs/blueHorseshoe.log` — main pipeline log
-- `src/logs/report.txt` — console summary
-- `src/logs/backtest_log.csv` — backtest history
+- `var/logs/full_report_YYYY-MM-DD.html` — top candidates report (also `email_report_`, `arcade_report_`)
+- `var/logs/blueHorseshoe.log` — main pipeline log
+- `var/logs/report.txt` — console summary
+- `var/logs/backtest_log.csv` — backtest history
 - MongoDB `scores` collection — per-date saved scores
 
 ---
@@ -173,7 +173,7 @@ All commands go through the venv wrapper:
 | `--config PATH` | `src/bh_lite_config.json` | Account/risk/instrument config |
 | `--positions PATH` | `src/bh_lite_positions.json` | Currently open positions (read-only at startup) |
 | `--top N` | `3` | Number of ranked signals to print |
-| `--csv` | off | Also write ranked signals to `src/logs/bh_lite_YYYY-MM-DD.csv` |
+| `--csv` | off | Also write ranked signals to `var/logs/bh_lite_YYYY-MM-DD.csv` |
 
 #### Worked examples
 
@@ -197,8 +197,8 @@ All commands go through the venv wrapper:
 
 - **Console table** — ranked signals + open-position P&L + health warnings
 - `src/bh_lite_orders.json` — MT5-paste order template
-- `src/logs/bh_lite_YYYY-MM-DD.csv` — only with `--csv`
-- `src/logs/bh_lite.log` — append-mode cron log
+- `var/logs/bh_lite_YYYY-MM-DD.csv` — only with `--csv`
+- `var/logs/bh_lite.log` — append-mode cron log
 
 ---
 
@@ -292,9 +292,9 @@ Both are cron-driven; manual invocation is for debugging or replaying a bar.
 
 ### Outputs
 
-- `src/logs/bh_ftmo_paper_journal.csv` — rising_3bar trades
-- `src/logs/bh_ftmo_v2_paper_journal.csv` — v2 multi-cell trades
-- `src/logs/bh_ftmo_flatten_journal.csv` — flatten history
+- `var/logs/bh_ftmo_paper_journal.csv` — rising_3bar trades
+- `var/logs/bh_ftmo_v2_paper_journal.csv` — v2 multi-cell trades
+- `var/logs/bh_ftmo_flatten_journal.csv` — flatten history
 
 ---
 
@@ -308,14 +308,14 @@ The autonomous IBKR equity trader — the equities-side counterpart to BH FTMO. 
 
 1. **Signal generation** — `main.py -p` runs (with `PAPER_TRADING_ENABLED=true`). `PaperTrader` submits 3-leg bracket orders (entry / T1 take-profit / T2 stop-loss) to IBKR and writes `trade_orders` metadata to MongoDB.
 2. **Monitor loop** — cron fires `bh_swing_monitor.py` every 5 minutes. It reads IBKR truth, merges with the Mongo metadata, and walks each position through the management state machine.
-3. **Reconciler** — fills detected on the broker side are recorded as `fill_detected` events in `src/logs/bh_swing_journal.csv`.
+3. **Reconciler** — fills detected on the broker side are recorded as `fill_detected` events in `var/logs/bh_swing_journal.csv`.
 4. **Stop rules** (`bh_swing/analysis/stop_rules.py`) — the active rule is **breakeven on T1 fill**: when T1 take-profit fills, the T2 stop is advanced to the entry price. MIDPOINT and ATR_CLAMPED rules are stubbed; the early-exit hook is disabled.
 5. **Safety gates** (`bh_swing/trading/safety.py`) — fail-closed:
    - `stop_move_is_tightening` — refuse any proposed stop move that loosens
    - `actions_under_rate_limit` — ≤ 3 mutations per tick
    - `position_count_under_cap`
    - `kill_switch_inactive` — `.bh_swing_pause_management` sentinel file pauses all mutation
-6. **HTML tracker** — `src/graphs/swing_tracker.html` renders account, positions, orders, and recent events live.
+6. **HTML tracker** — `var/graphs/swing_tracker.html` renders account, positions, orders, and recent events live.
 
 ### How to use it
 
@@ -403,8 +403,8 @@ The IBKR Gateway runs in Docker (`docker/docker-compose.yml`). Lite-tier IBKR ac
 
 ### Outputs
 
-- `src/logs/bh_swing_journal.csv` — append-only event log (signal, submit, fill_detected, stop_move, flatten, etc.)
-- `src/graphs/swing_tracker.html` — live HTML dashboard
+- `var/logs/bh_swing_journal.csv` — append-only event log (signal, submit, fill_detected, stop_move, flatten, etc.)
+- `var/graphs/swing_tracker.html` — live HTML dashboard
 
 ---
 

@@ -4,6 +4,7 @@
 # keep the two files in step.
 
 BH_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BH_LOG_DIR="$BH_REPO/src/logs"
-BH_GRAPH_DIR="$BH_REPO/src/graphs"
-BH_MODEL_DIR="$BH_REPO/src/models"
+BH_VAR_DIR="$BH_REPO/var"
+BH_LOG_DIR="$BH_VAR_DIR/logs"
+BH_GRAPH_DIR="$BH_VAR_DIR/graphs"
+BH_MODEL_DIR="$BH_VAR_DIR/models"

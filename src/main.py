@@ -115,7 +115,7 @@ if __name__ == "__main__":
                             message="Maximum Likelihood optimization failed to ")
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
 
-    # Arcade reports in src/logs/ are date-stamped and preserved across runs
+    # Arcade reports in var/logs/ are date-stamped and preserved across runs
 
     if "-u" in sys.argv:
         logging.info("Performing bellwether check...")

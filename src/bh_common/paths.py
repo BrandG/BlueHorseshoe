@@ -12,21 +12,24 @@ from pathlib import Path
 # src/bh_common/paths.py -> repo root
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
+# Everything the system writes while it runs lives under var/, outside src/.
+VAR_DIR = REPO_ROOT / "var"
+
 # Process logs, plus (for now) the daily HTML reports, trade journals and
 # small status files that have always been written alongside them.
-LOG_DIR = REPO_ROOT / "src" / "logs"
+LOG_DIR = VAR_DIR / "logs"
 
 # Generated HTML and chart images.
-GRAPH_DIR = REPO_ROOT / "src" / "graphs"
+GRAPH_DIR = VAR_DIR / "graphs"
 
 # Trained model files (*.joblib).
-MODEL_DIR = REPO_ROOT / "src" / "models"
+MODEL_DIR = VAR_DIR / "models"
 
 # Equities loader state: invalid_symbols.txt and per-symbol fallback files.
-STATE_DIR = REPO_ROOT / "src" / "historical_data"
+STATE_DIR = VAR_DIR / "state"
 
 # Symbols that raised during scoring; appended to by the prediction run.
-ERROR_SYMBOLS_FILE = REPO_ROOT / "src" / "error_symbols.txt"
+ERROR_SYMBOLS_FILE = STATE_DIR / "error_symbols.txt"
 
 # The FTMO book: positions.json, positions_closed.json, orders.json.
-BUD_STATE_DIR = REPO_ROOT / "src" / "bud"
+BUD_STATE_DIR = STATE_DIR / "bud"

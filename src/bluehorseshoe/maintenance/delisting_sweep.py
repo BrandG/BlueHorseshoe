@@ -303,7 +303,7 @@ def main() -> None:
         "--min-untraded", type=int, default=DEFAULT_MIN_UNTRADED,
         help=f"Min consecutive untraded (zero-volume) most-recent sessions to flag (default {DEFAULT_MIN_UNTRADED}).",
     )
-    parser.add_argument("--out", type=str, default=None, help="Output CSV path (default src/logs/delisting_sweep_candidates.csv).")
+    parser.add_argument("--out", type=str, default=None, help="Output CSV path (default var/logs/delisting_sweep_candidates.csv).")
     parser.add_argument(
         "--confirm-av", action="store_true",
         help="Cross-reference candidates against AlphaVantage LISTING_STATUS (delisted) and classify them (one network call).",

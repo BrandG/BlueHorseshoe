@@ -939,7 +939,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                         help="List every cell with fired/not-fired status")
     parser.add_argument("--email", action="store_true",
                         help="Email the HTML briefing via SMTP_* env vars "
-                             "(the HTML is always archived to src/logs/briefings/)")
+                             "(the HTML is always archived to var/logs/briefings/)")
     parser.add_argument("--email-only-if-fires", action="store_true",
                         help="With --email: skip the SMTP send when there are "
                              "no fires (cron-friendly)")

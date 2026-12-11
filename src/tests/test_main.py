@@ -31,7 +31,7 @@ def setup_logging():
     Sets up logging configuration for the application.
 
     This function configures the logging to write logs to a file named
-    'blueHorseshoe_test.log' located in the '<REPO_ROOT>/src/logs/'
+    'blueHorseshoe_test.log' located in the '<REPO_ROOT>/var/logs/'
     directory. The log file is overwritten each time the function is called.
     The logging level is set to DEBUG, and the log messages are formatted to
     include the timestamp, log level, and message.

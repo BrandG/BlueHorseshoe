@@ -27,7 +27,7 @@ VPC_IP=$(echo "$INFO" | awk '{print $3}')
 if [ -n "$VPC_IP" ]; then
     echo "=== Copying results from research droplet ==="
     for f in clean_backtest_v2.csv clean_backtest_v3.csv clean_backtest_v31.csv; do
-        REMOTE="/root/BlueHorseshoe/src/logs/$f"
+        REMOTE="/root/BlueHorseshoe/var/logs/$f"
         if ssh -o ConnectTimeout=5 -o BatchMode=yes "root@${VPC_IP}" "test -f $REMOTE" 2>/dev/null; then
             scp "root@${VPC_IP}:${REMOTE}" "${LOGS_DIR}/${f}"
             echo "  Copied $f"

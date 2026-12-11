@@ -141,7 +141,7 @@ BlueHorseshoe is a quantitative swing trading system that:
 - `analysis/position_state.py`: merges broker truth (`get_positions()` + `get_open_trades()`) with Mongo `trade_orders` metadata. Synthesizes a `Filled` `BrokerOrderView` for entry orders that are missing from `reqAllOpenOrders()` but where the broker still holds the position — inference is "if Mongo said we submitted X, X is gone from open orders, and we hold the position, X filled" (cancellation would leave qty=0).
 - `analysis/stop_rules.py`: pure-logic stop advancement. Current rule: `BREAKEVEN` (move T2 stop to entry once T1 has fully filled). Early-exit hook stubbed (Phase 1c, disabled by default).
 - `trading/safety.py`: gates composed before any broker-mutating call — `stop_move_is_tightening` (strongest invariant; widening is structurally refused), `actions_under_rate_limit` (default 15 mutations/tick), `position_count_under_cap` (diagnostic-only for this orchestrator's risk-reducing actions; entry-side flows still halt on it), `kill_switch_inactive` (sentinel file at `.bh_swing_pause_management`).
-- `trading/manager.py`: orchestrator — pulls broker state, asks `stop_rules` what to do, runs proposals through `safety` gates, mutates (live) or emits `would_*` events (dry-run). Every decision lands in `src/logs/bh_swing_journal.csv`.
+- `trading/manager.py`: orchestrator — pulls broker state, asks `stop_rules` what to do, runs proposals through `safety` gates, mutates (live) or emits `would_*` events (dry-run). Every decision lands in `var/logs/bh_swing_journal.csv`.
 - `trading/reconciler.py`: snapshot the broker, append `fill_detected` rows. `is_broker_reachable(account)` is the cheap signal for "gateway actually answered" vs "got a stub of zeros."
 - Operator tools: `src/bh_swing_status.py` (read-only dashboard), `src/bh_swing_flatten.py` (`--execute` flattens positions when something needs manual intervention).
 - Watchdog: `run_ibgw_watchdog.sh` cronned at `1-59/5 * * * *` — probes Java's listener inside the container via `docker exec` (host-side `nc -z 4004` is misleading because socat keeps accepting after Java dies). Force-recreates the gateway on a confirmed wedge, with a 15-min cooldown.
@@ -162,7 +162,7 @@ BlueHorseshoe is a quantitative swing trading system that:
    - Loads saved scores for target date
    - Simulates trades using next-day OHLCV data
    - Tracks outcomes (win/loss/timeout) and calculates P&L
-   - Logs results to `src/logs/backtest_log.csv`
+   - Logs results to `var/logs/backtest_log.csv`
 
 ### Strategy Philosophies
 
@@ -242,8 +242,8 @@ Test fixtures in `test_*.py` files include:
 2. Test: `./run.sh pytest src/tests/test_file.py`
 3. Lint (fast, local change): `./run.sh ./lint.sh --changed` (full tree: bare `./run.sh ./lint.sh`)
 4. Run prediction: `./run.sh python src/main.py -p`
-5. Check logs: `src/logs/blueHorseshoe.log`, `src/logs/report.txt`, `src/logs/backtest_log.csv`
-6. View reports: `src/logs/full_report_YYYY-MM-DD.html` (also `email_report_` and `arcade_report_`)
+5. Check logs: `var/logs/blueHorseshoe.log`, `var/logs/report.txt`, `var/logs/backtest_log.csv`
+6. View reports: `var/logs/full_report_YYYY-MM-DD.html` (also `email_report_` and `arcade_report_`)
 
 ## Key Files
 
@@ -255,12 +255,12 @@ Test fixtures in `test_*.py` files include:
 - **Host Environment:** `.env` (repo root)
 - **Docker Environment:** `docker/.env` (container overrides for MongoDB/IBKR DNS)
 - **Python Wrapper:** `run.sh` (activates venv, sets PYTHONPATH)
-- **Logs:** `src/logs/` directory
-- **Reports:** `src/logs/{full,email,arcade}_report_YYYY-MM-DD.html` (type-prefixed; HTMLReporter's default `output_dir` is `src/logs/`, not `src/graphs/`)
+- **Logs:** `var/logs/` directory
+- **Reports:** `var/logs/{full,email,arcade}_report_YYYY-MM-DD.html` (type-prefixed; HTMLReporter's default `output_dir` is `var/logs/`, not `var/graphs/`)
 - **Docker Config:** `docker/docker-compose.yml` (MongoDB, paper IBKR Gateway on 4004, live read-only IBKR Gateway on 4011)
-- **BH Swing journal:** `src/logs/bh_swing_journal.csv` (per-tick events from `bh_swing_monitor`)
-- **BH Swing tracker:** `src/graphs/swing_tracker.html` (rendered each tick)
-- **Watchdog log:** `src/logs/ibgw_watchdog.log` (silent on healthy days)
+- **BH Swing journal:** `var/logs/bh_swing_journal.csv` (per-tick events from `bh_swing_monitor`)
+- **BH Swing tracker:** `var/graphs/swing_tracker.html` (rendered each tick)
+- **Watchdog log:** `var/logs/ibgw_watchdog.log` (silent on healthy days)
 
 ## gstack
 Use /browse from gstack for all web browsing.

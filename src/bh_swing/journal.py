@@ -60,7 +60,7 @@ EVENT_SKIP_POSITION_CAP = "skip_position_cap"
 
 @dataclass
 class JournalRow:
-    """One line in src/logs/bh_swing_journal.csv."""
+    """One line in var/logs/bh_swing_journal.csv."""
     ts_utc: str = ""
     run_mode: str = ""           # "live" | "dry-run"
     event: str = ""

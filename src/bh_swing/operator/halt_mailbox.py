@@ -26,7 +26,7 @@ Env (.env):
   HALT_SECRET_TOKEN     shared secret that must appear in the message body
   HALT_ALLOWED_SENDER   sender allowlist (default: EMAIL_RECIPIENT)
 
-Every action is logged to src/logs/halt_mailbox.log and confirmed back by email.
+Every action is logged to var/logs/halt_mailbox.log and confirmed back by email.
 Fail-safe: any error is logged and swallowed so the cron never crash-loops.
 """
 import email

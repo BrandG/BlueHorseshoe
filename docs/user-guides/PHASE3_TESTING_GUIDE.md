@@ -126,12 +126,12 @@ After running tests, analyze results from backtest log:
 
 ```bash
 # View recent results
-tail -100 src/logs/backtest_log.csv
+tail -100 var/logs/backtest_log.csv
 
 # Analyze specific indicator results
 docker exec bluehorseshoe python -c "
 import pandas as pd
-df = pd.read_csv('src/logs/backtest_log.csv')
+df = pd.read_csv('var/logs/backtest_log.csv')
 
 # Filter last 80 trades (4 weights × 20 runs)
 recent = df.tail(80)
@@ -177,7 +177,7 @@ If backtests fail:
 - Check Docker container is running: `docker ps | grep bluehorseshoe`
 - Check MongoDB is accessible
 - Ensure enough historical data for selected dates
-- Check logs: `docker exec bluehorseshoe tail -50 src/logs/blueHorseshoe.log`
+- Check logs: `docker exec bluehorseshoe tail -50 var/logs/blueHorseshoe.log`
 
 ### Config Not Restoring
 If weights.json doesn't restore properly:
@@ -226,7 +226,7 @@ python src/run_phase3_testing.py --indicator VWAP --runs 20 \
     --start-date 2025-01-01 --end-date 2026-01-27
 
 # Check results
-tail -100 src/logs/backtest_log.csv
+tail -100 var/logs/backtest_log.csv
 ```
 
 ---
