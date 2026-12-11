@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-import bluehorseshoe.core.email_service as es
+import bh_common.email_service as es
 
 SESSION = {
     "apiUrl": "https://api.example/jmap",

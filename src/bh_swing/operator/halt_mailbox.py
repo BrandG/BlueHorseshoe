@@ -101,7 +101,7 @@ def _body_text(msg) -> str:
 def _confirm(subject: str, body: str) -> None:
     """Best-effort email confirmation back to the operator."""
     try:
-        from bluehorseshoe.core.email_service import EmailService  # pylint: disable=import-outside-toplevel
+        from bh_common.email_service import EmailService  # pylint: disable=import-outside-toplevel
         svc = EmailService()
         if svc.is_configured():
             svc.send(subject=subject, text_body=body)

@@ -43,7 +43,7 @@ def main():
 
     logger.info(f"Sending report: {report_path}")
 
-    from bluehorseshoe.core.email_service import EmailService
+    from bh_common.email_service import EmailService
     service = EmailService()
     success = service.send_report(report_path)
 

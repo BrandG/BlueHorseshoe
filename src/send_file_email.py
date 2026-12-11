@@ -35,7 +35,7 @@ def main():
             logger.error(f"File not found: {p}")
         sys.exit(1)
 
-    from bluehorseshoe.core.email_service import EmailService
+    from bh_common.email_service import EmailService
     service = EmailService()
 
     if len(args.paths) == 1:

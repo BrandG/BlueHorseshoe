@@ -2,7 +2,7 @@
 """
 Send a plain-text reminder email pointing at a handoff doc in this repo.
 
-Reads SMTP config from .env (same keys as bluehorseshoe.core.email_service).
+Reads SMTP config from .env (same keys as bh_common.email_service).
 Intended to be invoked from cron for one-shot future reminders. Subject and
 doc path are CLI args so this script is reusable for any reminder, not just
 the contrarian thread.

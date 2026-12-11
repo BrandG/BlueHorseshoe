@@ -17,7 +17,7 @@ TEMPLATES = [
 
 
 def main():
-    from bluehorseshoe.core.email_service import EmailService  # pylint: disable=import-outside-toplevel
+    from bh_common.email_service import EmailService  # pylint: disable=import-outside-toplevel
 
     attachments = []
     for filename in TEMPLATES:

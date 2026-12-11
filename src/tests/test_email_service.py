@@ -1,7 +1,7 @@
 from email.mime.multipart import MIMEMultipart
 
-from bluehorseshoe.core import email_service
-from bluehorseshoe.core.email_service import EmailService
+from bh_common import email_service
+from bh_common.email_service import EmailService
 
 
 class CapturingSMTP:

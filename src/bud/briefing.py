@@ -825,7 +825,7 @@ def _send_html_email(subject: str, html_body: str) -> bool:
     Gmail's subject-based threading (previously handled here with a ``[#<token>]`` tag),
     and picks the backend from EMAIL_BACKEND. Returns True on acceptance, else False.
     """
-    from bluehorseshoe.core.email_service import EmailService  # pylint: disable=import-outside-toplevel
+    from bh_common.email_service import EmailService  # pylint: disable=import-outside-toplevel
     guid = EmailService().send(subject=subject, html_body=html_body)
     if guid:
         LOG.info("briefing email sent (id=%s)", guid)

@@ -143,7 +143,7 @@ def send_report_email(*, report_path: Optional[str]) -> str:
     if not report_path:
         return "No Report Path"
 
-    from bluehorseshoe.core.email_service import EmailService  # pylint: disable=import-outside-toplevel
+    from bh_common.email_service import EmailService  # pylint: disable=import-outside-toplevel
 
     email_service = EmailService()
     return "Email Sent" if email_service.send_report(report_path) else "Email Failed"

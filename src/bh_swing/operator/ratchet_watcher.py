@@ -15,7 +15,7 @@ import os
 import sys
 
 from bh_swing import journal
-from bluehorseshoe.core.email_service import EmailService
+from bh_common.email_service import EmailService
 from bh_common.paths import LOG_DIR, STATE_DIR
 
 JOURNAL_PATH = journal.JOURNAL_PATH

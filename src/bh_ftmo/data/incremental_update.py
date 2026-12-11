@@ -202,7 +202,7 @@ def send_failure_email(subject: str, body: str, *, html_body: str | None = None)
     Silently no-ops if email isn't configured; logs a warning if the send fails
     (never crashes).
     """
-    from bluehorseshoe.core.email_service import EmailService  # pylint: disable=import-outside-toplevel
+    from bh_common.email_service import EmailService  # pylint: disable=import-outside-toplevel
     try:
         guid = EmailService().send(subject=f"[BH FTMO] {subject}", text_body=body, html_body=html_body)
     except Exception as exc:  # noqa: BLE001 — a failed alert must not crash the update
