@@ -225,8 +225,10 @@ log "Upload complete"
 # ── Step 8: Rotate old backups ─────────────────────────────────────────
 log "Rotating old backups (keeping $RETENTION in $DEST_FOLDER/)..."
 
-# List files oldest first, extract names of those beyond retention limit
-REMOTE_FILES="$(rclone lsf "$REMOTE_PATH" --files-only -t 2>/dev/null | sort)"
+# List files oldest first (the timestamp in the name sorts chronologically),
+# extract names of those beyond retention limit. Only our own archives count.
+REMOTE_FILES="$(rclone lsf "$REMOTE_PATH" --files-only --include 'bh_backup_*.tar' | sort)" \
+    || fail "Listing $REMOTE_PATH for rotation failed (today's upload succeeded)"
 FILE_COUNT="$(echo "$REMOTE_FILES" | grep -c . || true)"
 
 if [[ "$FILE_COUNT" -gt "$RETENTION" ]]; then
@@ -236,7 +238,7 @@ if [[ "$FILE_COUNT" -gt "$RETENTION" ]]; then
     echo "$REMOTE_FILES" | head -n "$DELETE_COUNT" | while IFS= read -r old_file; do
         [[ -z "$old_file" ]] && continue
         log "  deleting $old_file"
-        rclone deletefile "${REMOTE_PATH}${old_file}" || log "WARNING: failed to delete $old_file"
+        rclone deletefile "${REMOTE_PATH}${old_file}" < /dev/null || log "WARNING: failed to delete $old_file"
     done
 else
     log "Only $FILE_COUNT backups — no rotation needed"
