@@ -2,9 +2,10 @@
 
 Touch the file from any SSH session and every process that checks it stops
 placing or modifying orders on its next pass; remove it to resume. It lives
-here, below every package, because both the equities engine (before it
-executes staged orders) and the swing manager (before it moves stops) must
-honour the same switch.
+here, below every package, so any process that touches the broker can honour
+the same switch. Today that is the equities engine, before it executes staged
+orders. The file name predates the removal of the ``bh_swing`` package and is
+kept so existing runbooks still work.
 """
 import os
 

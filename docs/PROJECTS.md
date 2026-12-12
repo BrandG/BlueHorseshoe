@@ -38,8 +38,8 @@ Import rules between these are enforced by `./run.sh ./lint.sh --imports`
 - **Runs:** `run_daily_data_only.sh` @ 01:00 Tue–Sat (data + scores only since
   the 2026-08-07 trading stand-down).
 - **Note:** nothing in the repo manages positions after they fill any more.
-  The `range_support` strategy has no take-profit and relied on the removed
-  swing manager for its ratchet and time exit.
+  The `range_support` strategy has no take-profit: it exits on a broker
+  trailing stop, and the time cap the removed swing manager enforced is gone.
 
 ## FX research (`bh_ftmo`)
 

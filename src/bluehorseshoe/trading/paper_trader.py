@@ -693,7 +693,7 @@ class PaperTrader:
                 )
                 es_ids = es.get("order_ids", [])
                 # Persist as the T2 leg with broker_order_ids laid out [entry, tp=None, stop]
-                # so the bh_swing stop-manager reads the stop at its usual index.
+                # so the stop sits at the same index as in a full three-leg bracket.
                 entry_id = es_ids[0] if len(es_ids) > 0 else None
                 stop_id = es_ids[1] if len(es_ids) > 1 else None
                 results.append(OrderResult(
@@ -782,9 +782,9 @@ class PaperTrader:
         SELL legs (bracket exit orders) don't get counted separately — the
         parent position is already counted via get_positions().
         """
-        # Reachability test mirrors bh_swing.trading.reconciler — a blank
-        # account_id is how IBKRClient signals "the call didn't reach the
-        # gateway" (it swallows exceptions and returns a stub).
+        # Reachability test: a blank account_id is how IBKRClient signals
+        # "the call didn't reach the gateway" (it swallows exceptions and
+        # returns a stub).
         account = self._client.get_account_summary()
         if not account.get("account_id"):
             return None

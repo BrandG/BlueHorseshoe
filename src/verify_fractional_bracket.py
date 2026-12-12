@@ -11,8 +11,7 @@ It is deliberately safe:
   * Refuses to run unless the connected account is a paper account (id starts 'DU').
   * Entry limit is set far BELOW market, so the parent rests and CANNOT fill — we are
     testing order ACCEPTANCE, not execution.
-  * Uses a dedicated client_id (default 8) so it never collides with PaperTrader (1)
-    or bh_swing (7).
+  * Uses a dedicated client_id (default 8) so it never collides with PaperTrader (1).
   * Cancels all legs in a finally block (unless --no-cancel), then disconnects.
 
 Usage (gateway must be up; PAPER_TRADING_ENABLED not required — we force read_only=False):

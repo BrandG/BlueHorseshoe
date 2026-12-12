@@ -758,6 +758,6 @@ class TestNoTakeProfitBracket:
         r = trader.execute([cand], "2026-01-15")[0]
 
         assert r.take_profit_price == 0.0
-        # broker layout preserved as [entry, tp=None, stop] so bh_swing reads the stop at index 2
+        # broker layout preserved as [entry, tp=None, stop] so the stop stays at index 2
         assert r.t2_order_ids == [101, None, 202]
         assert r.stop_loss_price == 48.0

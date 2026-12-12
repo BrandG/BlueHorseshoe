@@ -1754,8 +1754,8 @@ function buildSentimentHTML(c) {
 }
 
 function buildDetailHTML(c) {
-  // range_support is a stop-only sleeve: no take-profit, exit is the bh_swing
-  // up-day ratchet + time cap. Treat T1/T2/reward/R:R as undefined here.
+  // range_support is a stop-only sleeve: no take-profit, exit is the broker
+  // trailing stop. Treat T1/T2/reward/R:R as undefined here.
   const noTP = c.no_take_profit;
   const entryDistHtml = (c.actual_close && c.actual_close > 0)
     ? ' <small style="color:var(--pixel-gray)">(' + ((c.actual_close - c.close) / c.actual_close * 100).toFixed(2) + '%)</small>' : '';
