@@ -1113,8 +1113,8 @@ class RangeSupportStrategy(TradingStrategy):
         touches that has only ever acted as support), after a pullback from above in the prior 10 bars.
 
     Bracket: entry at the signal close, stop 1*ATR below entry, and **NO take-profit** — the exit is
-    the up-day ratchet + ~25-bar time cap, managed live by ``bh_swing`` (it reads the ``range_support``
-    sleeve tag off ``trade_orders`` and applies the ratchet only to these positions). Raw score is flat
+    a native broker trailing stop (2*ATR) placed by ``PaperTrader``. The ~25-bar time cap was enforced
+    by the post-fill position manager removed on 2026-12-11; nothing enforces it now. Raw score is flat
     (RANGE_SUPPORT_BASE_SCORE): proximity/strength ANTI-select in the research, so they are NOT a ranking
     axis; cross-sleeve slotting uses ``edge_weight`` (the conservative selection component, not gross R).
     """
@@ -1154,7 +1154,7 @@ class RangeSupportStrategy(TradingStrategy):
 
     @property
     def default_target_multiplier(self) -> float:
-        return 0.0                      # no take-profit; exit via ratchet + time cap (bh_swing)
+        return 0.0                      # no take-profit; exit via the broker trailing stop
 
     @property
     def min_rr_ratio(self) -> float:
