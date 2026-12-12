@@ -18,7 +18,7 @@ from bluehorseshoe.analysis.strategy_interface import (
     StrategyResult,
     TradingStrategy,
 )
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     MIN_RR_RATIO_BASELINE,
     MIN_RR_RATIO_MEAN_REVERSION,
 )

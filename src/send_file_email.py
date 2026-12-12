@@ -6,8 +6,8 @@ Usage:
     ./run.sh python src/send_file_email.py PATH [PATH ...] [--subject SUBJECT] [--body TEXT]
 
 Examples:
-    ./run.sh python src/send_file_email.py src/logs/backtest_log.csv
-    ./run.sh python src/send_file_email.py src/graphs/swing_tracker.html --subject "Swing tracker"
+    ./run.sh python src/send_file_email.py var/journals/backtest_log.csv
+    ./run.sh python src/send_file_email.py var/reports/report.txt --subject "Latest report"
     ./run.sh python src/send_file_email.py a.csv b.csv --subject "Two files" --body "See attached."
 """
 import argparse
@@ -35,7 +35,7 @@ def main():
             logger.error(f"File not found: {p}")
         sys.exit(1)
 
-    from bluehorseshoe.core.email_service import EmailService
+    from bh_common.email_service import EmailService
     service = EmailService()
 
     if len(args.paths) == 1:

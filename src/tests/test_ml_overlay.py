@@ -5,6 +5,7 @@ import os
 import pytest
 from unittest.mock import MagicMock
 from bluehorseshoe.analysis.ml_overlay import MLInference
+from bh_common.paths import MODEL_DIR
 
 @pytest.fixture
 def mock_database():
@@ -32,7 +33,7 @@ def mock_database():
 
 def test_ml_inference_loading(mock_database):
     """Verify that MLInference can load the model or handle missing model."""
-    inference = MLInference(model_path="src/models/ml_overlay_v1.joblib", database=mock_database)
+    inference = MLInference(model_path=str(MODEL_DIR / "ml_overlay_v1.joblib"), database=mock_database)
     assert "general" in inference.models
 
 def test_predict_probability_fallback(mock_database):
@@ -41,10 +42,10 @@ def test_predict_probability_fallback(mock_database):
     prob = inference.predict_probability("AAPL", {"trend": 1.0})
     assert prob == 0.0
 
-@pytest.mark.skipif(not os.path.exists("src/models/ml_overlay_v1.joblib"), reason="Model file not found")
+@pytest.mark.skipif(not os.path.exists(str(MODEL_DIR / "ml_overlay_v1.joblib")), reason="Model file not found")
 def test_predict_probability_real(mock_database):
     """Test prediction with the actual trained model."""
-    inference = MLInference(model_path="src/models/ml_overlay_v1.joblib", database=mock_database)
+    inference = MLInference(model_path=str(MODEL_DIR / "ml_overlay_v1.joblib"), database=mock_database)
     components = {
         "trend": 1.0,
         "volume": 1.0,
@@ -58,7 +59,7 @@ def test_predict_probability_real(mock_database):
 
 def test_predict_probability_with_date(mock_database):
     """Test prediction with a specific date (triggers sentiment lookup)."""
-    inference = MLInference(model_path="src/models/ml_overlay_v1.joblib", database=mock_database)
+    inference = MLInference(model_path=str(MODEL_DIR / "ml_overlay_v1.joblib"), database=mock_database)
     components = {
         "trend": 1.0,
         "volume": 1.0,

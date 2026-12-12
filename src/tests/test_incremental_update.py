@@ -246,13 +246,13 @@ def test_format_failure_body_flags_auth_failure():
 
 
 def test_send_failure_email_returns_false_when_unconfigured(monkeypatch):
-    import bluehorseshoe.core.email_service as es
+    import bh_common.email_service as es
     monkeypatch.setattr(es, "EmailService", lambda: MagicMock(**{"send.return_value": None}))
     assert send_failure_email("subj", "body") is False
 
 
 def test_send_failure_email_happy_path(monkeypatch):
-    import bluehorseshoe.core.email_service as es
+    import bh_common.email_service as es
     fake = MagicMock(**{"send.return_value": "guid-123"})
     monkeypatch.setattr(es, "EmailService", lambda: fake)
 
@@ -263,7 +263,7 @@ def test_send_failure_email_happy_path(monkeypatch):
 
 
 def test_send_failure_email_swallows_errors(monkeypatch):
-    import bluehorseshoe.core.email_service as es
+    import bh_common.email_service as es
     fake = MagicMock()
     fake.send.side_effect = ConnectionError("relay refused")
     monkeypatch.setattr(es, "EmailService", lambda: fake)

@@ -13,7 +13,7 @@ from typing import Dict, Tuple
 import pandas as pd
 from ta.volatility import AverageTrueRange
 
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     ATR_WINDOW, MIN_VOLUME_THRESHOLD
 )
 from bluehorseshoe.analysis.indicators.candlestick_indicators import CandlestickIndicator

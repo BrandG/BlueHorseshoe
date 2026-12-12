@@ -1,0 +1,70 @@
+# Import boundaries for BlueHorseshoe. Checked by ./run.sh ./lint.sh --imports
+# (and at the end of a full ./run.sh ./lint.sh).
+#
+# A "layers" contract lists packages top to bottom: each may import the ones
+# below it, never the ones above. Imports inside functions count too.
+[importlinter]
+root_packages =
+    bh_common
+    bh_brokers
+    bh_ftmo
+    bluehorseshoe
+
+[importlinter:contract:equities-stack]
+name = Equities side: bluehorseshoe > bh_brokers > bh_common
+type = layers
+layers =
+    bluehorseshoe
+    bh_brokers
+    bh_common
+
+[importlinter:contract:fx-stack]
+name = FX side: bh_ftmo > bh_common
+type = layers
+layers =
+    bh_ftmo
+    bh_common
+
+[importlinter:contract:fx-not-equities]
+name = FX side does not import the equities side
+type = forbidden
+source_modules =
+    bh_ftmo
+forbidden_modules =
+    bluehorseshoe
+    bh_brokers
+
+[importlinter:contract:equities-not-fx]
+name = Equities side does not import the FX side
+type = forbidden
+source_modules =
+    bluehorseshoe
+    bh_brokers
+    bh_common
+forbidden_modules =
+    bh_ftmo
+
+[importlinter:contract:engine-layers]
+name = Layers inside bluehorseshoe (see .importlinter for the order)
+type = layers
+containers =
+    bluehorseshoe
+layers =
+    api | maintenance
+    cli
+    application
+    reporting
+    trading
+    analysis
+    data
+    core
+# Known exceptions. Remove each line when its import is fixed; do not add to
+# this list without a reason written here.
+#   1. The container wires up the data store (type hint + lazy construction).
+#   2. The loader scores while loading -- design knot, to be untangled.
+#   3. The report computes planned position sizes via the paper trader --
+#      design knot, to be untangled.
+ignore_imports =
+    bluehorseshoe.core.container -> bluehorseshoe.data.duckdb_store
+    bluehorseshoe.data.historical_data -> bluehorseshoe.analysis.technical_analyzer
+    bluehorseshoe.analysis.strategy -> bluehorseshoe.trading.paper_trader

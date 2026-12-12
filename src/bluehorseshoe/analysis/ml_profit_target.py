@@ -14,6 +14,7 @@ import joblib
 
 from bluehorseshoe.analysis.grading_engine import GradingEngine
 from bluehorseshoe.analysis.ml_utils import extract_features
+from bh_common.paths import MODEL_DIR
 
 
 class ProfitTargetTrainer:
@@ -21,7 +22,7 @@ class ProfitTargetTrainer:
     Trains a regression model to predict the optimal ATR-based profit target multiplier.
     """
 
-    def __init__(self, model_path: str = "src/models/ml_profit_target_v1.joblib", database=None):
+    def __init__(self, model_path: str = str(MODEL_DIR / "ml_profit_target_v1.joblib"), database=None):
         """
         Initialize profit target trainer.
 
@@ -145,12 +146,12 @@ class ProfitTargetTrainer:
         logging.info("Starting automated retraining of all Profit Target models (limit=%s, before=%s)...", limit, before_date)
 
         # 1. General Model
-        self.train(limit=limit, output_path="src/models/ml_profit_target_v1.joblib", before_date=before_date)
+        self.train(limit=limit, output_path=str(MODEL_DIR / "ml_profit_target_v1.joblib"), before_date=before_date)
 
         # 2. Strategy-Specific Models
-        self.train(limit=limit, strategy="baseline", output_path="src/models/ml_profit_target_baseline.joblib", before_date=before_date)
+        self.train(limit=limit, strategy="baseline", output_path=str(MODEL_DIR / "ml_profit_target_baseline.joblib"), before_date=before_date)
 
-        self.train(limit=limit, strategy="mean_reversion", output_path="src/models/ml_profit_target_mean_reversion.joblib", before_date=before_date)
+        self.train(limit=limit, strategy="mean_reversion", output_path=str(MODEL_DIR / "ml_profit_target_mean_reversion.joblib"), before_date=before_date)
 
         logging.info("Automated Profit Target retraining complete.")
 
@@ -176,9 +177,9 @@ class ProfitTargetInference:
     def _load_models(self):
         """Load all profit target models (general + strategy-specific)."""
         model_paths = {
-            'general': 'src/models/ml_profit_target_v1.joblib',
-            'baseline': 'src/models/ml_profit_target_baseline.joblib',
-            'mean_reversion': 'src/models/ml_profit_target_mean_reversion.joblib',
+            'general': str(MODEL_DIR / "ml_profit_target_v1.joblib"),
+            'baseline': str(MODEL_DIR / "ml_profit_target_baseline.joblib"),
+            'mean_reversion': str(MODEL_DIR / "ml_profit_target_mean_reversion.joblib"),
         }
         for key, path in model_paths.items():
             if os.path.exists(path):

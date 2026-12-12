@@ -8,6 +8,7 @@
 #   3-58/5 * * * * /root/BlueHorseshoe/run_ibgw_live_watchdog.sh
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO" || exit 1
@@ -20,7 +21,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/ibgw_live_watchdog.log"
+LOG="$BH_LOG_DIR/ibgw_live_watchdog.log"
 exec >> "$LOG" 2>&1
 
 $PYTHON -m bluehorseshoe.maintenance.ibgw_live_alert

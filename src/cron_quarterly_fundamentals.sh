@@ -10,7 +10,7 @@
 # instance lock and a main.py-active guard as defense-in-depth.
 #
 # Cron (host crontab AND ops/crontab.txt — keep in sync, drift-checked 04:00):
-#   0 23 * * 0  /root/BlueHorseshoe/src/cron_quarterly_fundamentals.sh >> /root/BlueHorseshoe/src/logs/cron_quarterly_fundamentals.log 2>&1
+#   0 23 * * 0  /root/BlueHorseshoe/src/cron_quarterly_fundamentals.sh >> /root/BlueHorseshoe/var/logs/cron_quarterly_fundamentals.log 2>&1
 
 set -u
 

@@ -15,7 +15,8 @@ from zoneinfo import ZoneInfo
 
 from bluehorseshoe.core.config import REPO_ROOT
 from bluehorseshoe.core.market_calendar import nyse_holidays_for_year
-from bluehorseshoe.data.ibkr_client import IBKRClient, QuoteData
+from bh_brokers.ibkr_client import IBKRClient, QuoteData
+from bh_common.paths import REPORT_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -67,7 +68,7 @@ class WatchlistMonitor:
     @staticmethod
     def _default_csv_path() -> str:
         today = datetime.now().strftime("%Y-%m-%d")
-        return f"{REPO_ROOT}/src/logs/watchlist_{today}.csv"
+        return f"{REPORT_DIR}/watchlist_{today}.csv"
 
     def run(self) -> None:
         """Main loop: poll → display → log → sleep. Ctrl-C for clean exit."""

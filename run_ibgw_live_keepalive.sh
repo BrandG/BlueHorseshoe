@@ -16,6 +16,7 @@
 # periodically (cron also emails on non-zero exit if configured).
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO"
@@ -27,7 +28,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/ibgw_live_keepalive.log"
+LOG="$BH_LOG_DIR/ibgw_live_keepalive.log"
 mkdir -p "$(dirname "$LOG")"
 
 $PYTHON src/bh_live_keepalive.py >> "$LOG" 2>&1

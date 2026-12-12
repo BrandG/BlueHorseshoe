@@ -1,5 +1,5 @@
-"""GORDON · Engine — US-equity signal/prediction (the original BlueHorseshoe).
+"""The equities engine: US-equity data, scoring, prediction and reporting.
 
-Product map: docs/PROJECTS.md. This package is GORDON's signal/prediction half;
-the post-fill management half is the ``bh_swing`` package (GORDON · Manager).
+Product map: docs/PROJECTS.md. The post-fill position manager that used to sit
+on top of this package (``bh_swing``) was removed on 2026-12-11.
 """

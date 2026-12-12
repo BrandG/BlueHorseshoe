@@ -7,7 +7,7 @@ from fastapi import Depends, Request
 from pymongo.database import Database
 from .container import AppContainer
 from .config import Settings
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bh_brokers.ibkr_client import IBKRClient
 
 def get_container(request: Request) -> AppContainer:
     """

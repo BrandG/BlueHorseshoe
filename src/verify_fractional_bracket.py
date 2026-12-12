@@ -26,7 +26,7 @@ import argparse
 import sys
 
 from bluehorseshoe.core.config import Settings
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 
 
 def _leg_status(ib, order_id):

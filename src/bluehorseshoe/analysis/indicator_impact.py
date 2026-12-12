@@ -31,6 +31,7 @@ from bluehorseshoe.core.symbols import get_symbol_name_list
 from bluehorseshoe.data.historical_data import (
     load_historical_data, get_active_symbol_list, get_technical_indicators,
 )
+from bh_common.paths import REPORT_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -343,7 +344,7 @@ class IndicatorImpactAnalyzer:
         print()
 
     @staticmethod
-    def _export_csv(results: List[Dict], output_dir: str = "src/logs") -> str:
+    def _export_csv(results: List[Dict], output_dir: str = str(REPORT_DIR)) -> str:
         """Export impact results to CSV."""
         os.makedirs(output_dir, exist_ok=True)
         timestamp = datetime.now().strftime('%Y-%m-%d')

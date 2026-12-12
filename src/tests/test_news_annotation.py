@@ -113,7 +113,7 @@ def test_annotate_caps_symbols(monkeypatch):
 
 
 def test_journal_docs_carry_annotation():
-    from bluehorseshoe.core.journal import SignalJournal
+    from bluehorseshoe.analysis.signal_journal import SignalJournal
 
     rows = [{
         "symbol": "AAPL",

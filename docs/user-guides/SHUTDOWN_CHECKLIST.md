@@ -12,10 +12,10 @@
 - ✅ **Phase 3E Q2 Complete:** 4 winners (Williams %R × 3, CCI × 1)
 - ✅ **Analysis scripts created:** analyze_phase3e_q1.py, analyze_phase3e_q2.py
 - ✅ **Results saved:**
-  - `src/logs/phase3e_q1_analysis.csv`
-  - `src/logs/phase3e_q2_analysis.csv`
-  - `src/logs/phase3e_q1.log`
-  - `src/logs/phase3e_q2.log`
+  - `var/logs/phase3e_q1_analysis.csv`
+  - `var/logs/phase3e_q2_analysis.csv`
+  - `var/logs/phase3e_q1.log`
+  - `var/logs/phase3e_q2.log`
 
 ### Docker Containers
 - bluehorseshoe (main app + API)
@@ -108,10 +108,10 @@ db.close()
 - `docker/.env` - Environment variables
 
 ### Results
-- `src/logs/phase3e_q1_analysis.csv` - Q1 results
-- `src/logs/phase3e_q2_analysis.csv` - Q2 results
-- `src/logs/phase3a_backtest_log.csv` - All backtest data
-- `src/logs/report_2026-02-09.html` - Monday prediction
+- `var/logs/phase3e_q1_analysis.csv` - Q1 results
+- `var/logs/phase3e_q2_analysis.csv` - Q2 results
+- `var/logs/phase3a_backtest_log.csv` - All backtest data
+- `var/reports/report_2026-02-09.html` - Monday prediction
 
 ### Analysis Scripts
 - `src/analyze_phase3e_q1.py` - Q1 analyzer (with validity filter)

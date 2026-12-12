@@ -25,11 +25,9 @@ import sys
 import time
 import warnings
 import os
-from pathlib import Path
 
 from sklearn.exceptions import ConvergenceWarning
 
-_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
 
 from bluehorseshoe.application.services import generate_reports, run_prediction, update_market_data
 from bluehorseshoe.cli.context import create_cli_context
@@ -37,6 +35,7 @@ from bluehorseshoe.core.service import get_latest_market_date
 from bluehorseshoe.core.symbol_repository import backfill_missing_overviews, get_symbols
 from bluehorseshoe.data.historical_data import check_market_status
 from bluehorseshoe.reporting.html_reporter import HTMLReporter
+from bh_common.paths import LOG_DIR
 
 DEBUG_SYMBOL = 'ABVC'
 DEBUG = False
@@ -59,8 +58,7 @@ if __name__ == "__main__":
         live = "--live" in sys.argv
         refresh = "--refresh-token" in sys.argv
         if not (live or refresh):
-            print("Use `./run.sh python src/gordon/swing_status.py` for the "
-                  "paper account, `-s --live` for a live snapshot, or "
+            print("Use `-s --live` for a live snapshot, or "
                   "`-s --refresh-token` to roll the live 7-day session "
                   "(triggers 2FA on your phone).", file=sys.stderr)
             sys.exit(2)
@@ -72,7 +70,7 @@ if __name__ == "__main__":
         level=logging.DEBUG,
         format='%(asctime)s - %(levelname)s - %(message)s',
         handlers=[
-            logging.FileHandler(os.path.join(_REPO_ROOT, 'src', 'logs', 'blueHorseshoe.log'), mode='w'),
+            logging.FileHandler(os.path.join(LOG_DIR, 'blueHorseshoe.log'), mode='w'),
             logging.StreamHandler(sys.stdout)
         ],
         force=True
@@ -116,7 +114,7 @@ if __name__ == "__main__":
                             message="Maximum Likelihood optimization failed to ")
     warnings.filterwarnings("ignore", category=ConvergenceWarning)
 
-    # Arcade reports in src/logs/ are date-stamped and preserved across runs
+    # Arcade reports in var/reports/ are date-stamped and preserved across runs
 
     if "-u" in sys.argv:
         logging.info("Performing bellwether check...")
@@ -222,7 +220,7 @@ if __name__ == "__main__":
                 pt_config = PaperTradeConfig(
                     total_investment=ctx.config.paper_total_investment,
                     max_positions=ctx.config.paper_max_positions,
-                    logs_path=ctx.config.logs_path,
+                    logs_path=ctx.config.journals_path,
                     slots_deep_oversold=ctx.config.paper_slots_deep_oversold,
                     conviction_sizing=ctx.config.paper_conviction_sizing,
                     max_position_mult=ctx.config.paper_max_position_mult,
@@ -346,7 +344,7 @@ if __name__ == "__main__":
                         pt_config = PaperTradeConfig(
                             total_investment=ctx.config.paper_total_investment,
                             max_positions=ctx.config.paper_max_positions,
-                            logs_path=ctx.config.logs_path,
+                            logs_path=ctx.config.journals_path,
                             slots_deep_oversold=ctx.config.paper_slots_deep_oversold,
                             conviction_sizing=ctx.config.paper_conviction_sizing,
                             max_position_mult=ctx.config.paper_max_position_mult,
@@ -896,8 +894,9 @@ if __name__ == "__main__":
         # RETIRED 2026-06-11: the weight optimizer tunes a scorer with no validated
         # selection edge (additive indicator weights anti-select; see
         # project_entry_signal_alpha_absent / project_signal_independence), and its
-        # output feeds straight back into production scoring. Module kept at
-        # bluehorseshoe/analysis/optimizer.py for research archaeology.
+        # output feeds straight back into production scoring. The module
+        # (bluehorseshoe/analysis/optimizer.py) was removed in the 2026-12 cleanup;
+        # recover it from git tag pre-cleanup-2026-12-11 for research archaeology.
         print("-o (weight optimizer) is retired: the baseline/MR scorer has no "
               "validated selection edge, so optimizing its weights polishes noise "
               "and risks shipping harmful weights. See memory notes "
@@ -965,7 +964,7 @@ if __name__ == "__main__":
                 print("No symbols to monitor. Provide --symbols or create src/watchlist.txt")
                 sys.exit(1)
 
-            csv_path = f"{ctx.config.logs_path}/watchlist_{time.strftime('%Y-%m-%d')}.csv"
+            csv_path = f"{ctx.config.reports_path}/watchlist_{time.strftime('%Y-%m-%d')}.csv"
             monitor = WatchlistMonitor(
                 client=ctx.ibkr,
                 symbols=symbols,

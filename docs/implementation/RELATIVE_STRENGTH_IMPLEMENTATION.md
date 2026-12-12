@@ -290,7 +290,7 @@ cp /root/BlueHorseshoe/src/weights.json.backup /root/BlueHorseshoe/src/weights.j
 ```bash
 docker exec bluehorseshoe python -c "
 import pandas as pd
-df = pd.read_csv('src/logs/backtest_log.csv')
+df = pd.read_csv('var/journals/backtest_log.csv')
 recent = df.tail(100)  # Last 100 trades from RS tests
 print(f'Win Rate: {recent[\"outcome\"].eq(\"win\").mean() * 100:.2f}%')
 print(f'Avg P&L: {recent[\"pnl_percent\"].mean():.2f}%')

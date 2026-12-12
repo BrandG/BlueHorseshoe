@@ -1,28 +1,16 @@
 # BlueHorseshoe Subsystems Guide
 
-> **Naming note (2026-05-27):** the subsystems are now organized as two named
-> products — **GORDON** (US equities: Engine = §1, Manager = §4) and **BUD**
-> (forex/FTMO: Lab + Auto = §3, Briefing, Envelope). See
-> [`PROJECTS.md`](PROJECTS.md) for the canonical map. This guide is the detailed
-> *runbook*. Two known-stale spots below: **§2 `bh_lite` is retired** — its
-> engine is dormant (see [`planning/BH_LITE_SUNDOWN.md`](planning/BH_LITE_SUNDOWN.md))
-> and the live human-in-loop channel is now **`bh_briefing.py`**
-> (`bh_briefing_ftmo.py` was deleted 2026-08-17)
-> (Bud · Briefing); only `bh_lite_*.json` survives as the shared FTMO config
-> envelope. The flag/output references in each section remain accurate.
+> **2026-12-11:** the swing manager (`bh_swing`, `gordon`), the FTMO live tools
+> (`bud`: auto traders, briefing, sizing, flatten, status) and the long-retired
+> `bh_lite` sections were removed from this guide along with the code. See
+> [`PROJECTS.md`](PROJECTS.md) for what remains and how to recover the rest.
 
 This guide explains what each subsystem does, how it works, and how to run it.
 
 | Sub-project | Asset class | Automation | Status |
 |---|---|---|---|
-| Original BH equity predictor | US equities | Research / signal generation | Production |
-| bh_lite | Forex (50 pairs) | Human-in-the-loop briefing | Production (FTMO planning) |
-| BH FTMO autonomous | Forex (OANDA H4) | Fully automated paper trading | Live on OANDA demo |
-| BH Swing automation | US equities (IBKR) | Fully automated paper trading | Phase 1a (active dev) |
-
-### How they relate
-
-The original **equity predictor** is the research engine. Its scoring logic was forked into **bh_lite** to bring the same indicator framework to forex (sized for an FTMO challenge, human reads the brief and places trades manually). The **BH FTMO autonomous** trader is the long-term, fully automated descendant of bh_lite on OANDA. The **BH Swing automation** project is the equities-side analog: it takes the predictor's signals and submits/manages bracket orders through IBKR autonomously. Until BH Swing reaches live-account readiness, bh_lite remains the human-driven briefing tool.
+| Equity predictor | US equities | Data + signal generation | Production (data-only since 2026-08-07) |
+| FX research (`bh_ftmo`) | Forex (OANDA H4) | Data download on cron; research manual | Active |
 
 ---
 
@@ -43,7 +31,7 @@ The original CLI in `src/main.py` is the research and signal-generation backbone
 
 1. **Data ingestion** (`-u`, `-b`) — fetches OHLCV from Alpha Vantage, rate-limited by `ALPHAVANTAGE_CPS`, stored in DuckDB.
 2. **Prediction** (`-p`) — for each symbol: filters by price ($5–$500) and volume (>100k avg), scores against both strategies, applies ML models, filters by risk/reward, saves scores to MongoDB.
-3. **Reporting** — generates `src/logs/full_report_YYYY-MM-DD.html` with top 50 candidates.
+3. **Reporting** — generates `var/reports/full_report_YYYY-MM-DD.html` with top 50 candidates.
 4. **Optional paper trading** — if `PAPER_TRADING_ENABLED=true`, submits bracket orders to IBKR for the top N candidates (this hook is what BH Swing automation extends).
 
 ### How to use it
@@ -136,275 +124,38 @@ All commands go through the venv wrapper:
 
 ### Outputs
 
-- `src/logs/full_report_YYYY-MM-DD.html` — top candidates report (also `email_report_`, `arcade_report_`)
-- `src/logs/blueHorseshoe.log` — main pipeline log
-- `src/logs/report.txt` — console summary
-- `src/logs/backtest_log.csv` — backtest history
+- `var/reports/full_report_YYYY-MM-DD.html` — top candidates report (also `email_report_`, `arcade_report_`)
+- `var/logs/blueHorseshoe.log` — main pipeline log
+- `var/reports/report.txt` — console summary
+- `var/journals/backtest_log.csv` — backtest history
 - MongoDB `scores` collection — per-date saved scores
 
 ---
 
-## 2. bh_lite — Morning Briefing for FTMO
+## 2. FX research (`bh_ftmo`)
 
 ### What it does
 
-`bh_lite` is the manual-trading companion for Brand's FTMO forex challenge. It applies the BlueHorseshoe scoring framework to 50 forex pairs and produces a ranked daily brief — the human reads the brief and places the trades in MT5. It is the bridge between the equity research engine and the FTMO challenge while the autonomous forex track is still being validated.
-
-### How it works
-
-1. Pulls 6-month daily OHLCV + 1-day 5-min intraday from the **Yahoo Finance public API** for 50 forex pairs (no OANDA tier required at this stage).
-2. Scores each pair on Baseline (trend) and Mean Reversion using the same indicator engine as the equity predictor.
-3. Filters by cluster occupancy — one signal per correlated pair group (12 clusters, e.g. EUR-crosses, JPY-crosses).
-4. Sizes positions against the configured account size, 1% max per trade, 4% daily risk budget, max 3 concurrent positions.
-5. Renders a console brief with rank, entry/stop/targets, position size, and P&L on any already-open positions — plus a JSON order template you can paste into MT5.
+Downloads OANDA H4/H1 candles into `data/fx_4h.duckdb` and provides the forex
+indicators, scoring, strategies and backtest engine built on that data.
 
 ### How to use it
 
-**Cron schedule:** runs nightly at 22:30 UTC weekdays via `run_bh_lite.sh` (calls `python src/bh_lite.py --top 5`).
-
-**Manual invocation:**
-
 ```bash
-./run.sh python src/bh_lite.py [flags]
-```
+# Fetch the latest bars (cron runs this every 4h)
+./run.sh python -m bh_ftmo.data.incremental_update
 
-| Flag | Default | Description |
-|---|---|---|
-| `--config PATH` | `src/bh_lite_config.json` | Account/risk/instrument config |
-| `--positions PATH` | `src/bh_lite_positions.json` | Currently open positions (read-only at startup) |
-| `--top N` | `3` | Number of ranked signals to print |
-| `--csv` | off | Also write ranked signals to `src/logs/bh_lite_YYYY-MM-DD.csv` |
+# Backfill history (resumable)
+./run.sh python -m bh_ftmo.data.backfill --years 10 [--symbols --granularities --dry-run]
 
-#### Worked examples
-
-```bash
-# Standard morning brief
-./run.sh python src/bh_lite.py
-
-# Wider brief + CSV for spreadsheet review
-./run.sh python src/bh_lite.py --top 10 --csv
-
-# Test against a fork of the config
-./run.sh python src/bh_lite.py --config /tmp/bh_lite_test.json
+# Emit signals manually
+./run.sh python -m bh_ftmo.predict --equity 10000 [--no-email --symbols --strategies]
 ```
 
 ### Config files
 
-- `src/bh_lite_config.json` — account size, 1%/4% risk caps, 3-position cap, T1/T2 50/50 split, 50 instruments × 12 clusters
-- `src/bh_lite_positions.json` — currently open positions
-
-### Outputs
-
-- **Console table** — ranked signals + open-position P&L + health warnings
-- `src/bh_lite_orders.json` — MT5-paste order template
-- `src/logs/bh_lite_YYYY-MM-DD.csv` — only with `--csv`
-- `src/logs/bh_lite.log` — append-mode cron log
-
----
-
-## 3. BH FTMO Autonomous Forex Trader
-
-### What it does
-
-The autonomous successor to bh_lite. Runs two paper traders against OANDA demo on the H4 timeframe, fully closed-loop: detect signal → check safety gates → submit OANDA order → journal → close on TP/SL/age. This is the track that validates strategies for an eventual live FTMO funded account.
-
-Two distinct traders share the codebase:
-
-- **`rising_3bar` paper** — single-strategy, deployed 2026-04-30. Stochastic %K rising 3 bars from below 20. 1.0% risk, 1.5%/1.5% TP/SL, all 40 OANDA H4 pairs.
-- **v2 multi-cell paper** — 33 cells across 9 strategies (macd, atr, ichimoku, stoch, bb, cci, ema, sma, rsi) covering 17 pairs. 0.5% risk, 1.0%/1.0% TP/SL. Limit-entry cells use GTD-to-next-bar; mid-entry cells use market orders.
-
-### How it works
-
-1. Cron fires 15–16 minutes after each H4 bar close (UTC 01, 05, 09, 13, 17, 21).
-2. The trader pulls H4 bars from OANDA, detects signals per cell.
-3. **Safety gates** (`src/bh_ftmo/trading/safety.py`) — fail-closed:
-   - `margin_utilization` ≤ 40% (run-level)
-   - `|n_long − n_short|` ≤ 12 (per-order direction imbalance)
-4. Submits orders to OANDA demo via the v20 REST API.
-5. Position-age cap closes stale positions per entry-mode config (limit: 5 days; mid: no cap by default).
-6. Journals every event (signal, submit, fill, close) to per-trader CSV.
-
-### How to use it
-
-#### Paper trader entry points
-
-```bash
-# rising_3bar (single strategy)
-./run.sh python src/bh_ftmo_paper.py [--dry-run]
-
-# v2 multi-cell autonomous
-./run.sh python src/bh_ftmo_v2_paper.py [--dry-run]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `--dry-run` | off | Detect + journal signals, do NOT submit orders |
-
-Both are cron-driven; manual invocation is for debugging or replaying a bar.
-
-```cron
-# Crontab (illustrative)
-15 1,5,9,13,17,21 * * * cd /root/BlueHorseshoe && ./run.sh python src/bh_ftmo_paper.py
-16 1,5,9,13,17,21 * * * /root/BlueHorseshoe/run_bh_ftmo_v2_paper.sh
-```
-
-#### Operator tools (shipped 2026-05-06)
-
-**Flatten** — close positions until margin utilization drops below a target.
-
-```bash
-./run.sh python src/bh_ftmo_flatten.py [flags]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `--target FRAC` | `0.25` | Target margin utilization (25%) |
-| `--strategy worst\|best\|biggest` | `worst` | Close-order: worst losers first / best winners / largest margin |
-| `--max-closes N` | `30` | Safety cap on positions closed per run |
-| `--execute` | off | Actually submit closes (default is dry-run) |
-
-**Status** — one-screen dashboard.
-
-```bash
-./run.sh python src/bh_ftmo_status.py [--hours 48]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `--hours H` | `48` | Journal lookback window |
-
-#### Worked examples
-
-```bash
-# Validate a bar without trading
-./run.sh python src/bh_ftmo_v2_paper.py --dry-run
-
-# Defensive flatten before a high-impact news event
-./run.sh python src/bh_ftmo_flatten.py --target 0.20 --strategy worst --execute
-
-# Quick health check
-./run.sh python src/bh_ftmo_status.py --hours 24
-```
-
-### Config files
-
-- `src/bh_ftmo_config.json` — challenge params, 40-pair universe, pip sizing, tiers, clusters, per-entry-mode position-age caps, OANDA account size
-
-### Outputs
-
-- `src/logs/bh_ftmo_paper_journal.csv` — rising_3bar trades
-- `src/logs/bh_ftmo_v2_paper_journal.csv` — v2 multi-cell trades
-- `src/logs/bh_ftmo_flatten_journal.csv` — flatten history
-
----
-
-## 4. BH Swing Automation (IBKR Equities)
-
-### What it does
-
-The autonomous IBKR equity trader — the equities-side counterpart to BH FTMO. It picks up the bracket orders that `main.py -p` submits to IBKR and manages them through their lifecycle: reconciles fills, advances stops, journals every event. Currently in active development per the `synthetic-cooking-meerkat` plan; Phase 0 (read-only monitor) and Phase 1a (broker integration + flatten tool) are shipped.
-
-### How it works
-
-1. **Signal generation** — `main.py -p` runs (with `PAPER_TRADING_ENABLED=true`). `PaperTrader` submits 3-leg bracket orders (entry / T1 take-profit / T2 stop-loss) to IBKR and writes `trade_orders` metadata to MongoDB.
-2. **Monitor loop** — cron fires `bh_swing_monitor.py` every 5 minutes. It reads IBKR truth, merges with the Mongo metadata, and walks each position through the management state machine.
-3. **Reconciler** — fills detected on the broker side are recorded as `fill_detected` events in `src/logs/bh_swing_journal.csv`.
-4. **Stop rules** (`bh_swing/analysis/stop_rules.py`) — the active rule is **breakeven on T1 fill**: when T1 take-profit fills, the T2 stop is advanced to the entry price. MIDPOINT and ATR_CLAMPED rules are stubbed; the early-exit hook is disabled.
-5. **Safety gates** (`bh_swing/trading/safety.py`) — fail-closed:
-   - `stop_move_is_tightening` — refuse any proposed stop move that loosens
-   - `actions_under_rate_limit` — ≤ 3 mutations per tick
-   - `position_count_under_cap`
-   - `kill_switch_inactive` — `.bh_swing_pause_management` sentinel file pauses all mutation
-6. **HTML tracker** — `src/graphs/swing_tracker.html` renders account, positions, orders, and recent events live.
-
-### How to use it
-
-#### Monitor (Phase 0 / 1a)
-
-```bash
-./run.sh python src/bh_swing_monitor.py [flags]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| *(none)* | Phase 0 | Read-only: reconcile + render, no management |
-| `--manage-dry-run` | off | Phase 1a shadow: journal `would_*` events, zero mutations |
-| `--manage` | off | Phase 1b live: actually advance stops |
-| `--lookback-hours N` | `24` | Reconcile lookback window |
-| `--verbose` / `-v` | off | Debug logging |
-
-#### Flatten (emergency exit)
-
-```bash
-./run.sh python src/bh_swing_flatten.py [flags]
-```
-
-| Flag | Default | Description |
-|---|---|---|
-| `--execute` | off | Actually mutate (default is dry-run) |
-| `--sort worst\|best\|biggest` | `biggest` | Close order |
-| `--max-closes N` | unbounded | Cap closes |
-| `--symbols SYM1,SYM2` | all | Symbol filter |
-
-#### Status
-
-```bash
-./run.sh python src/bh_swing_status.py
-```
-
-Operator dashboard summarizing account, open positions, and recent journal events.
-
-#### Worked examples
-
-```bash
-# Phase 0: just watch (cron default)
-./run.sh python src/bh_swing_monitor.py
-
-# Phase 1a: shadow management — journal what we WOULD do
-./run.sh python src/bh_swing_monitor.py --manage-dry-run
-
-# Phase 1b: live management (when promoted)
-./run.sh python src/bh_swing_monitor.py --manage
-
-# Trigger predictions + paper-trade submission (the upstream step)
-PAPER_TRADING_ENABLED=true ./run.sh python src/main.py -p
-
-# Emergency: flatten everything in AAPL
-./run.sh python src/bh_swing_flatten.py --symbols AAPL --execute
-
-# Pause all stop management without stopping the cron
-touch /root/BlueHorseshoe/.bh_swing_pause_management
-```
-
-### Key modules
-
-| File | Purpose |
-|---|---|
-| `src/bh_swing_monitor.py` | Monitor entry point (Phase 0 / 1a / 1b) |
-| `src/bh_swing_flatten.py` | Operator flatten tool |
-| `src/bh_swing_status.py` | Operator dashboard |
-| `src/bh_swing/analysis/position_state.py` | Merges IBKR broker truth with Mongo metadata into `ManagedPosition` |
-| `src/bh_swing/analysis/stop_rules.py` | Stop-advancement proposals (breakeven on T1 fill) |
-| `src/bh_swing/trading/safety.py` | Four safety gates (tightening / rate / cap / kill-switch) |
-| `src/bh_swing/trading/manager.py` | `manage_tick()` orchestrator (propose → gate → mutate) |
-| `src/bh_swing/journal.py` | Append-only CSV audit trail |
-| `src/bluehorseshoe/trading/paper_trader.py` | Upstream bracket submitter (run by `main.py -p`) |
-| `src/bluehorseshoe/data/ibkr_client.py` | IBKR read + mutation methods |
-
-### IBKR connection
-
-| Setting | Value |
-|---|---|
-| Host | `127.0.0.1` |
-| Port | `4004` (Gateway paper) |
-| Client ID | `1` (main pipeline), `7` (bh_swing monitor) |
-
-The IBKR Gateway runs in Docker (`docker/docker-compose.yml`). Lite-tier IBKR accounts block API access — Pro is required (see `reference_ibkr_account_types`).
-
-### Outputs
-
-- `src/logs/bh_swing_journal.csv` — append-only event log (signal, submit, fill_detected, stop_move, flatten, etc.)
-- `src/graphs/swing_tracker.html` — live HTML dashboard
+- `src/bh_ftmo_config.json` — challenge params, 40-pair universe, pip sizing, tiers, clusters
+- `src/bh_ftmo_weights.json` — scoring weights
 
 ---
 
@@ -415,12 +166,6 @@ The IBKR Gateway runs in Docker (`docker/docker-compose.yml`). Lite-tier IBKR ac
 | Refresh equity OHLCV | `main.py -u` |
 | Get today's equity picks | `main.py -p` |
 | Backtest an equity strategy | `main.py -t DATE` |
-| Plan tonight's FTMO forex trades (manual) | `bh_lite.py` |
-| Run autonomous FTMO forex paper trading | `bh_ftmo_v2_paper.py` (cron) |
-| Stress-test a forex bar without trading | `bh_ftmo_v2_paper.py --dry-run` |
-| Defensive flatten on forex | `bh_ftmo_flatten.py --execute` |
-| Check forex paper status | `bh_ftmo_status.py` |
-| Monitor IBKR equity bracket orders | `bh_swing_monitor.py` |
-| Manage IBKR stops (live) | `bh_swing_monitor.py --manage` |
-| Flatten IBKR positions | `bh_swing_flatten.py --execute` |
-| Pause IBKR stop management | `touch .bh_swing_pause_management` |
+| Refresh FX bars | `python -m bh_ftmo.data.incremental_update` |
+| Backfill FX history | `python -m bh_ftmo.data.backfill` |
+| Pause paper-trader broker mutations | `touch .bh_swing_pause_management` |

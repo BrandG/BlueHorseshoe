@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # IB Gateway watchdog: detect a wedged API listener and force-recreate the
-# container. Designed for cron at */5 (1-min offset from bh_swing_monitor so
+# container. Designed for cron at */5 (1-min offset from the former swing monitor so
 # the monitor doesn't fire while we're mid-bounce).
 #
 # Failure mode this catches: Java process inside the container dies after a
@@ -15,7 +15,8 @@
 # stack force-recreates while the new gateway is still starting up.
 set -euo pipefail
 
-LOG=/root/BlueHorseshoe/src/logs/ibgw_watchdog.log
+source /root/BlueHorseshoe/paths.sh
+LOG="$BH_LOG_DIR/ibgw_watchdog.log"
 COMPOSE_DIR=/root/BlueHorseshoe/docker
 COOLDOWN_FILE=/tmp/ibgw_watchdog.last_bounce
 COOLDOWN_SEC=900   # 15 min

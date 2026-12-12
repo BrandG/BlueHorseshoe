@@ -53,9 +53,9 @@ class TestGetStrategy:
 
 class TestGetAllStrategies:
 
-    def test_returns_five(self):
+    def test_returns_six(self):
         strats = get_all_strategies()
-        assert len(strats) == 5
+        assert len(strats) == 6
 
     def test_all_are_trading_strategies(self):
         for s in get_all_strategies():
@@ -65,17 +65,18 @@ class TestGetAllStrategies:
         names = [s.name for s in get_all_strategies()]
         assert names == [
             "baseline", "mean_reversion", "deep_oversold",
-            "deep_oversold_ha", "adx_didown",
+            "deep_oversold_ha", "adx_didown", "range_support",
         ]
 
     def test_paper_tradeable_flags(self):
-        # Only the gauntlet-validated deep-oversold sleeves are live-tradeable.
+        # Only the gauntlet-validated deep-oversold sleeves and the range_support
+        # sleeve are live-tradeable.
         # baseline / mean_reversion (no validated entry edge) and adx_didown
         # (modest, overlapping) are tracking-only — forward-R in the hypothesis
         # engine, no live broker slots.
         flags = {s.name: s.paper_tradeable for s in get_all_strategies()}
         live = {k for k, v in flags.items() if v}
-        assert live == {"deep_oversold", "deep_oversold_ha"}
+        assert live == {"deep_oversold", "deep_oversold_ha", "range_support"}
         assert flags["baseline"] is False
         assert flags["mean_reversion"] is False
         assert flags["adx_didown"] is False

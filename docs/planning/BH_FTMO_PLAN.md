@@ -79,7 +79,7 @@ Low-risk warm-up. No behavior changes. **Starts as package from day one (decisio
 
 Brand's token turned out to be scoped to the **live** environment (demo token would be separate; demo account `101-001-39154243-001` is dormant). Since v1 never places orders via OANDA (orders are manual paste to FTMO MT5), data-only access to live is zero-risk. Probe + future data code uses `api-fxtrade.oanda.com` with account `001-001-21321256-001`. Configurable via `OANDA_ENV=practice` for when we eventually need execution testing.
 
-### Results (report at `src/logs/oanda_probe_2026-04-24.md`, gitignored)
+### Results (report at `var/reports/oanda_probe_2026-04-24.md`, gitignored)
 
 - **40/40 FTMO forex instruments** pass all checks: exist, bid+ask, 10y history (earliest bar ~2016-01-03), 5000-bar page fetch works
 - **Rate-limit hits: 0** across ~120 probe requests (3 per instrument)

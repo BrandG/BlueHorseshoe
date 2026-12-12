@@ -31,7 +31,7 @@ import pandas as pd
 from pymongo.database import Database
 from ta.volatility import AverageTrueRange
 
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     MIN_STOCK_PRICE, MAX_STOCK_PRICE,
     ATR_WINDOW,
     MIN_RR_RATIO_BASELINE,
@@ -63,7 +63,8 @@ from bluehorseshoe.core.symbols import (
 from bluehorseshoe.analysis.ml_utils import build_ml_features
 from bluehorseshoe.analysis.strategy_registry import get_all_strategies
 from bluehorseshoe.data.historical_data import load_historical_data
-from bluehorseshoe.reporting.report_generator import ReportWriter, ReportSingleton
+from bluehorseshoe.core.report_writer import ReportWriter, ReportSingleton
+from bh_common.paths import ERROR_SYMBOLS_FILE, MODEL_DIR
 
 @dataclass
 class StrategyContext:
@@ -129,7 +130,7 @@ class SwingTrader:
         # Create SignalJournal (non-fatal if unavailable)
         if database is not None:
             try:
-                from bluehorseshoe.core.journal import SignalJournal  # pylint: disable=import-outside-toplevel
+                from bluehorseshoe.analysis.signal_journal import SignalJournal  # pylint: disable=import-outside-toplevel
                 self.signal_journal = SignalJournal(database=database)
             except Exception:  # pylint: disable=broad-exception-caught
                 self.signal_journal = None
@@ -412,7 +413,7 @@ class SwingTrader:
             yesterday['date'] = pd.to_datetime(yesterday['date'])
             if yesterday['date'] != last_trading_day:
                 logging.error("Data for %s on date '%s' is not '%s'.", symbol, yesterday['date'], last_trading_day)
-                with open('src/error_symbols.txt', 'a', encoding='utf-8') as f:
+                with open(ERROR_SYMBOLS_FILE, 'a', encoding='utf-8') as f:
                     f.write(f"{symbol}\n")
                 return None
 
@@ -638,7 +639,7 @@ class SwingTrader:
             yesterday_date = pd.to_datetime(yesterday['date'])
             if yesterday_date != last_trading_day:
                 logging.error("Data for %s on '%s' is not '%s'.", symbol, yesterday_date, last_trading_day)
-                with open('src/error_symbols.txt', 'a', encoding='utf-8') as f:
+                with open(ERROR_SYMBOLS_FILE, 'a', encoding='utf-8') as f:
                     f.write(f"{symbol}\n")
                 return None
 
@@ -713,15 +714,15 @@ class SwingTrader:
 
         # ML model paths
         overlay_paths = {
-            'general': 'src/models/ml_overlay_v1.joblib',
-            'baseline': 'src/models/ml_overlay_baseline.joblib',
-            'mean_reversion': 'src/models/ml_overlay_mean_reversion.joblib',
+            'general': str(MODEL_DIR / "ml_overlay_v1.joblib"),
+            'baseline': str(MODEL_DIR / "ml_overlay_baseline.joblib"),
+            'mean_reversion': str(MODEL_DIR / "ml_overlay_mean_reversion.joblib"),
         }
-        stop_loss_path = 'src/models/ml_stop_loss_v1.joblib'
+        stop_loss_path = str(MODEL_DIR / "ml_stop_loss_v1.joblib")
         profit_target_paths = {
-            'general': 'src/models/ml_profit_target_v1.joblib',
-            'baseline': 'src/models/ml_profit_target_baseline.joblib',
-            'mean_reversion': 'src/models/ml_profit_target_mean_reversion.joblib',
+            'general': str(MODEL_DIR / "ml_profit_target_v1.joblib"),
+            'baseline': str(MODEL_DIR / "ml_profit_target_baseline.joblib"),
+            'mean_reversion': str(MODEL_DIR / "ml_profit_target_mean_reversion.joblib"),
         }
 
         all_results = []

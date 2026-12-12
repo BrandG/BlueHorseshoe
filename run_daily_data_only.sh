@@ -15,7 +15,7 @@
 #   * journal import/reconcile/review  (IBKR fills — nothing is trading)
 #   * hypothesis evaluation  (--evaluate)
 #
-# NOTE: `main.py -p` still WRITES the HTML report files into src/logs/ — report
+# NOTE: `main.py -p` still WRITES the HTML report files into var/reports/ — report
 # generation is not separable from scoring without a code change. The report is
 # now emailed via `src/send_report_email.py` (restored 2026-09-08), and
 # scripts/rotate_logs.sh still prunes the HTML files after 21 days.
@@ -24,6 +24,7 @@
 #   0 1 * * 2-6  /root/BlueHorseshoe/run_daily_pipeline.sh
 
 REPO="/root/BlueHorseshoe"
+source "$REPO/paths.sh"
 PYTHON="$REPO/.venv/bin/python"
 export PYTHONPATH="$REPO/src"
 cd "$REPO"
@@ -35,7 +36,7 @@ if [ -f "$REPO/.env" ]; then
   done < "$REPO/.env"
 fi
 
-LOG="$REPO/src/logs/daily_pipeline.log"
+LOG="$BH_LOG_DIR/daily_pipeline.log"
 STATUS="$PYTHON src/pipeline_status.py"
 
 # Memory preflight. The prediction ProcessPool needs ~4GB; on this 7.8GB box a
@@ -125,7 +126,7 @@ if [ "$DOW" -eq 6 ]; then
 else
     REPORT_DATE=$(date -d "yesterday" +%Y-%m-%d 2>/dev/null || date -v-1d +%Y-%m-%d)
 fi
-if [ -f "$REPO/src/logs/arcade_report_${REPORT_DATE}.html" ]; then
+if [ -f "$BH_REPORT_DIR/arcade_report_${REPORT_DATE}.html" ]; then
     $STATUS complete report
 else
     echo "WARNING: Report file not found for ${REPORT_DATE}" >> "$LOG"

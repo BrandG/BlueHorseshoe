@@ -27,7 +27,7 @@ IBKR_CLIENT_ID=1
 ```
 
 ### BlueHorseshoe Code
-- `IBKRClient` in `src/bluehorseshoe/data/ibkr_client.py` — full client with `place_bracket_order()`, `get_executions()`, `get_commissions()`, `get_quote()`, `get_open_orders()`
+- `IBKRClient` in `src/bh_brokers/ibkr_client.py` — full client with `place_bracket_order()`, `get_executions()`, `get_commissions()`, `get_quote()`, `get_open_orders()`
 - `PaperTrader` in `src/bluehorseshoe/trading/paper_trader.py` — splits positions into T1/T2 bracket orders, writes `trade_orders` linked to `trade_ideas`
 - Trade journal system (5 phases) fully implemented and wired into daily cron pipeline
 - Idea logging fires automatically during `-p` (10 ideas logged successfully on 2026-03-23)
@@ -90,7 +90,7 @@ Should show both `4002` and `4004` (not just 4004).
 ### 3. Test connection from BlueHorseshoe
 ```bash
 docker exec bluehorseshoe python -c "
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 client = IBKRClient(IBKRConfig(host='ib-gateway', port=4004, read_only=True))
 print('Connected:', client.is_connected())
 quote = client.get_quote('SPY')
@@ -114,7 +114,7 @@ cd /root/BlueHorseshoe/docker && docker compose up -d
 ```bash
 # Test order placement (will submit a real paper trade)
 docker exec bluehorseshoe python -c "
-from bluehorseshoe.data.ibkr_client import IBKRClient, IBKRConfig
+from bh_brokers.ibkr_client import IBKRClient, IBKRConfig
 client = IBKRClient(IBKRConfig(host='ib-gateway', port=4004, read_only=False))
 result = client.place_bracket_order('SPY', 1, 400.00, 410.00, 390.00)
 print(result)

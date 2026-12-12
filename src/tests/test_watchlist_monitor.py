@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from bluehorseshoe.data.ibkr_client import QuoteData
+from bh_brokers.ibkr_client import QuoteData
 from bluehorseshoe.core.market_calendar import nyse_holidays_for_year
 from bluehorseshoe.data.watchlist_monitor import (
     WatchlistMonitor,

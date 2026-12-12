@@ -14,13 +14,14 @@ import joblib
 
 from bluehorseshoe.analysis.grading_engine import GradingEngine
 from bluehorseshoe.analysis.ml_utils import extract_features
+from bh_common.paths import MODEL_DIR
 
 class MLOverlayTrainer:
     """
     Trains a Machine Learning model to act as a filter/overlay for technical signals.
     """
 
-    def __init__(self, model_path: str = "src/models/ml_overlay_v1.joblib", database=None):
+    def __init__(self, model_path: str = str(MODEL_DIR / "ml_overlay_v1.joblib"), database=None):
         """
         Initialize ML overlay trainer.
 
@@ -142,12 +143,12 @@ class MLOverlayTrainer:
         logging.info("Starting automated retraining of all models (limit=%s, before=%s)...", limit, before_date)
 
         # 1. General Model
-        self.train(limit=limit, output_path="src/models/ml_overlay_v1.joblib", before_date=before_date)
+        self.train(limit=limit, output_path=str(MODEL_DIR / "ml_overlay_v1.joblib"), before_date=before_date)
 
         # 2. Strategy-Specific Models
-        self.train(limit=limit, strategy="baseline", output_path="src/models/ml_overlay_baseline.joblib", before_date=before_date)
+        self.train(limit=limit, strategy="baseline", output_path=str(MODEL_DIR / "ml_overlay_baseline.joblib"), before_date=before_date)
 
-        self.train(limit=limit, strategy="mean_reversion", output_path="src/models/ml_overlay_mean_reversion.joblib", before_date=before_date)
+        self.train(limit=limit, strategy="mean_reversion", output_path=str(MODEL_DIR / "ml_overlay_mean_reversion.joblib"), before_date=before_date)
 
         logging.info("Automated retraining complete.")
 
@@ -156,7 +157,7 @@ class MLInference:
     Handles loading the trained ML model and performing predictions.
     """
     # pylint: disable=too-few-public-methods
-    def __init__(self, model_path: str = "src/models/ml_overlay_v1.joblib", database=None):
+    def __init__(self, model_path: str = str(MODEL_DIR / "ml_overlay_v1.joblib"), database=None):
         """
         Initialize ML inference.
 
@@ -223,7 +224,7 @@ class MLInference:
 
         # Try to load strategy-specific model if not already loaded
         if strategy != "general" and strategy not in self.models:
-            strat_path = f"src/models/ml_overlay_{strategy}.joblib"
+            strat_path = str(MODEL_DIR / f"ml_overlay_{strategy}.joblib")
             self._load_model(strat_path, strategy)
 
         # Fallback to general model

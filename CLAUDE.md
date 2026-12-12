@@ -18,8 +18,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Lint code (local change — fast; lints only files changed vs master)
 ./run.sh ./lint.sh --changed
-# Lint a section or file (fast):  ./run.sh ./lint.sh bud   |   ./run.sh ./lint.sh src/bud/briefing.py
+# Lint a section or file (fast):  ./run.sh ./lint.sh bh_ftmo   |   ./run.sh ./lint.sh src/main.py
 # Full tree -> linting.txt (slow, for full sweeps):  ./run.sh ./lint.sh   (./lint.sh --list shows sections)
+# Import boundaries only (fast; rules in .importlinter, also run by --changed and the full sweep):  ./run.sh ./lint.sh --imports
 
 # Or activate the venv manually:
 source .venv/bin/activate && PYTHONPATH=src python src/main.py [args]
@@ -53,23 +54,16 @@ problem (pulling tradeable edge out of noisy markets). Do not add to the fight.
   ones surface — then chase the strong ones with real energy. The honesty stays; the orientation
   points at the opening, not the wall.
 
-## Project Map (Gordon / Bud)
+## Project Map
 
-The repo is **two products** named after *Wall Street* (1987). Full map:
-[`docs/PROJECTS.md`](docs/PROJECTS.md); detailed runbook: `docs/SUBSYSTEMS_GUIDE.md`.
+Full map: [`docs/PROJECTS.md`](docs/PROJECTS.md); detailed runbook: `docs/SUBSYSTEMS_GUIDE.md`.
 
-- **GORDON** = US equities (IBKR). **Engine** = `bluehorseshoe/` + `main.py`
-  (signal/prediction, the original). **Manager** = `bh_swing/` (post-fill stop
-  management of the orders the Engine placed — *not* its own universe).
-- **BUD** = forex/FTMO (OANDA). **Lab** = `bh_ftmo/` (research/backtest).
-  **Auto** = `src/bud/auto_trader.py` (autonomous, unified trader; runs v2 cells —
-  rising_3bar retired 2026-05-31 after failing the v2 cell-selection gate). **Briefing**
-  = `bh_briefing.py` (human-in-loop; supersedes bh_lite; the companion
-  `bud/briefing_ftmo.py` was DELETED 2026-08-17 — retired and unused since the
-  2026-08-07 stand-down, recover from git if ever needed). **Sizing** =
-  `src/bud/size.py` (FTMO lot calculator; live pip values by default).
-  **Envelope** = `bh_lite_*.json` (engine retired; config files still load-bearing —
-  don't delete).
+- **Equities engine** = `bluehorseshoe/` + `main.py` (US equities via IBKR: data,
+  scoring, prediction, reports).
+- **FX research** = `bh_ftmo/` (OANDA data, indicators, scoring, backtests).
+- **Shared** = `bh_common/` (paths, email, kill switch) and `bh_brokers/` (`IBKRClient`).
+- The former GORDON/BUD live-trading layers (`gordon/`, `bh_swing/`, `bud/`) were
+  removed 2026-12-11; recover from git tag `pre-cleanup-2026-12-11` if ever needed.
 
 ## Project Overview
 
@@ -107,7 +101,6 @@ BlueHorseshoe is a quantitative swing trading system that:
 - `strategy.py`: `SwingTrader` class orchestrates prediction pipeline
 - `technical_analyzer.py`: `TechnicalAnalyzer` calculates scores for both strategies
 - `backtest.py`: `Backtester` simulates trades with configurable params (target profit, stop loss, hold days, trailing stops)
-- `optimizer.py`: `WeightOptimizer` tunes indicator weights via grid search
 - `market_regime.py`: `MarketRegime` analyzes SPY/QQQ health (EMAs, breadth) - now advisory only
 - `ml_overlay.py`: `MLInference` predicts win probability using XGBoost
 - `ml_stop_loss.py`: `StopLossInference` recommends dynamic stop-loss levels
@@ -120,6 +113,7 @@ BlueHorseshoe is a quantitative swing trading system that:
 - `symbols.py`: Symbol list management (NASDAQ stocks)
 - `container.py`: Dependency injection container for API/CLI contexts
 - `service.py`: Shared utilities (market date calculations, data loading)
+- `report_writer.py`: `ReportWriter` handles console/file logging
 
 **`src/bluehorseshoe/data/`** - Data ingestion:
 - `historical_data.py`: Fetches OHLCV data from Alpha Vantage with rate limiting (respects `ALPHAVANTAGE_CPS`)
@@ -132,19 +126,11 @@ BlueHorseshoe is a quantitative swing trading system that:
 
 **`src/bluehorseshoe/reporting/`** - Report generation:
 - `html_reporter.py`: `HTMLReporter` generates interactive HTML reports with charts
-- `report_generator.py`: `ReportWriter` handles console/file logging
 
 **`src/bluehorseshoe/trading/`** - Order execution:
 - `paper_trader.py`: `PaperTrader` submits bracket orders (entry + take-profit + stop-loss) to IBKR paper account after prediction. `max_positions` is "have at most N on the book," not "submit N per run" — pre-flight broker occupancy check before sizing, fails closed on unreachable gateway.
 
-**`src/bh_swing/`** - Post-trade management for BH Equity bracket orders (parallel to `bluehorseshoe/`, deliberately not co-mingled):
-- `bh_swing_monitor.py` (entrypoint): runs every 5 min from cron during US market hours. Snapshots broker state, reconciles fills into journal, optionally manages stops. Flags: `--manage-dry-run` (Phase 1a, journals `would_*` events without mutating) and `--manage` (Phase 1b, live `modify_order_stop` calls). Uses dedicated `client_id=7` to avoid colliding with PaperTrader's `client_id=1`.
-- `analysis/position_state.py`: merges broker truth (`get_positions()` + `get_open_trades()`) with Mongo `trade_orders` metadata. Synthesizes a `Filled` `BrokerOrderView` for entry orders that are missing from `reqAllOpenOrders()` but where the broker still holds the position — inference is "if Mongo said we submitted X, X is gone from open orders, and we hold the position, X filled" (cancellation would leave qty=0).
-- `analysis/stop_rules.py`: pure-logic stop advancement. Current rule: `BREAKEVEN` (move T2 stop to entry once T1 has fully filled). Early-exit hook stubbed (Phase 1c, disabled by default).
-- `trading/safety.py`: gates composed before any broker-mutating call — `stop_move_is_tightening` (strongest invariant; widening is structurally refused), `actions_under_rate_limit` (default 15 mutations/tick), `position_count_under_cap` (diagnostic-only for this orchestrator's risk-reducing actions; entry-side flows still halt on it), `kill_switch_inactive` (sentinel file at `.bh_swing_pause_management`).
-- `trading/manager.py`: orchestrator — pulls broker state, asks `stop_rules` what to do, runs proposals through `safety` gates, mutates (live) or emits `would_*` events (dry-run). Every decision lands in `src/logs/bh_swing_journal.csv`.
-- `trading/reconciler.py`: snapshot the broker, append `fill_detected` rows. `is_broker_reachable(account)` is the cheap signal for "gateway actually answered" vs "got a stub of zeros."
-- Operator tools: `src/bh_swing_status.py` (read-only dashboard), `src/bh_swing_flatten.py` (`--execute` flattens positions when something needs manual intervention).
+**Operations:**
 - Watchdog: `run_ibgw_watchdog.sh` cronned at `1-59/5 * * * *` — probes Java's listener inside the container via `docker exec` (host-side `nc -z 4004` is misleading because socat keeps accepting after Java dies). Force-recreates the gateway on a confirmed wedge, with a 15-min cooldown.
 
 ### Data Flow
@@ -163,7 +149,7 @@ BlueHorseshoe is a quantitative swing trading system that:
    - Loads saved scores for target date
    - Simulates trades using next-day OHLCV data
    - Tracks outcomes (win/loss/timeout) and calculates P&L
-   - Logs results to `src/logs/backtest_log.csv`
+   - Logs results to `var/journals/backtest_log.csv`
 
 ### Strategy Philosophies
 
@@ -199,7 +185,7 @@ Weights are stored in `src/weights.json` and loaded via `config.py`. Categories:
 
 ## Important Constants
 
-**From `src/bluehorseshoe/analysis/constants.py`:**
+**From `src/bluehorseshoe/core/constants.py`:**
 - `MIN_STOCK_PRICE = 5.0`, `MAX_STOCK_PRICE = 500.0`: Price filters
 - `MIN_RR_RATIO_BASELINE = 1.0`, `MIN_RR_RATIO_MEAN_REVERSION = 1.0`: Minimum risk/reward ratio
 - `MAX_RISK_PERCENT = 0.05`: Maximum risk per trade (5% from entry to stop)
@@ -235,7 +221,6 @@ Test fixtures in `test_*.py` files include:
 5. **Dependency Injection:** New code should use injected `database`, `config`, `report_writer`, `store` instead of global singletons. CLI context manager (`create_cli_context()`) handles cleanup. Use `ctx.store` for OHLCV reads.
 6. **DuckDB is the sole OHLCV store.** MongoDB `historical_prices` and `historical_prices_recent` collections are no longer read from or written to. All OHLCV operations use `DuckDBStore` via `ctx.store`.
 7. **IB Gateway wedge probe.** Host-side `nc -z 127.0.0.1 4004` is misleading after a daily-disconnect wedge — socat inside the container keeps accepting TCP even after the Java listener dies. To detect a wedge, `docker exec` into the container and probe `127.0.0.1:4002` with a timeout. Watchdog in `run_ibgw_watchdog.sh` does this correctly; don't reinvent host-side TCP probes.
-8. **`reqAllOpenOrders()` drops filled orders.** Once an entry fills, IBKR no longer returns it. `BracketLeg.entry_filled` infers fill from "entry order_id is gone from open_trades AND broker_position_qty != 0" — see `_assign_legs_to_views` in `bh_swing/analysis/position_state.py`. Don't add code that assumes a filled order will still appear in the open-orders snapshot.
 
 ## Development Workflow
 
@@ -243,8 +228,8 @@ Test fixtures in `test_*.py` files include:
 2. Test: `./run.sh pytest src/tests/test_file.py`
 3. Lint (fast, local change): `./run.sh ./lint.sh --changed` (full tree: bare `./run.sh ./lint.sh`)
 4. Run prediction: `./run.sh python src/main.py -p`
-5. Check logs: `src/logs/blueHorseshoe.log`, `src/logs/report.txt`, `src/logs/backtest_log.csv`
-6. View reports: `src/logs/full_report_YYYY-MM-DD.html` (also `email_report_` and `arcade_report_`)
+5. Check logs: `var/logs/blueHorseshoe.log`, `var/reports/report.txt`, `var/journals/backtest_log.csv`
+6. View reports: `var/reports/full_report_YYYY-MM-DD.html` (also `email_report_` and `arcade_report_`)
 
 ## Key Files
 
@@ -256,12 +241,10 @@ Test fixtures in `test_*.py` files include:
 - **Host Environment:** `.env` (repo root)
 - **Docker Environment:** `docker/.env` (container overrides for MongoDB/IBKR DNS)
 - **Python Wrapper:** `run.sh` (activates venv, sets PYTHONPATH)
-- **Logs:** `src/logs/` directory
-- **Reports:** `src/logs/{full,email,arcade}_report_YYYY-MM-DD.html` (type-prefixed; HTMLReporter's default `output_dir` is `src/logs/`, not `src/graphs/`)
+- **Runtime files:** `var/logs/` (process logs), `var/reports/`, `var/journals/` (trade records), `var/state/`, `var/models/`; locations are defined in `src/bh_common/paths.py` and `paths.sh`
+- **Reports:** `var/reports/{full,email,arcade}_report_YYYY-MM-DD.html` (type-prefixed; HTMLReporter's default `output_dir` is `var/reports/`, not `var/graphs/`)
 - **Docker Config:** `docker/docker-compose.yml` (MongoDB, paper IBKR Gateway on 4004, live read-only IBKR Gateway on 4011)
-- **BH Swing journal:** `src/logs/bh_swing_journal.csv` (per-tick events from `bh_swing_monitor`)
-- **BH Swing tracker:** `src/graphs/swing_tracker.html` (rendered each tick)
-- **Watchdog log:** `src/logs/ibgw_watchdog.log` (silent on healthy days)
+- **Watchdog log:** `var/logs/ibgw_watchdog.log` (silent on healthy days)
 
 ## gstack
 Use /browse from gstack for all web browsing.

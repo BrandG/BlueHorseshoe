@@ -42,7 +42,7 @@ The system now generates **two versions** of every report:
 - Returns paths for both versions
 - Email task receives email-friendly path
 
-### 4. Email Service (`src/bluehorseshoe/core/email_service.py`)
+### 4. Email Service (`src/bh_common/email_service.py`)
 
 **Updated Method: `send_report()`**
 - Automatically detects email-friendly version (`*_email.html`)
@@ -89,15 +89,15 @@ docker exec bluehorseshoe python src/main.py -r 2026-02-10
 
 ### Verify Files
 ```bash
-ls -lh src/logs/report_*_email.html
+ls -lh var/reports/report_*_email.html
 ```
 
 ### Test Email Logic
 ```python
-from bluehorseshoe.core.email_service import EmailService
+from bh_common.email_service import EmailService
 service = EmailService()
 # Will automatically use email-friendly version if it exists
-service.send_report('src/logs/report_2026-02-10.html')
+service.send_report('var/reports/report_2026-02-10.html')
 ```
 
 ## Daily Pipeline Behavior
@@ -106,8 +106,8 @@ service.send_report('src/logs/report_2026-02-10.html')
 1. Update market data
 2. Generate predictions
 3. Create both report versions:
-   - Full: `src/logs/report_YYYY-MM-DD.html`
-   - Email: `src/logs/report_YYYY-MM-DD_email.html`
+   - Full: `var/reports/report_YYYY-MM-DD.html`
+   - Email: `var/reports/report_YYYY-MM-DD_email.html`
 4. Send email:
    - Body: Email-friendly version (simplified, no JS)
    - Attachment: Full interactive version (for offline viewing)

@@ -13,6 +13,7 @@ from datetime import datetime
 from typing import Dict, Any
 
 from bluehorseshoe.analysis.loo_analyzer import IndicatorStats
+from bh_common.paths import REPORT_DIR
 
 
 def _calc_derived_stats(stats: IndicatorStats, baseline: IndicatorStats) -> Dict[str, Any]:
@@ -120,7 +121,7 @@ def print_console_report(results: Dict[str, Any]) -> None:
     print()
 
 
-def export_csv(results: Dict[str, Any], output_dir: str = "src/logs") -> str:
+def export_csv(results: Dict[str, Any], output_dir: str = str(REPORT_DIR)) -> str:
     """
     Export LOO analysis results to CSV.
 

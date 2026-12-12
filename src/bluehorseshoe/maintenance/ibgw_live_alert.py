@@ -31,7 +31,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from bluehorseshoe.core.email_service import EmailService
+from bh_common.email_service import EmailService
 
 LOG = logging.getLogger("bluehorseshoe.ibgw_live_alert")
 

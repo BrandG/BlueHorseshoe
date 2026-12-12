@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List
 
-from bluehorseshoe.analysis.constants import MIN_DOLLAR_VOLUME
+from bluehorseshoe.core.constants import MIN_DOLLAR_VOLUME
 from bluehorseshoe.analysis.sentiment_normalizer import SentimentNormalizer
 from bluehorseshoe.core.config import get_settings
 from bluehorseshoe.core.symbols import (

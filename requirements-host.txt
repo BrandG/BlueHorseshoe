@@ -14,6 +14,7 @@
 #
 # Fully pinned resolution: requirements-3.14.lock.txt (110 packages)
 
+import-linter==2.17
 Nasdaq-Data-Link==1.0.4
 TA-Lib==0.6.8
 click==8.3.1

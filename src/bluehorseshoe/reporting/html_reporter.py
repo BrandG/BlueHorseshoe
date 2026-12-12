@@ -14,6 +14,7 @@ from bluehorseshoe.analysis.strategy_registry import get_all_strategies
 from bluehorseshoe.core.market_calendar import get_holiday_warning
 from bluehorseshoe.data.historical_data import load_historical_data
 from bluehorseshoe.reporting.track_record import compute_track_record
+from bh_common.paths import GRAPH_DIR, REPORT_DIR
 
 class HTMLReporter:
     """
@@ -27,7 +28,7 @@ class HTMLReporter:
     TRACK_RECORD_LOOKBACK_DAYS = 60
     TRACK_RECORD_TIERS = (10, 50)
 
-    def __init__(self, output_dir: str = "src/logs", graphs_dir: str = "src/graphs", database=None):
+    def __init__(self, output_dir: str = str(REPORT_DIR), graphs_dir: str = str(GRAPH_DIR), database=None):
         """
         Initialize HTMLReporter with optional dependency injection.
 
@@ -772,7 +773,7 @@ class HTMLReporter:
             html.append("<h2>Charts</h2>")
             html.append("<div class='chart-container'>")
             for chart_path in charts:
-                # We assume charts are in src/graphs and report is viewed relative to that or served via static server
+                # We assume charts are in var/graphs and report is viewed relative to that or served via static server
                 # For local file viewing, we use the absolute path or relative if in same folder
                 filename = os.path.basename(chart_path)
                 # In a real webserver, this would be /graphs/filename. For CLI file:// usage, relative path is safer if moved.

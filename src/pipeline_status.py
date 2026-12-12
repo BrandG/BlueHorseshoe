@@ -18,10 +18,9 @@ import json
 import os
 import sys
 from datetime import datetime
-from pathlib import Path
+from bh_common.paths import STATE_DIR
 
-_REPO_ROOT = str(Path(__file__).resolve().parent.parent)
-STATUS_FILE = os.path.join(_REPO_ROOT, "src", "logs", "pipeline_status.json")
+STATUS_FILE = os.path.join(STATE_DIR, "pipeline_status.json")
 STEPS = ["update", "predict", "report", "email", "evaluate"]
 
 

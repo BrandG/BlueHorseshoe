@@ -2,11 +2,12 @@
 """Send journal CSV templates via email."""
 import os
 import logging
+from bh_common.paths import JOURNAL_DIR
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-LOGS_DIR = os.path.join(os.path.dirname(__file__), "logs")
+JOURNALS_DIR = str(JOURNAL_DIR)
 
 TEMPLATES = [
     "journal_executed_trades.csv",
@@ -16,11 +17,11 @@ TEMPLATES = [
 
 
 def main():
-    from bluehorseshoe.core.email_service import EmailService  # pylint: disable=import-outside-toplevel
+    from bh_common.email_service import EmailService  # pylint: disable=import-outside-toplevel
 
     attachments = []
     for filename in TEMPLATES:
-        path = os.path.join(LOGS_DIR, filename)
+        path = os.path.join(JOURNALS_DIR, filename)
         if not os.path.exists(path):
             logger.error("Template not found: %s", path)
             return

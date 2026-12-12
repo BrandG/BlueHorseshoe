@@ -12,10 +12,11 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from pymongo.database import Database
 
-from bluehorseshoe.analysis.constants import RANGE_SUPPORT_RATCHET_ATR, RANGE_SUPPORT_STOP_MULT
-from bluehorseshoe.core.config import REPO_ROOT
-from bluehorseshoe.data.ibkr_client import IBKRClient
+from bluehorseshoe.core.constants import RANGE_SUPPORT_RATCHET_ATR, RANGE_SUPPORT_STOP_MULT
+from bh_brokers.ibkr_client import IBKRClient
 from bluehorseshoe.trading.trade_models import make_idea_id, make_order_ref, normalize_strategy
+from bh_common.kill_switch import kill_switch_inactive
+from bh_common.paths import JOURNAL_DIR
 
 # range_support exit is a native, broker-managed trailing stop: initial trigger at the 1xATR entry
 # stop, trailing distance at RANGE_SUPPORT_RATCHET_ATR (2xATR). The trail distance is this ratio
@@ -30,7 +31,9 @@ class PaperTradeConfig:
     """Configuration for paper trading."""
     total_investment: float = 10000.0
     max_positions: int = 10
-    logs_path: str = f"{REPO_ROOT}/src/logs"
+    # Folder for the per-day paper_trades_<date>.csv journal. The field keeps its
+    # old name because callers and tests pass it by keyword.
+    logs_path: str = str(JOURNAL_DIR)
     # Slots reserved for the deep_oversold sleeve (of max_positions); remainder
     # shared by legacy strategies. Spillover allowed (idle reserved slots on one
     # side fill from the other). 0 disables reservation (pure global top-N).
@@ -261,8 +264,7 @@ class PaperTrader:
             return []
 
         try:
-            from bh_swing.trading import safety  # pylint: disable=import-outside-toplevel
-            ok, reason = safety.kill_switch_inactive()
+            ok, reason = kill_switch_inactive()
         except Exception as e:
             ok, reason = False, f"kill switch check failed: {e}"
         if not ok:

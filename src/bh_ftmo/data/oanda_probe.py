@@ -17,7 +17,7 @@ Requires in .env:
   OANDA_API_TOKEN=<personal access token from OANDA demo account>
   OANDA_ACCOUNT_ID=101-001-39154243-001
 
-Writes report to src/logs/oanda_probe_<date>.md. Exit criterion: ≥38 of 40 FTMO
+Writes report to var/reports/oanda_probe_<date>.md. Exit criterion: ≥38 of 40 FTMO
 instruments report ≥10y history with bid+ask. <38 → pivot to HistData.com per plan.
 """
 from __future__ import annotations
@@ -31,10 +31,10 @@ from pathlib import Path
 from typing import Optional
 
 import requests
+from bh_common.paths import REPORT_DIR
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CONFIG_PATH = REPO_ROOT / "src" / "bh_ftmo_config.json"
-LOG_DIR = REPO_ROOT / "src" / "logs"
 
 # Environment: "practice" uses api-fxpractice.oanda.com (demo accounts),
 # "live" uses api-fxtrade.oanda.com (live CFD accounts). BH FTMO v1 uses the
@@ -293,8 +293,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     verdict = "GO" if summary["all_ok"] >= threshold else "PIVOT to HistData.com per plan"
 
     # Write report
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
-    report_path = LOG_DIR / f"oanda_probe_{date.today().isoformat()}.md"
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = REPORT_DIR / f"oanda_probe_{date.today().isoformat()}.md"
     lines = [
         f"# OANDA Phase 0.5 Probe Report",
         f"",

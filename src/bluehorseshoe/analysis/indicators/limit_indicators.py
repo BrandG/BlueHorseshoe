@@ -7,7 +7,6 @@ prices relative to these pivot levels.
 
 from typing import Optional
 import pandas as pd
-from bluehorseshoe.reporting.report_generator import GraphData, graph
 from bluehorseshoe.analysis.indicators.indicator import Indicator, IndicatorScore
 
 PIVOT_MULTIPLIER = 1.0
@@ -180,27 +179,5 @@ class LimitIndicator(Indicator):
         sell_score = 0.0
         return IndicatorScore(buy_score, sell_score)
 
-    def graph(self):
-        graph_data = GraphData(
-            labels={'x_label':'Date', 'y_label':'Price', 'title':self.symbol+'Limit_Indicators'},
-            curves=[],
-        )
-        price_list = self.days['close'].tolist()[-60:]
-        graph_data.curves.append({"curve": price_list, "color": "k", "label": "Price"})
-        found_one = False
-        if self.score_pivot_levels() != 0:
-            found_one = True
-            graph_data.lines.append({'y': self.days['Pivot'].tolist()[-1], 'color': 'b', 'label': 'Pivot'})
-            graph_data.lines.append({'y': self.days['R1'].tolist()[-1], 'color': 'g', 'label': 'R1'})
-            graph_data.lines.append({'y': self.days['R2'].tolist()[-1], 'color': 'y', 'label': 'R2'})
-            graph_data.lines.append({'y': self.days['S1'].tolist()[-1], 'color': 'r', 'label': 'S1'})
-            graph_data.lines.append({'y': self.days['S2'].tolist()[-1], 'color': 'c', 'label': 'S2'})
-        if self.score_52_week_range() != 0:
-            found_one = True
-            high_52_week = self.days['high'].rolling(window=252, min_periods=1).max().iloc[-1]
-            low_52_week = self.days['low'].rolling(window=252, min_periods=1).min().iloc[-1]
-            graph_data.lines.append({'line': high_52_week, 'color': 'm', 'label': '52 week high'})
-            graph_data.lines.append({'line': low_52_week, 'color': 'm', 'label': '52 week low'})
-
-        if found_one:
-            graph(graph_data)
+    def graph(self) -> None:
+        """Charting was removed; kept to satisfy the Indicator interface."""

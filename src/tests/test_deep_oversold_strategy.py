@@ -13,7 +13,7 @@ import pytest
 
 from bluehorseshoe.analysis.strategy import SwingTrader
 from bluehorseshoe.analysis.strategy_interface import DeepOversoldHAStrategy, DeepOversoldStrategy
-from bluehorseshoe.analysis import constants as C
+from bluehorseshoe.core import constants as C
 
 
 @pytest.fixture

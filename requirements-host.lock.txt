@@ -56,6 +56,8 @@ frozendict==2.5.1
     # via yfinance
 googleapis-common-protos==1.76.0
     # via opentelemetry-exporter-otlp-proto-http
+grimp==3.21
+    # via import-linter
 h11==0.16.0
     # via uvicorn
 html5lib==1.1
@@ -68,6 +70,8 @@ idna==3.20
     # via
     #   anyio
     #   requests
+import-linter==2.17
+    # via -r resolve-in5.txt
 importlib-metadata==8.7.1
     # via opentelemetry-api
 inflection==0.5.1

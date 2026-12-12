@@ -2,7 +2,7 @@
 """
 Send a plain-text reminder email pointing at a handoff doc in this repo.
 
-Reads SMTP config from .env (same keys as bluehorseshoe.core.email_service).
+Reads SMTP config from .env (same keys as bh_common.email_service).
 Intended to be invoked from cron for one-shot future reminders. Subject and
 doc path are CLI args so this script is reusable for any reminder, not just
 the contrarian thread.
@@ -11,7 +11,7 @@ Example crontab line:
   0 13 29 5 *  cd /root/BlueHorseshoe && ./run.sh python scripts/send_handoff_reminder.py \\
     --subject "Reminder: resume contrarian thread" \\
     --doc SESSION_HANDOFF.md \\
-    >> src/logs/reminder.log 2>&1
+    >> var/logs/reminder.log 2>&1
   (The per-thread docs/handoff/*.md files were consolidated into the root SESSION_HANDOFF.md
    on 2026-06-22; point --doc there.)
 """

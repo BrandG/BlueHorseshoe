@@ -1,1 +1,1 @@
-"""Data-hygiene maintenance utilities (delisting sweep, etc.)."""
+"""Scheduled upkeep jobs: the weekly symbol/history/retrain run and data-hygiene sweeps."""

@@ -18,7 +18,7 @@ from typing import Dict, List, Optional, Any
 import pandas as pd
 
 from bluehorseshoe.analysis.backtest import Backtester, BacktestConfig, SplitExitConfig
-from bluehorseshoe.analysis.constants import (
+from bluehorseshoe.core.constants import (
     MIN_STOCK_PRICE, MAX_STOCK_PRICE,
     MIN_RR_RATIO_BASELINE, MAX_RISK_PERCENT,
     SIGNAL_STRENGTH_THRESHOLDS, ENTRY_DISCOUNT_BY_SIGNAL,

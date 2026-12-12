@@ -22,13 +22,9 @@ Usage example:
 """
 from typing import Optional
 
-from matplotlib import pyplot as plt
-import numpy as np
 import pandas as pd
 import talib
-import mplfinance as mpf #pylint: disable=import-error
 
-from bluehorseshoe.reporting.report_generator import GraphData, graph
 from bluehorseshoe.analysis.indicators.indicator import Indicator, IndicatorScore
 from bluehorseshoe.core.config import weights_config
 
@@ -302,46 +298,4 @@ class CandlestickIndicator(Indicator):
         return IndicatorScore(buy_score, sell_score)
 
     def graph(self) -> None:
-        graph_data = GraphData(
-            labels={'x_label':'Date', 'y_label':'Price', 'title':self.symbol+'Candlestick_Patterns'},
-            curves=[],
-        )
-        price_list = self.days['close'].tolist()[-60:]
-        if graph_data.candles:
-            candle_data = {
-                'Date': self.days['date'].tolist()[-60:],
-                'Open': self.days['open'].tolist()[-60:],
-                'High': self.days['high'].tolist()[-60:],
-                'Low': self.days['low'].tolist()[-60:],
-                'Close': self.days['close'].tolist()[-60:],
-                'Volume': self.days['volume'].tolist()[-60:]
-            }
-            mpf.plot(candle_data, type='candle', style='charles', ax=plt.gca(), volume=True, title=self.symbol+'Candlestick_Patterns')
-
-        graph_data.curves.append({"curve": price_list, "color": "k", "label": "Price"})
-        found_one = False
-
-        def mask_curve(curve, exclude_last_n):
-            deleted_length = len(curve) - exclude_last_n
-            masked_curve = [np.nan] * deleted_length + curve[deleted_length:]
-            return masked_curve
-
-        if self.detect_three_white_soldiers() > 0:
-            found_one = True
-            curve = (self.days['close']*0.9999).tolist()[-60:]
-            graph_data.curves.append({"curve": mask_curve(curve, 3), "color": "b", "label": "Three White Soldiers"})
-        if self.find_rise_fall_3_methods() > 0:
-            found_one = True
-            curve = (self.days['close']*0.9998).tolist()[-60:]
-            graph_data.curves.append({"curve": mask_curve(curve, 3), "color": "g", "label": "Rise / Fall 3 Methods"})
-        if self.find_marubozu() > 0:
-            found_one = True
-            curve = (self.days['close']*1.0001).tolist()[-60:]
-            graph_data.curves.append({"curve": mask_curve(curve, 3), "color": "r", "label": "Marubozu"})
-        if self.find_belt_hold() > 0:
-            found_one = True
-            curve = (self.days['close']*1.0002).tolist()[-60:]
-            graph_data.curves.append({"curve": mask_curve(curve, 3), "color": "y", "label": "Belt Hold"})
-
-        if found_one:
-            graph(graph_data)
+        """Charting was removed; kept to satisfy the Indicator interface."""

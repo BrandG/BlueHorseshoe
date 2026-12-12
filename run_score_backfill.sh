@@ -9,20 +9,21 @@
 #
 # Tunables (env vars):
 #   BACKFILL_FLOOR_DATE   earliest date to backfill (default 2015-01-01)
-#   BACKFILL_SKIP_FILE    path to skip-list (default src/logs/score_backfill_skip.txt)
+#   BACKFILL_SKIP_FILE    path to skip-list (default var/state/score_backfill_skip.txt)
 #   BACKFILL_PAUSE_FILE   if this file exists, skip every tick (default .score_backfill_pause)
 
 set -u
 
 REPO="/root/BlueHorseshoe"
-LOG="$REPO/src/logs/score_backfill.log"
+source "$REPO/paths.sh"
+LOG="$BH_LOG_DIR/score_backfill.log"
 LOCK="/tmp/bh_score_backfill.lock"
 PAUSE_FILE="${BACKFILL_PAUSE_FILE:-$REPO/.score_backfill_pause}"
-SKIP_FILE="${BACKFILL_SKIP_FILE:-$REPO/src/logs/score_backfill_skip.txt}"
+SKIP_FILE="${BACKFILL_SKIP_FILE:-$BH_STATE_DIR/score_backfill_skip.txt}"
 export BACKFILL_FLOOR_DATE="${BACKFILL_FLOOR_DATE:-2015-01-01}"
 export BACKFILL_SKIP_FILE="$SKIP_FILE"
 
-mkdir -p "$REPO/src/logs"
+mkdir -p "$BH_LOG_DIR"
 ts() { date '+%Y-%m-%d %H:%M:%S UTC'; }
 log() { echo "[$(ts)] $*" >> "$LOG"; }
 

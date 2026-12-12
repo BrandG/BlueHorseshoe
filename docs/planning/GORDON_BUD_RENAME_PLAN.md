@@ -41,7 +41,7 @@ hundreds of imports or touch live state, unless the payoff clearly justifies it.
 
 2. **Log / journal filenames** (`bh_swing_journal.csv`, `bh_ftmo_paper_journal.csv`,
    …). These are append-only history. Renaming orphans months of data and buys
-   nothing — the *folder* (`src/logs/`) is already the index. Keep as-is.
+   nothing — the *folder* (`var/logs/`) is already the index. Keep as-is.
 
 3. **Live config/state files** during Tier 1. `bh_lite_positions.json` holds the
    open FTMO challenge positions; `bh_ftmo_config.json` is read every 4 h. These
@@ -142,7 +142,7 @@ separate atomic changes so a mistake only ever endangers one product.
 - `pytest` + `lint` green.
 - Manual smoke each moved entry point with `--dry-run` where supported
   (`./run.sh python src/bud/auto_v2.py --dry-run`).
-- After the next live tick, the corresponding `src/logs/*.log` shows a clean run
+- After the next live tick, the corresponding `var/logs/*.log` shows a clean run
   from the new path (no `ModuleNotFoundError`, no missing-file).
 
 ### Rollback
@@ -171,10 +171,10 @@ No imports changed.
 Done in the FX-weekend window. Files moved:
 
 - `src/bh_lite_config.json` → `src/bud/config.json`
-- `src/bh_lite_positions.json` → `src/bud/positions.json` (5 live FTMO positions
+- `src/bh_lite_positions.json` → `var/state/bud/positions.json` (5 live FTMO positions
   preserved intact)
-- `src/bh_lite_orders.json` → `src/bud/orders.json`
-- `src/bh_positions_closed.json` → `src/bud/positions_closed.json`
+- `src/bh_lite_orders.json` → `var/state/bud/orders.json`
+- `src/bh_positions_closed.json` → `var/state/bud/positions_closed.json`
 - `src/bh_positions.py` → `src/bud/positions.py` (operator CLI)
 
 Code refs updated in the same commit: `bud/envelope.py` (path anchor), `bud/positions.py`

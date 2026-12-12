@@ -13,11 +13,6 @@ linting.txt
 .coverage
 linting_sorted.txt
 src/backup/
-src/historical_data/symbol_list.json
-src/error_symbols.txt
-src/logs/failure_analysis.csv
-src/logs/test.log
-src/logs/fail_script.log
 .env
 docker/.env
 # Hand-rolled env backups carry live credentials -- never stageable.
@@ -28,17 +23,6 @@ docker/.env
 .env.save
 docker/.env.bak*
 docker/.env.*.bak*
-src/logs/*.log
-src/logs/*.log.[0-9]*
-src/logs/*.html
-src/logs/*.txt
-src/logs/*.csv
-src/logs/*.csv.bak
-src/logs/*.json
-src/logs/*.md
-src/logs/briefings/
-src/logs/briefings_ftmo/
-src/models/*.joblib
 BlueHorseshoe.svg
 BlueHorseshoeBanner.png
 maintenance.log
@@ -46,12 +30,6 @@ data/*.duckdb
 data/*.duckdb.wal
 .venv/*
 data/trade_history.csv
-src/bud/positions.json
-src/bud/orders.json
-src/bud/positions_closed.json
-src/bh_ftmo_positions.json
-src/bh_ftmo_orders.json
-src/bh_briefing_ftmo_orders.json
 data/fx_backfill_checkpoint.json
 data/fundamentals_pull_checkpoint.json
 data/swap_rates_*.json
@@ -61,4 +39,5 @@ docs/IBKR_journal.csv
 .gstack/
 # Generated knowledge graph (rebuild with `graphify update .`)
 graphify-out/
-.halt_mailbox.lock
+# Runtime state: logs, reports, journals, models, positions. See src/bh_common/paths.py.
+/var/

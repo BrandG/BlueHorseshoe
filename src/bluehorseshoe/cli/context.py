@@ -6,11 +6,11 @@ from contextlib import contextmanager
 from typing import Generator, TYPE_CHECKING
 from bluehorseshoe.core.container import create_app_container, AppContainer
 from bluehorseshoe.core.config import Settings
-from bluehorseshoe.reporting.report_generator import ReportWriter
+from bluehorseshoe.core.report_writer import ReportWriter
 from pymongo.database import Database
 
 if TYPE_CHECKING:
-    from bluehorseshoe.data.ibkr_client import IBKRClient
+    from bh_brokers.ibkr_client import IBKRClient
 
 
 class CLIContext:
@@ -94,7 +94,7 @@ def create_cli_context(read_only_store: bool = True) -> Generator[CLIContext, No
     container = create_app_container()
 
     # Create report writer for CLI output
-    report_path = f"{container.settings.logs_path}/report.txt"
+    report_path = f"{container.settings.reports_path}/report.txt"
     report_writer = ReportWriter(log_path=report_path)
 
     # Create context object

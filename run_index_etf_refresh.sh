@@ -17,10 +17,11 @@
 set -u
 
 REPO="/root/BlueHorseshoe"
-LOG="$REPO/src/logs/index_etf_refresh.log"
+source "$REPO/paths.sh"
+LOG="$BH_LOG_DIR/index_etf_refresh.log"
 LOCK="/tmp/bh_index_etf_refresh.lock"
 
-mkdir -p "$REPO/src/logs"
+mkdir -p "$BH_LOG_DIR"
 ts() { date '+%Y-%m-%d %H:%M:%S UTC'; }
 log() { echo "[$(ts)] $*" >> "$LOG"; }
 
