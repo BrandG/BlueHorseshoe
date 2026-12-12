@@ -350,7 +350,9 @@ def test_arcade_inline_qty_sizing_hooks():
     assert 'id="inlineInvest"' in html
     assert "onInlineInvestChange()" in html
     # QTY column: header + the per-row cell hook (selKey is templated at render time).
-    assert "QTY x2" in html
+    # Header is plain QTY; the x2 marker is added per row for two-order sleeves.
+    assert ">QTY</div>" in html
+    assert '<span class="qty-sub">x2</span>' in html
     assert 'class="col-qty" data-selkey=' in html
     # Live recompute reuses the conviction-weighted allocator and persists the amount.
     assert "function recomputeInlineQtys()" in html
